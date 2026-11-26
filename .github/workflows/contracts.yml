@@ -1,0 +1,28 @@
+name: Daml contracts
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: .tools
+          key: retainflow-linux-amd64-dpm-3.6.3-jdk-21-v1
+      - name: Install pinned local toolchain
+        run: bash scripts/setup-tools.sh
+      - name: Build and test against IDE ledger
+        run: python3 scripts/checkpoint.py
+      - name: Preserve actual results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: contract-results
+          path: docs/PROOF
+      - name: Whitespace validation
+        run: git diff --check

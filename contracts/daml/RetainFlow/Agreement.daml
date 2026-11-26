@@ -1,0 +1,310 @@
+module RetainFlow.Agreement where
+
+import DA.List (dedup, (!!))
+import DA.Date (toDateUTC)
+import qualified DA.Text as Text
+
+-- All amounts are integer NGN kobo: no floating-point rounding or custody.
+data MilestoneTerms = MilestoneTerms
+  with
+    title : Text
+    amountKobo : Int
+    acceptanceCriteria : Text
+    dueDate : Date
+  deriving (Eq, Show)
+
+data Terms = Terms
+  with
+    projectId : Text
+    scope : Text
+    materialsResponsibility : Text
+    laborResponsibility : Text
+    disputePath : Text
+    totalKobo : Int
+    milestones : [MilestoneTerms]
+  deriving (Eq, Show)
+
+data Stage = Ready | Submitted | CorrectionRequested | Disputed
+  | PaymentDue | PaymentSelfReported | PaymentAcknowledged
+  deriving (Eq, Show)
+
+data Evidence = Evidence
+  with
+    sha256 : Text
+    storageReference : Text
+    notes : Text
+    submittedAt : Time
+  deriving (Eq, Show)
+
+data Progress = Progress
+  with
+    stage : Stage
+    evidence : [Evidence]
+    reviewReason : Text
+    disputeResponse : Text
+    paymentReference : Text
+  deriving (Eq, Show)
+
+data AuditEntry = AuditEntry
+  with
+    actor : Party
+    action : Text
+    milestoneIndex : Optional Int
+    reason : Text
+    recordedAt : Time
+  deriving (Eq, Show)
+
+validTerms : Terms -> Bool
+validTerms t =
+  t.projectId /= "" && t.scope /= "" && t.materialsResponsibility /= "" &&
+  t.laborResponsibility /= "" && t.disputePath /= "" &&
+  t.totalKobo > 0 && t.totalKobo <= 100000000000 &&
+  length t.milestones >= 1 && length t.milestones <= 12 &&
+  length (dedup (map (.title) t.milestones)) == length t.milestones &&
+  all (\m -> m.title /= "" && m.acceptanceCriteria /= "" && m.amountKobo > 0) t.milestones &&
+  sum (map (.amountKobo) t.milestones) == t.totalKobo
+
+initialProgress : Progress
+initialProgress = Progress Ready [] "" "" ""
+
+validHash : Text -> Bool
+validHash digest = Text.length digest == 64 &&
+  all (\c -> Text.isInfixOf c "0123456789abcdef") (Text.explode digest)
+
+atIndex : Int -> [a] -> Update a
+atIndex i values = do
+  assertMsg "Milestone index is out of range" (i >= 0 && i < length values)
+  pure (values !! i)
+
+replaceAt : Int -> a -> [a] -> [a]
+replaceAt i value values = take i values ++ [value] ++ drop (i + 1) values
+
+entry : Party -> Text -> Optional Int -> Text -> Update AuditEntry
+entry actor action milestoneIndex reason = do
+  recordedAt <- getTime
+  pure AuditEntry with ..
+
+template Proposal
+  with
+    client : Party
+    contractor : Party
+    terms : Terms
+    expiresAt : Time
+  where
+    signatory client
+    observer contractor
+    ensure client /= contractor && validTerms terms
+
+    choice Accept : ContractId Agreement
+      controller contractor
+      do
+        now <- getTime
+        assertMsg "Proposal has expired" (now < expiresAt)
+        assertMsg "Milestone due dates must not precede acceptance" (all (\m -> m.dueDate >= toDateUTC now) terms.milestones)
+        accepted <- entry contractor "Agreement accepted" None "Both parties committed to the proposed terms"
+        create Agreement with
+          client; contractor; terms
+          progress = map (const initialProgress) terms.milestones
+          history = [accepted]
+          revision = 1
+
+    choice Decline : ContractId ProposalOutcome
+      with reason : Text
+      controller contractor
+      do
+        assertMsg "A decline reason is required" (reason /= "")
+        create ProposalOutcome with client; contractor; projectId = terms.projectId; outcome = "Declined"; reason
+
+    choice Withdraw : ContractId ProposalOutcome
+      with reason : Text
+      controller client
+      do
+        assertMsg "A withdrawal reason is required" (reason /= "")
+        create ProposalOutcome with client; contractor; projectId = terms.projectId; outcome = "Withdrawn"; reason
+
+template ProposalOutcome
+  with
+    client : Party
+    contractor : Party
+    projectId : Text
+    outcome : Text
+    reason : Text
+  where
+    signatory client
+    observer contractor
+
+-- The active Agreement is a single consuming state machine. Every transition
+-- consumes its predecessor, so stale/repeated requests fail atomically.
+-- No service-admin party is a signatory, observer, or controller.
+template Agreement
+  with
+    client : Party
+    contractor : Party
+    terms : Terms
+    progress : [Progress]
+    history : [AuditEntry]
+    revision : Int
+  where
+    signatory client, contractor
+    ensure client /= contractor && validTerms terms &&
+      length progress == length terms.milestones && revision > 0
+
+    choice SubmitWork : ContractId Agreement
+      with
+        milestoneIndex : Int
+        sha256 : Text
+        storageReference : Text
+        notes : Text
+      controller contractor
+      do
+        p <- atIndex milestoneIndex progress
+        assertMsg "Only ready or correction-requested work may be submitted" (p.stage == Ready || p.stage == CorrectionRequested)
+        assertMsg "Evidence needs a lowercase SHA-256, private reference and notes" (validHash sha256 && storageReference /= "" && notes /= "")
+        submittedAt <- getTime
+        let proof = Evidence with ..
+        event <- entry contractor "Work submitted" (Some milestoneIndex) notes
+        create this with
+          progress = replaceAt milestoneIndex (p with stage = Submitted; evidence = p.evidence ++ [proof]) progress
+          history = history ++ [event]
+
+    choice ApproveWork : ContractId Agreement
+      with milestoneIndex : Int
+      controller client
+      do
+        p <- atIndex milestoneIndex progress
+        assertMsg "Approval requires submitted work without an unresolved dispute" (p.stage == Submitted)
+        event <- entry client "Milestone approved; payment due" (Some milestoneIndex) "Approval creates an obligation, not a transfer"
+        create this with
+          progress = replaceAt milestoneIndex (p with stage = PaymentDue) progress
+          history = history ++ [event]
+
+    choice RequestCorrection : ContractId Agreement
+      with
+        milestoneIndex : Int
+        reason : Text
+      controller client
+      do
+        p <- atIndex milestoneIndex progress
+        assertMsg "Corrections require submitted work and a reason" (p.stage == Submitted && reason /= "")
+        event <- entry client "Correction requested" (Some milestoneIndex) reason
+        create this with
+          progress = replaceAt milestoneIndex (p with stage = CorrectionRequested; reviewReason = reason) progress
+          history = history ++ [event]
+
+    choice OpenDispute : ContractId Agreement
+      with
+        raisedBy : Party
+        milestoneIndex : Int
+        reason : Text
+      controller raisedBy
+      do
+        assertMsg "Only an agreement party may dispute" (raisedBy == client || raisedBy == contractor)
+        p <- atIndex milestoneIndex progress
+        assertMsg "This milestone cannot be disputed in its current state" (p.stage == Submitted || p.stage == CorrectionRequested || p.stage == PaymentDue)
+        assertMsg "A dispute reason is required" (reason /= "")
+        event <- entry raisedBy "Dispute opened" (Some milestoneIndex) reason
+        create this with
+          progress = replaceAt milestoneIndex (p with stage = Disputed; reviewReason = reason; disputeResponse = "") progress
+          history = history ++ [event]
+
+    choice RespondToDispute : ContractId Agreement
+      with
+        respondedBy : Party
+        milestoneIndex : Int
+        reason : Text
+      controller respondedBy
+      do
+        assertMsg "Only an agreement party may respond" (respondedBy == client || respondedBy == contractor)
+        p <- atIndex milestoneIndex progress
+        assertMsg "A response requires an open dispute and reason" (p.stage == Disputed && reason /= "")
+        event <- entry respondedBy "Dispute response recorded" (Some milestoneIndex) reason
+        create this with
+          progress = replaceAt milestoneIndex (p with disputeResponse = reason) progress
+          history = history ++ [event]
+
+    -- M2 uses bilateral settlement. No compulsory mediator or unilateral ruling.
+    choice ResolveDispute : ContractId Agreement
+      with
+        milestoneIndex : Int
+        approve : Bool
+        reason : Text
+      controller client, contractor
+      do
+        p <- atIndex milestoneIndex progress
+        assertMsg "Resolution requires an open dispute and reason" (p.stage == Disputed && reason /= "")
+        event <- entry client "Dispute resolved by both parties" (Some milestoneIndex) reason
+        create this with
+          progress = replaceAt milestoneIndex (p with stage = if approve then PaymentDue else CorrectionRequested; reviewReason = reason) progress
+          history = history ++ [event]
+
+    -- Amendments are possible only before any work starts. This deliberately
+    -- preserves approved amounts and submitted evidence in this first baseline.
+    choice AmendTerms : ContractId Agreement
+      with
+        replacement : Terms
+        reason : Text
+      controller client, contractor
+      do
+        assertMsg "Amendments require a reason and valid terms for this project" (reason /= "" && validTerms replacement && replacement.projectId == terms.projectId)
+        assertMsg "This baseline only amends unstarted agreements" (all (\p -> p.stage == Ready && null p.evidence) progress)
+        event <- entry client "Terms amended by both parties" None reason
+        create this with
+          terms = replacement
+          progress = map (const initialProgress) replacement.milestones
+          revision = revision + 1
+          history = history ++ [event]
+
+    choice ReportPayment : ContractId Agreement
+      with
+        milestoneIndex : Int
+        reference : Text
+      controller client
+      do
+        p <- atIndex milestoneIndex progress
+        assertMsg "A payment report needs an undisputed payment obligation and reference" (p.stage == PaymentDue && reference /= "")
+        event <- entry client "Payment self-reported" (Some milestoneIndex) "Unverified external payment report"
+        create this with
+          progress = replaceAt milestoneIndex (p with stage = PaymentSelfReported; paymentReference = reference) progress
+          history = history ++ [event]
+
+    choice AcknowledgePayment : ContractId Agreement
+      with milestoneIndex : Int
+      controller contractor
+      do
+        p <- atIndex milestoneIndex progress
+        assertMsg "Only a reported payment may be acknowledged" (p.stage == PaymentSelfReported)
+        event <- entry contractor "Payment mutually acknowledged" (Some milestoneIndex) "Mutual acknowledgement is not verified bank settlement"
+        create this with
+          progress = replaceAt milestoneIndex (p with stage = PaymentAcknowledged) progress
+          history = history ++ [event]
+
+    choice RejectPaymentReport : ContractId Agreement
+      with
+        milestoneIndex : Int
+        reason : Text
+      controller contractor
+      do
+        p <- atIndex milestoneIndex progress
+        assertMsg "A rejection requires a reported payment and reason" (p.stage == PaymentSelfReported && reason /= "")
+        event <- entry contractor "Payment report rejected" (Some milestoneIndex) reason
+        create this with
+          progress = replaceAt milestoneIndex (p with stage = PaymentDue; reviewReason = reason; paymentReference = "") progress
+          history = history ++ [event]
+
+    choice CloseJob : ContractId ClosedJob
+      controller client, contractor
+      do
+        assertMsg "Every milestone must be mutually acknowledged before closure" (all (\p -> p.stage == PaymentAcknowledged) progress)
+        event <- entry client "Job closed by both parties" None "All milestone payment reports mutually acknowledged"
+        create ClosedJob with client; contractor; terms; progress; history = history ++ [event]; revision
+
+template ClosedJob
+  with
+    client : Party
+    contractor : Party
+    terms : Terms
+    progress : [Progress]
+    history : [AuditEntry]
+    revision : Int
+  where
+    signatory client, contractor

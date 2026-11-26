@@ -1,0 +1,10 @@
+sdk-version: 3.6.3
+name: retainflow
+source: daml
+version: 0.1.0
+dependencies:
+  - daml-prim
+  - daml-stdlib
+  - daml-script
+build-options:
+  - --target=2.1

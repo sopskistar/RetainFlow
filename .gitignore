@@ -148,6 +148,14 @@ vite.config.ts.timestamp-*
 # Astro generated types
 .astro/
 
+# Project-local Canton toolchain and ledger state
+.tools/
+.daml/
+.local/
+*.dar
+*.hprof
+.hallmark/salt
+
 # Turbo Repo (https://turborepo.dev/)
 .turbo
 

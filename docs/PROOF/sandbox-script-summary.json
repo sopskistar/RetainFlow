@@ -1,0 +1,75 @@
+{
+  "RetainFlow.Tests:invalidTermsAndEvidenceRejected": {
+    "result": {
+
+    }
+  },
+  "RetainFlow.Tests:clientCannotManufactureAgreement": {
+    "result": {
+
+    }
+  },
+  "RetainFlow.Tests:expiredProposalRejected": {
+    "result": {
+
+    }
+  },
+  "RetainFlow.Tests:workerCannotApproveOwnWork": {
+    "result": {
+
+    }
+  },
+  "RetainFlow.Tests:happyPath": {
+    "result": {
+
+    }
+  },
+  "RetainFlow.Tests:unilateralAmendmentRejected": {
+    "result": {
+
+    }
+  },
+  "RetainFlow.Tests:declineAndWithdraw": {
+    "result": {
+
+    }
+  },
+  "RetainFlow.Tests:clientCannotAcceptForWorker": {
+    "result": {
+
+    }
+  },
+  "RetainFlow.Tests:disputeCannotBeBypassed": {
+    "result": {
+
+    }
+  },
+  "RetainFlow.Tests:outsiderPrivacyAndAuthorization": {
+    "result": {
+
+    }
+  },
+  "RetainFlow.Tests:paymentReportsAreNotSettlement": {
+    "result": {
+
+    }
+  },
+  "RetainFlow.Tests:duplicateAndStaleRequestsFail": {
+    "result": {
+
+    }
+  },
+  "RetainFlow.Tests:setup": {
+    "result": {
+      "_1": "BrotherAsClient-b083556e::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d",
+      "_2": "HiredPainter-d0e148c9::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d",
+      "_3": "UnrelatedParty-9b40d50c::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d",
+      "_4": "00edf96d012868fe6923f933fc3f9ed6cbc0b3a95332c4279548970922eca44f8eca121220b52b42b4f74d98633be5e2f3910887de6a39b1cf0a4cba3c962e7bbbe9e86ba4"
+    }
+  },
+  "RetainFlow.Tests:correctionPreservesEvidence": {
+    "result": {
+
+    }
+  }
+}

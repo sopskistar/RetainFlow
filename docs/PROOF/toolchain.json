@@ -1,0 +1,7 @@
+{
+  "sdk": "3.6.3",
+  "archiveSha256": "cda4f206ce7b4e281c1d6956ee63f10cd31d22e0258e1ea42ae31bc6841f2a54",
+  "jdk": "Temurin 21.0.13.1+2",
+  "jdkArchiveSha256": "bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e",
+  "note": "SDK digest is locally computed; JDK digest matched published Adoptium metadata"
+}

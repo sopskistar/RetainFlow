@@ -1,0 +1,31 @@
+{
+  "runs": [
+    {
+      "environment": "local compiler",
+      "command": [
+        "bash",
+        "scripts/dpm.sh",
+        "build"
+      ],
+      "startedAt": "2026-11-26T16:11:16.081412+00:00",
+      "exitCode": 0
+    },
+    {
+      "environment": "Daml IDE reference ledger; not Canton LocalNet",
+      "command": [
+        "bash",
+        "scripts/dpm.sh",
+        "test",
+        "--show-coverage"
+      ],
+      "startedAt": "2026-11-26T16:11:46.337452+00:00",
+      "exitCode": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "contracts/.daml/dist/retainflow-0.1.0.dar",
+      "sha256": "aecf19fc8441c3fb1a1934ca4eaf3c2c2ef87c9f32b39649a122fdc80a882530"
+    }
+  ]
+}

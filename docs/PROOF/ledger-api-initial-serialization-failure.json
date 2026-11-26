@@ -1,0 +1,512 @@
+{
+  "environment": "Canton 3.6.3 single-participant sandbox; unauthenticated trusted synthetic harness, not LocalNet or production",
+  "runId": "7ec45e92cb",
+  "records": [
+    {
+      "label": "Actual node version",
+      "path": "/v2/version",
+      "request": null,
+      "status": 200,
+      "response": {
+        "version": "3.6.3",
+        "features": {
+          "experimental": {
+            "staticTime": {
+              "supported": false
+            },
+            "commandInspectionService": {
+              "supported": true
+            }
+          },
+          "userManagement": {
+            "supported": true,
+            "maxRightsPerUser": 1000,
+            "maxUsersPageSize": 1000
+          },
+          "partyManagement": {
+            "maxPartiesPageSize": 10000
+          },
+          "offsetCheckpoint": {
+            "maxOffsetCheckpointEmissionDelay": {
+              "seconds": 75,
+              "nanos": 0,
+              "unknownFields": {
+                "fields": {}
+              }
+            }
+          },
+          "packageFeature": {
+            "maxVettedPackagesPageSize": 100
+          }
+        }
+      }
+    },
+    {
+      "label": "Allocate brother-client",
+      "path": "/v2/parties",
+      "request": {
+        "partyIdHint": "rf-7ec45e92cb-brother-client"
+      },
+      "status": 200,
+      "response": {
+        "partyDetails": {
+          "party": "rf-7ec45e92cb-brother-client::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d",
+          "isLocal": true,
+          "localMetadata": {
+            "resourceVersion": "0",
+            "annotations": {}
+          },
+          "identityProviderId": ""
+        }
+      }
+    },
+    {
+      "label": "Allocate hired-painter",
+      "path": "/v2/parties",
+      "request": {
+        "partyIdHint": "rf-7ec45e92cb-hired-painter"
+      },
+      "status": 200,
+      "response": {
+        "partyDetails": {
+          "party": "rf-7ec45e92cb-hired-painter::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d",
+          "isLocal": true,
+          "localMetadata": {
+            "resourceVersion": "0",
+            "annotations": {}
+          },
+          "identityProviderId": ""
+        }
+      }
+    },
+    {
+      "label": "Allocate outsider",
+      "path": "/v2/parties",
+      "request": {
+        "partyIdHint": "rf-7ec45e92cb-outsider"
+      },
+      "status": 200,
+      "response": {
+        "partyDetails": {
+          "party": "rf-7ec45e92cb-outsider::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d",
+          "isLocal": true,
+          "localMetadata": {
+            "resourceVersion": "0",
+            "annotations": {}
+          },
+          "identityProviderId": ""
+        }
+      }
+    },
+    {
+      "label": "Client creates proposal",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "retainflow-7ec45e92cb-7a085bce422c",
+          "userId": "participant_admin",
+          "actAs": [
+            "rf-7ec45e92cb-brother-client::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d"
+          ],
+          "commands": [
+            {
+              "CreateCommand": {
+                "templateId": "#retainflow:RetainFlow.Agreement:Proposal",
+                "createArguments": {
+                  "client": "rf-7ec45e92cb-brother-client::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d",
+                  "contractor": "rf-7ec45e92cb-hired-painter::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d",
+                  "terms": {
+                    "projectId": "fictional-painting-7ec45e92cb",
+                    "scope": "Fictional rehearsal: paint one room at the client's own property",
+                    "materialsResponsibility": "Client supplies primer, paint and filler",
+                    "laborResponsibility": "Hired worker supplies tools, labor and cleanup",
+                    "disputePath": "Both parties agree correction or payment; no mandatory reviewer",
+                    "totalKobo": "12000000",
+                    "milestones": [
+                      {
+                        "title": "Preparation",
+                        "amountKobo": "3000000",
+                        "acceptanceCriteria": "Cracks filled, surfaces sanded, fittings protected",
+                        "dueDate": "2030-01-17"
+                      },
+                      {
+                        "title": "Painting",
+                        "amountKobo": "6000000",
+                        "acceptanceCriteria": "Primer and two even coats with no runs",
+                        "dueDate": "2030-01-17"
+                      },
+                      {
+                        "title": "Inspection",
+                        "amountKobo": "3000000",
+                        "acceptanceCriteria": "Touch-ups accepted and site cleaned",
+                        "dueDate": "2030-01-17"
+                      }
+                    ]
+                  },
+                  "expiresAt": "2026-12-03T16:26:38.637432+00:00"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "transaction": {
+          "updateId": "1220a6bdbfa5378a2a5e71b3bada1bad20d97f3e94a450eea0bb2baaeca2bdacb37a",
+          "commandId": "retainflow-7ec45e92cb-7a085bce422c",
+          "workflowId": "",
+          "effectiveAt": "2026-11-26T16:26:39.791810Z",
+          "events": [
+            {
+              "CreatedEvent": {
+                "offset": 337,
+                "nodeId": 0,
+                "contractId": "00e8b58d4f15732d998d14ab2446c9a878ea62b46e3455ae89e3acb266c26e836dca121220fdc0abcd29dd27ac234fe630f3e01a71a3bb515259d38560cb7d3c4aeff0ddc4",
+                "templateId": "d9b505f0ccb944c0263a5d7b48d8c5cd2abe21a36e52a218e64896d8a5b858fc:RetainFlow.Agreement:Proposal",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "client": "rf-7ec45e92cb-brother-client::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d",
+                  "contractor": "rf-7ec45e92cb-hired-painter::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d",
+                  "terms": {
+                    "projectId": "fictional-painting-7ec45e92cb",
+                    "scope": "Fictional rehearsal: paint one room at the client's own property",
+                    "materialsResponsibility": "Client supplies primer, paint and filler",
+                    "laborResponsibility": "Hired worker supplies tools, labor and cleanup",
+                    "disputePath": "Both parties agree correction or payment; no mandatory reviewer",
+                    "totalKobo": "12000000",
+                    "milestones": [
+                      {
+                        "title": "Preparation",
+                        "amountKobo": "3000000",
+                        "acceptanceCriteria": "Cracks filled, surfaces sanded, fittings protected",
+                        "dueDate": "2030-01-17"
+                      },
+                      {
+                        "title": "Painting",
+                        "amountKobo": "6000000",
+                        "acceptanceCriteria": "Primer and two even coats with no runs",
+                        "dueDate": "2030-01-17"
+                      },
+                      {
+                        "title": "Inspection",
+                        "amountKobo": "3000000",
+                        "acceptanceCriteria": "Touch-ups accepted and site cleaned",
+                        "dueDate": "2030-01-17"
+                      }
+                    ]
+                  },
+                  "expiresAt": "2026-12-03T16:26:38.637432Z"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "rf-7ec45e92cb-brother-client::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d"
+                ],
+                "signatories": [
+                  "rf-7ec45e92cb-brother-client::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d"
+                ],
+                "observers": [
+                  "rf-7ec45e92cb-hired-painter::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d"
+                ],
+                "createdAt": "2026-11-26T16:26:39.791810Z",
+                "packageName": "retainflow",
+                "representativePackageId": "d9b505f0ccb944c0263a5d7b48d8c5cd2abe21a36e52a218e64896d8a5b858fc",
+                "acsDelta": true
+              }
+            }
+          ],
+          "offset": 337,
+          "synchronizerId": "synchronizer-1::12205f70f7ab1e6300f0297841d14c9e706dc9fb5dc1518fdc75bf520ca719b6f4bc",
+          "traceContext": {
+            "traceparent": "00-787851ab3d33840051cfa4ca242c7708-d6a3f2584faaba9d-03",
+            "tracestate": null
+          },
+          "recordTime": "2026-11-26T16:26:40.075482Z",
+          "externalTransactionHash": null,
+          "paidTrafficCost": 0,
+          "transactionHash": null
+        }
+      }
+    },
+    {
+      "label": "Reject client accepting for worker",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "retainflow-7ec45e92cb-a3d439a3430c",
+          "userId": "participant_admin",
+          "actAs": [
+            "rf-7ec45e92cb-brother-client::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "#retainflow:RetainFlow.Agreement:Proposal",
+                "contractId": "00e8b58d4f15732d998d14ab2446c9a878ea62b46e3455ae89e3acb266c26e836dca121220fdc0abcd29dd27ac234fe630f3e01a71a3bb515259d38560cb7d3c4aeff0ddc4",
+                "choice": "Accept",
+                "choiceArgument": {}
+              }
+            }
+          ]
+        }
+      },
+      "status": 400,
+      "response": {
+        "code": "DAML_AUTHORIZATION_ERROR",
+        "cause": "Interpretation error: Error: node NodeId(0) (d9b505f0ccb944c0263a5d7b48d8c5cd2abe21a36e52a218e64896d8a5b858fc:RetainFlow.Agreement:Proposal) requires authorizers rf-7ec45e92cb-hired-painter::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d, but only rf-7ec45e92cb-brother-client::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d were given",
+        "correlationId": "0d3c6014-86f2-4506-85ff-aa2c0f5cafb8",
+        "traceId": "6d8665d93279d8b4ebaab58b234987f7",
+        "context": {
+          "participant": "'sandbox'",
+          "category": "8",
+          "tid": "6d8665d93279d8b4ebaab58b234987f7",
+          "definite_answer": "false",
+          "commands": "{readAs: [], deduplicationPeriod: {duration: 'PT168H'}, submittedAt: '2026-11-26T16:26:41.207610Z', submissionId: '0d3c6014-86f2-4506-85ff-aa2c0f5cafb8', actAs: ['rf-7ec45e92cb-brother-client::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d'], commandId: 'retainflow-7ec45e92cb-a3d439a3430c', userId: 'participant_admin', workflowId: }"
+        },
+        "resources": [],
+        "errorCategory": 8,
+        "grpcCodeValue": 3,
+        "retryInfo": null,
+        "definiteAnswer": null
+      }
+    },
+    {
+      "label": "Worker separately accepts",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "retainflow-7ec45e92cb-4b5dfc1bff90",
+          "userId": "participant_admin",
+          "actAs": [
+            "rf-7ec45e92cb-hired-painter::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "#retainflow:RetainFlow.Agreement:Proposal",
+                "contractId": "00e8b58d4f15732d998d14ab2446c9a878ea62b46e3455ae89e3acb266c26e836dca121220fdc0abcd29dd27ac234fe630f3e01a71a3bb515259d38560cb7d3c4aeff0ddc4",
+                "choice": "Accept",
+                "choiceArgument": {}
+              }
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "transaction": {
+          "updateId": "1220d41f5fbffbd691c5678785eab6c6a8d030c7c506ae528bb93870a33061c0ee3a",
+          "commandId": "retainflow-7ec45e92cb-4b5dfc1bff90",
+          "workflowId": "",
+          "effectiveAt": "2026-11-26T16:26:42.287547Z",
+          "events": [
+            {
+              "ArchivedEvent": {
+                "offset": 340,
+                "nodeId": 0,
+                "contractId": "00e8b58d4f15732d998d14ab2446c9a878ea62b46e3455ae89e3acb266c26e836dca121220fdc0abcd29dd27ac234fe630f3e01a71a3bb515259d38560cb7d3c4aeff0ddc4",
+                "templateId": "d9b505f0ccb944c0263a5d7b48d8c5cd2abe21a36e52a218e64896d8a5b858fc:RetainFlow.Agreement:Proposal",
+                "witnessParties": [
+                  "rf-7ec45e92cb-hired-painter::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d"
+                ],
+                "packageName": "retainflow",
+                "implementedInterfaces": []
+              }
+            },
+            {
+              "CreatedEvent": {
+                "offset": 340,
+                "nodeId": 1,
+                "contractId": "00c0eefd5c006bfe4ae1b79acfe60e10be2d5a746ce4f64a118404b8c5ce00147cca121220060489ecde5327f83895f0a58d469665849f2ee3cab1a6414890d5417a6f9b53",
+                "templateId": "d9b505f0ccb944c0263a5d7b48d8c5cd2abe21a36e52a218e64896d8a5b858fc:RetainFlow.Agreement:Agreement",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "client": "rf-7ec45e92cb-brother-client::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d",
+                  "contractor": "rf-7ec45e92cb-hired-painter::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d",
+                  "terms": {
+                    "projectId": "fictional-painting-7ec45e92cb",
+                    "scope": "Fictional rehearsal: paint one room at the client's own property",
+                    "materialsResponsibility": "Client supplies primer, paint and filler",
+                    "laborResponsibility": "Hired worker supplies tools, labor and cleanup",
+                    "disputePath": "Both parties agree correction or payment; no mandatory reviewer",
+                    "totalKobo": "12000000",
+                    "milestones": [
+                      {
+                        "title": "Preparation",
+                        "amountKobo": "3000000",
+                        "acceptanceCriteria": "Cracks filled, surfaces sanded, fittings protected",
+                        "dueDate": "2030-01-17"
+                      },
+                      {
+                        "title": "Painting",
+                        "amountKobo": "6000000",
+                        "acceptanceCriteria": "Primer and two even coats with no runs",
+                        "dueDate": "2030-01-17"
+                      },
+                      {
+                        "title": "Inspection",
+                        "amountKobo": "3000000",
+                        "acceptanceCriteria": "Touch-ups accepted and site cleaned",
+                        "dueDate": "2030-01-17"
+                      }
+                    ]
+                  },
+                  "progress": [
+                    {
+                      "stage": "Ready",
+                      "evidence": [],
+                      "reviewReason": "",
+                      "disputeResponse": "",
+                      "paymentReference": ""
+                    },
+                    {
+                      "stage": "Ready",
+                      "evidence": [],
+                      "reviewReason": "",
+                      "disputeResponse": "",
+                      "paymentReference": ""
+                    },
+                    {
+                      "stage": "Ready",
+                      "evidence": [],
+                      "reviewReason": "",
+                      "disputeResponse": "",
+                      "paymentReference": ""
+                    }
+                  ],
+                  "history": [
+                    {
+                      "actor": "rf-7ec45e92cb-hired-painter::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d",
+                      "action": "Agreement accepted",
+                      "milestoneIndex": null,
+                      "reason": "Both parties committed to the proposed terms",
+                      "recordedAt": "2026-11-26T16:26:42.287547Z"
+                    }
+                  ],
+                  "revision": "1"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "rf-7ec45e92cb-hired-painter::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d"
+                ],
+                "signatories": [
+                  "rf-7ec45e92cb-brother-client::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d",
+                  "rf-7ec45e92cb-hired-painter::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d"
+                ],
+                "observers": [],
+                "createdAt": "2026-11-26T16:26:42.287547Z",
+                "packageName": "retainflow",
+                "representativePackageId": "d9b505f0ccb944c0263a5d7b48d8c5cd2abe21a36e52a218e64896d8a5b858fc",
+                "acsDelta": true
+              }
+            }
+          ],
+          "offset": 340,
+          "synchronizerId": "synchronizer-1::12205f70f7ab1e6300f0297841d14c9e706dc9fb5dc1518fdc75bf520ca719b6f4bc",
+          "traceContext": {
+            "traceparent": "00-d73c9571a57e94532680cd235fc3c6ec-90df7abab0160a20-03",
+            "tracestate": null
+          },
+          "recordTime": "2026-11-26T16:26:42.562843Z",
+          "externalTransactionHash": null,
+          "paidTrafficCost": 0,
+          "transactionHash": null
+        }
+      }
+    },
+    {
+      "label": "Reject duplicate acceptance",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "retainflow-7ec45e92cb-2fd34989eabf",
+          "userId": "participant_admin",
+          "actAs": [
+            "rf-7ec45e92cb-hired-painter::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "#retainflow:RetainFlow.Agreement:Proposal",
+                "contractId": "00e8b58d4f15732d998d14ab2446c9a878ea62b46e3455ae89e3acb266c26e836dca121220fdc0abcd29dd27ac234fe630f3e01a71a3bb515259d38560cb7d3c4aeff0ddc4",
+                "choice": "Accept",
+                "choiceArgument": {}
+              }
+            }
+          ]
+        }
+      },
+      "status": 404,
+      "response": {
+        "code": "CONTRACT_NOT_FOUND",
+        "cause": "Contract could not be found with id 00e8b58d4f15732d998d14ab2446c9a878ea62b46e3455ae89e3acb266c26e836dca121220fdc0abcd29dd27ac234fe630f3e01a71a3bb515259d38560cb7d3c4aeff0ddc4",
+        "correlationId": "1272ff64-5d4d-4dbe-8bf0-74ba87466157",
+        "traceId": "1b1e554cef2f758d2027bf85a009788b",
+        "context": {
+          "participant": "'sandbox'",
+          "category": "11",
+          "tid": "1b1e554cef2f758d2027bf85a009788b",
+          "definite_answer": "false",
+          "commands": "{readAs: [], deduplicationPeriod: {duration: 'PT168H'}, submittedAt: '2026-11-26T16:26:43.313017Z', submissionId: '1272ff64-5d4d-4dbe-8bf0-74ba87466157', actAs: ['rf-7ec45e92cb-hired-painter::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d'], commandId: 'retainflow-7ec45e92cb-2fd34989eabf', userId: 'participant_admin', workflowId: }"
+        },
+        "resources": [
+          [
+            "CONTRACT_ID",
+            "00e8b58d4f15732d998d14ab2446c9a878ea62b46e3455ae89e3acb266c26e836dca121220fdc0abcd29dd27ac234fe630f3e01a71a3bb515259d38560cb7d3c4aeff0ddc4"
+          ]
+        ],
+        "errorCategory": 11,
+        "grpcCodeValue": 5,
+        "retryInfo": null,
+        "definiteAnswer": null
+      }
+    },
+    {
+      "label": "Worker submits milestone 1",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "retainflow-7ec45e92cb-fde3ad9fa38e",
+          "userId": "participant_admin",
+          "actAs": [
+            "rf-7ec45e92cb-hired-painter::1220ab8723727dcdbf04bdacf2fb263370b0948a680dafeb4c3eedd0dffebda72f6d"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "#retainflow:RetainFlow.Agreement:Agreement",
+                "contractId": "00c0eefd5c006bfe4ae1b79acfe60e10be2d5a746ce4f64a118404b8c5ce00147cca121220060489ecde5327f83895f0a58d469665849f2ee3cab1a6414890d5417a6f9b53",
+                "choice": "SubmitWork",
+                "choiceArgument": {
+                  "milestoneIndex": 0,
+                  "sha256": "d2d71fba5af193b46137d722c6aa28e7cd3ff10fa4783080b6f577d6665fa74d",
+                  "storageReference": "private:synthetic-7ec45e92cb-0",
+                  "notes": "Synthetic fixture, not real work evidence"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": 500,
+      "response": {
+        "code": "LEDGER_API_INTERNAL_ERROR",
+        "cause": "Expected ujson.Str (data: 0)",
+        "correlationId": "b7d80fc71ad553f862f08bc9ca7e6bd4",
+        "traceId": "b7d80fc71ad553f862f08bc9ca7e6bd4",
+        "context": {
+          "throwableO": "Some(ujson.Value$InvalidData: Expected ujson.Str (data: 0))"
+        },
+        "resources": [],
+        "errorCategory": 4,
+        "grpcCodeValue": 13,
+        "retryInfo": null,
+        "definiteAnswer": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+module RetainFlow.Tests where
+
+import Daml.Script
+import DA.Date (date, Month(..))
+import DA.Action (foldlA)
+import DA.Optional (isSome)
+import DA.List (head)
+import DA.Time (addRelTime, days)
+import RetainFlow.Agreement
+
+sampleTerms : Terms
+sampleTerms = Terms with
+  projectId = "fictional-painting-001"
+  scope = "Fictional rehearsal: prepare and paint one room at the client's own property"
+  materialsResponsibility = "Client supplies paint, primer and filler"
+  laborResponsibility = "Hired painter supplies labor, tools and cleanup"
+  disputePath = "Both parties discuss and jointly approve correction or payment; no mandatory mediator"
+  totalKobo = 12000000
+  milestones =
+    [ MilestoneTerms "Preparation" 3000000 "Fill cracks, sand and protect fittings" (date 2030 Jan 15)
+    , MilestoneTerms "Painting" 6000000 "Primer and two even coats, no visible runs" (date 2030 Jan 16)
+    , MilestoneTerms "Inspection" 3000000 "Touch-ups completed and site cleaned" (date 2030 Jan 17)
+    ]
+
+setup : Script (Party, Party, Party, ContractId Proposal)
+setup = do
+  client <- allocateParty "BrotherAsClient"
+  worker <- allocateParty "HiredPainter"
+  outsider <- allocateParty "UnrelatedParty"
+  now <- getTime
+  proposal <- submit client $ createCmd Proposal with
+    client; contractor = worker; terms = sampleTerms; expiresAt = addRelTime now (days 7)
+  pure (client, worker, outsider, proposal)
+
+accept : Party -> ContractId Proposal -> Script (ContractId Agreement)
+accept worker proposal = submit worker $ exerciseCmd proposal Accept
+
+submitProof : Party -> ContractId Agreement -> Int -> Script (ContractId Agreement)
+submitProof worker activeId milestoneIndex = submit worker $ exerciseCmd activeId SubmitWork with
+  milestoneIndex
+  sha256 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  storageReference = "private:fictional-rehearsal-evidence"
+  notes = "Synthetic evidence fixture; no real property photos"
+
+happyPath : Script ()
+happyPath = do
+  (client, worker, _, proposal) <- setup
+  activeId <- accept worker proposal
+  final <- foldlA (\cid milestoneIndex -> do
+    submitted <- submitProof worker cid milestoneIndex
+    approved <- submit client $ exerciseCmd submitted ApproveWork with milestoneIndex
+    reported <- submit client $ exerciseCmd approved ReportPayment with milestoneIndex; reference = "SYNTHETIC-REHEARSAL-NO-MONEY-MOVED"
+    submit worker $ exerciseCmd reported AcknowledgePayment with milestoneIndex
+    ) activeId [0, 1, 2]
+  closed <- submitMulti [client, worker] [] $ exerciseCmd final CloseJob
+  result <- queryContractId client closed
+  assert (isSome result)
+  debug ("PASS: proposal, separate-party acceptance, three milestones, mutual acknowledgements, bilateral close", closed)
+
+clientCannotAcceptForWorker : Script ()
+clientCannotAcceptForWorker = do
+  (client, _, _, proposal) <- setup
+  submitMustFail client $ exerciseCmd proposal Accept
+  debug "PASS: client-only acceptance rejected"
+
+clientCannotManufactureAgreement : Script ()
+clientCannotManufactureAgreement = do
+  (client, worker, _, _) <- setup
+  submitMustFail client $ createCmd Agreement with
+    client; contractor = worker; terms = sampleTerms
+    progress = map (const initialProgress) sampleTerms.milestones
+    history = []; revision = 1
+  debug "PASS: unilateral bilateral-contract creation rejected"
+
+workerCannotApproveOwnWork : Script ()
+workerCannotApproveOwnWork = do
+  (_, worker, _, proposal) <- setup
+  activeId <- accept worker proposal
+  submitted <- submitProof worker activeId 0
+  submitMustFail worker $ exerciseCmd submitted ApproveWork with milestoneIndex = 0
+  debug "PASS: worker self-approval rejected"
+
+outsiderPrivacyAndAuthorization : Script ()
+outsiderPrivacyAndAuthorization = do
+  (_, worker, outsider, proposal) <- setup
+  hiddenProposals <- query @Proposal outsider
+  assert (null hiddenProposals)
+  activeId <- accept worker proposal
+  hidden <- query @Agreement outsider
+  assert (null hidden)
+  submitMustFail outsider $ exerciseCmd activeId OpenDispute with raisedBy = outsider; milestoneIndex = 0; reason = "Unauthorized"
+  submitMustFail outsider $ exerciseCmd activeId SubmitWork with
+    milestoneIndex = 0; sha256 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    storageReference = "private:outsider"; notes = "Unauthorized"
+  debug "PASS: outsider query reveals no terms; outsider choices rejected"
+
+unilateralAmendmentRejected : Script ()
+unilateralAmendmentRejected = do
+  (client, worker, _, proposal) <- setup
+  activeId <- accept worker proposal
+  let replacement = sampleTerms with scope = "New mutually accepted scope"
+  submitMustFail client $ exerciseCmd activeId AmendTerms with replacement; reason = "Client alone"
+  submitMustFail worker $ exerciseCmd activeId AmendTerms with replacement; reason = "Worker alone"
+  amended <- submitMulti [client, worker] [] $ exerciseCmd activeId AmendTerms with replacement; reason = "Both accepted"
+  value <- queryContractId worker amended
+  assert (fmap (.revision) value == Some 2)
+  debug "PASS: unilateral amendments rejected; bilateral amendment accepted"
+
+correctionPreservesEvidence : Script ()
+correctionPreservesEvidence = do
+  (client, worker, _, proposal) <- setup
+  activeId <- accept worker proposal
+  submitted <- submitProof worker activeId 0
+  correction <- submit client $ exerciseCmd submitted RequestCorrection with milestoneIndex = 0; reason = "Sand the window reveal"
+  resubmitted <- submitProof worker correction 0
+  Some result <- queryContractId client resubmitted
+  assert (length (head result.progress).evidence == 2)
+  assert (length result.history == 4)
+  submitMustFail client $ exerciseCmd resubmitted AmendTerms with replacement = sampleTerms; reason = "Cannot rewrite work history"
+  debug "PASS: corrections preserve both evidence packs and event history"
+
+disputeCannotBeBypassed : Script ()
+disputeCannotBeBypassed = do
+  (client, worker, _, proposal) <- setup
+  activeId <- accept worker proposal
+  submitted <- submitProof worker activeId 0
+  disputed <- submit client $ exerciseCmd submitted OpenDispute with raisedBy = client; milestoneIndex = 0; reason = "Coverage disputed"
+  submitMustFail client $ exerciseCmd disputed ApproveWork with milestoneIndex = 0
+  submitMustFail client $ exerciseCmd disputed ReportPayment with milestoneIndex = 0; reference = "No bypass"
+  submitMustFail worker $ exerciseCmd disputed AcknowledgePayment with milestoneIndex = 0
+  submitMustFail client $ exerciseCmd disputed ResolveDispute with milestoneIndex = 0; approve = True; reason = "Unilateral"
+  response <- submit worker $ exerciseCmd disputed RespondToDispute with respondedBy = worker; milestoneIndex = 0; reason = "Will correct the patch"
+  correction <- submitMulti [client, worker] [] $ exerciseCmd response ResolveDispute with milestoneIndex = 0; approve = False; reason = "Both agree to rework"
+  resubmitted <- submitProof worker correction 0
+  disputedAgain <- submit worker $ exerciseCmd resubmitted OpenDispute with raisedBy = worker; milestoneIndex = 0; reason = "Request joint review"
+  resolved <- submitMulti [client, worker] [] $ exerciseCmd disputedAgain ResolveDispute with milestoneIndex = 0; approve = True; reason = "Both inspected and accepted"
+  Some value <- queryContractId client resolved
+  assert ((head value.progress).stage == PaymentDue)
+  debug "PASS: dispute bypass rejected; response, rework, reopened dispute and joint settlement accepted"
+
+paymentReportsAreNotSettlement : Script ()
+paymentReportsAreNotSettlement = do
+  (client, worker, _, proposal) <- setup
+  activeId <- accept worker proposal
+  submitMustFail client $ exerciseCmd activeId ReportPayment with milestoneIndex = 0; reference = "Before approval"
+  submitted <- submitProof worker activeId 0
+  approved <- submit client $ exerciseCmd submitted ApproveWork with milestoneIndex = 0
+  reported <- submit client $ exerciseCmd approved ReportPayment with milestoneIndex = 0; reference = "Unverified report"
+  submitMustFail client $ exerciseCmd reported AcknowledgePayment with milestoneIndex = 0
+  rejected <- submit worker $ exerciseCmd reported RejectPaymentReport with milestoneIndex = 0; reason = "Not received"
+  Some result <- queryContractId client rejected
+  assert ((head result.progress).stage == PaymentDue)
+  assert ((head result.progress).paymentReference == "")
+  debug "PASS: payer cannot confirm settlement; worker can reject report"
+
+duplicateAndStaleRequestsFail : Script ()
+duplicateAndStaleRequestsFail = do
+  (client, worker, _, proposal) <- setup
+  activeId <- accept worker proposal
+  submitMustFail worker $ exerciseCmd proposal Accept
+  submitted <- submitProof worker activeId 0
+  submitMustFail worker $ exerciseCmd activeId SubmitWork with
+    milestoneIndex = 0; sha256 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    storageReference = "private:duplicate"; notes = "Stale request"
+  approved <- submit client $ exerciseCmd submitted ApproveWork with milestoneIndex = 0
+  reported <- submit client $ exerciseCmd approved ReportPayment with milestoneIndex = 0; reference = "Fictional report"
+  acknowledged <- submit worker $ exerciseCmd reported AcknowledgePayment with milestoneIndex = 0
+  submitMustFail worker $ exerciseCmd reported AcknowledgePayment with milestoneIndex = 0
+  submitMustFail client $ exerciseCmd acknowledged ReportPayment with milestoneIndex = 0; reference = "Duplicate report"
+  submitMultiMustFail [client, worker] [] $ exerciseCmd acknowledged CloseJob
+  debug "PASS: duplicate acceptance/receipt, stale write and premature closure rejected"
+
+declineAndWithdraw : Script ()
+declineAndWithdraw = do
+  (client, worker, _, proposal) <- setup
+  declined <- submit worker $ exerciseCmd proposal Decline with reason = "Due date unavailable"
+  assert . isSome =<< queryContractId client declined
+  submitMustFail worker $ exerciseCmd proposal Accept
+  (otherClient, otherWorker, _, otherProposal) <- setup
+  withdrawn <- submit otherClient $ exerciseCmd otherProposal Withdraw with reason = "Revised schedule needed"
+  assert . isSome =<< queryContractId otherWorker withdrawn
+  submitMustFail otherWorker $ exerciseCmd otherProposal Accept
+  debug "PASS: decline and withdrawal prevent subsequent acceptance"
+
+invalidTermsAndEvidenceRejected : Script ()
+invalidTermsAndEvidenceRejected = do
+  (client, worker, _, proposal) <- setup
+  now <- getTime
+  let invalid = sampleTerms with totalKobo = 1
+  submitMustFail client $ createCmd Proposal with client; contractor = worker; terms = invalid; expiresAt = addRelTime now (days 1)
+  submitMustFail client $ createCmd Proposal with client; contractor = client; terms = sampleTerms; expiresAt = addRelTime now (days 1)
+  activeId <- accept worker proposal
+  submitMustFail worker $ exerciseCmd activeId SubmitWork with milestoneIndex = -1; sha256 = "bad"; storageReference = "private:x"; notes = "Invalid"
+  submitMustFail worker $ exerciseCmd activeId SubmitWork with milestoneIndex = 0; sha256 = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"; storageReference = "private:x"; notes = "Not hexadecimal"
+  debug "PASS: invalid totals, role collision, indices and evidence hashes rejected"
+
+expiredProposalRejected : Script ()
+expiredProposalRejected = do
+  (client, worker, _, _) <- setup
+  now <- getTime
+  expired <- submit client $ createCmd Proposal with client; contractor = worker; terms = sampleTerms; expiresAt = now
+  submitMustFail worker $ exerciseCmd expired Accept
+  debug "PASS: expired proposal rejected using ledger time"

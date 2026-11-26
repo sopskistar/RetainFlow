@@ -1,0 +1,17 @@
+Picked up JAVA_TOOL_OPTIONS: -Xmx512m
+Nov 26, 2026 11:19:39 AM io.grpc.netty.shaded.io.grpc.netty.TcpMetrics loadEpollInfo
+INFO: Epoll available during static init of TcpMetrics:true
+[DA.Internal.Prelude:557]: \"PASS: client-only acceptance rejected\"
+[DA.Internal.Prelude:557]: \"PASS: unilateral bilateral-contract creation rejected\"
+[DA.Internal.Prelude:557]: \"PASS: corrections preserve both evidence packs and event history\"
+[DA.Internal.Prelude:557]: \"PASS: decline and withdrawal prevent subsequent acceptance\"
+[DA.Internal.Prelude:557]: \"PASS: dispute bypass rejected; response, rework, reopened dispute and joint settlement accepted\"
+[DA.Internal.Prelude:557]: \"PASS: duplicate acceptance/receipt, stale write and premature closure rejected\"
+[DA.Internal.Prelude:557]: \"PASS: expired proposal rejected using ledger time\"
+[DA.Internal.Prelude:557]: (\"PASS: proposal, separate-party acceptance, three milestones, mutual acknowledgements, bilateral close\",009de858331595737c235db0d94b89342e39e2ff4d3dbff5475fc78b267fca5f21ca121220fcfe8c65ea20eb622b3d3a1297b66ca2698223cbfaa1e7b20bcf7dd82693d05f)
+[DA.Internal.Prelude:557]: \"PASS: invalid totals, role collision, indices and evidence hashes rejected\"
+[DA.Internal.Prelude:557]: \"PASS: outsider query reveals no terms; outsider choices rejected\"
+[DA.Internal.Prelude:557]: \"PASS: payer cannot confirm settlement; worker can reject report\"
+[DA.Internal.Prelude:557]: \"PASS: unilateral amendments rejected; bilateral amendment accepted\"
+[DA.Internal.Prelude:557]: \"PASS: worker self-approval rejected\"
+[INFO] [11/26/2026 11:21:44.167] [RunnerMain-pekko.actor.default-dispatcher-8] [CoordinatedShutdown(pekko://RunnerMain)] Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
