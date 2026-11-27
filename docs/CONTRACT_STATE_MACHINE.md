@@ -21,3 +21,13 @@ Proposal can be declined by the worker or withdrawn by the client with a reason.
 Every Agreement choice consumes the prior contract and creates a successor, except closure creates ClosedJob. Repeat/stale requests fail against the consumed ID. No unilateral rewrite, admin override, verified-bank-payment state, token-paid state, escrow or automatic release exists. Original parties can always jointly create a new bilateral contract; this is consent, not unilateral forgery.
 
 Baseline limitations: no partial proportional approval, no unilateral timed escalation, no mediator, no post-start change orders, no sequential bilateral settlement proposal yet. Amendment deadline revalidation, field-size limits and production evidence controls require further hardening. Ordinary template Archive also requires the template's signatories; app routes will not expose it as job completion.
+
+## Separate application consent
+
+`Agreement.ProposeJointAction` consumes the active state into a bilateral `JointActionProposal`. Amendment/resolution/closure acceptance is controlled exclusively by the other original party. Rejection by the other party or withdrawal by the proposer restores a successor agreement with history. New records carry the original Proposal CID as stable identity; duplicate human-readable project names cannot cross-bind successors.
+
+## Non-redeemable test funding
+
+`TestHolding → TestFundingOffer → FundedTestMilestone → TestHolding(recipient) + TestReleaseReceipt`.
+
+The client can withdraw an unaccepted offer. The worker accepts only against the agreed job before work starts. The resulting lock cannot be reclaimed by client or issuer alone. Client release requires a current, matching, approved, undisputed milestone. The lock is consumed atomically with recipient holding/receipt creation; duplicate release fails. A bilateral refund consumes the lock and restores a client holding. Unresolved disputes have no unilateral timeout escape. Custom units have no economic value and do not settle the NGN obligation. No browser funding controls or separate refund-consent offer are implemented yet.

@@ -15,7 +15,7 @@ for label, arguments in [("build", ["build"]), ("ide-tests", ["test", "--show-co
     command = ["bash", "scripts/dpm.sh", *arguments]
     start = datetime.datetime.now(datetime.timezone.utc).isoformat()
     process = subprocess.run(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-    (proof / f"{label}.txt").write_text(process.stdout)
+    (proof / f"{label}.txt").write_text("\n".join(line.rstrip() for line in process.stdout.splitlines()) + "\n")
     print(process.stdout, end="")
     results.append({"environment": "local compiler" if label == "build" else "Daml IDE reference ledger; not Canton LocalNet", "command": command, "startedAt": start, "exitCode": process.returncode})
     if process.returncode:

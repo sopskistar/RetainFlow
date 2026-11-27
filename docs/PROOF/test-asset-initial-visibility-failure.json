@@ -1,0 +1,2958 @@
+{
+  "environment": "Canton 3.6.3 authenticated single-participant sandbox",
+  "asset": "Non-redeemable custom RFT-TEST units; NOT money, Canton Coin or Token Standard",
+  "packageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+  "runId": "c16cc41d",
+  "startedAt": "2026-11-27T08:15:56.661Z",
+  "status": "failed",
+  "records": [
+    {
+      "label": "Create test-issuer user",
+      "path": "/v2/users",
+      "request": {
+        "user": {
+          "id": "retainflow-test-issuer-c16cc41d"
+        },
+        "rights": []
+      },
+      "status": 200,
+      "response": {
+        "user": {
+          "id": "retainflow-test-issuer-c16cc41d",
+          "primaryParty": "",
+          "isDeactivated": false,
+          "metadata": {
+            "resourceVersion": "0",
+            "annotations": {}
+          },
+          "identityProviderId": "",
+          "primaryPartyAuthentication": false
+        }
+      }
+    },
+    {
+      "label": "Allocate test-issuer party",
+      "path": "/v2/parties",
+      "request": {
+        "userId": "retainflow-test-issuer-c16cc41d",
+        "partyIdHint": "retainflow-test-issuer-c16cc41d"
+      },
+      "status": 200,
+      "response": {
+        "partyDetails": {
+          "party": "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+          "isLocal": true,
+          "localMetadata": {
+            "resourceVersion": "0",
+            "annotations": {}
+          },
+          "identityProviderId": ""
+        }
+      }
+    },
+    {
+      "label": "Create funding-outsider user",
+      "path": "/v2/users",
+      "request": {
+        "user": {
+          "id": "retainflow-funding-outsider-c16cc41d"
+        },
+        "rights": []
+      },
+      "status": 200,
+      "response": {
+        "user": {
+          "id": "retainflow-funding-outsider-c16cc41d",
+          "primaryParty": "",
+          "isDeactivated": false,
+          "metadata": {
+            "resourceVersion": "0",
+            "annotations": {}
+          },
+          "identityProviderId": "",
+          "primaryPartyAuthentication": false
+        }
+      }
+    },
+    {
+      "label": "Allocate funding-outsider party",
+      "path": "/v2/parties",
+      "request": {
+        "userId": "retainflow-funding-outsider-c16cc41d",
+        "partyIdHint": "retainflow-funding-outsider-c16cc41d"
+      },
+      "status": 200,
+      "response": {
+        "partyDetails": {
+          "party": "retainflow-funding-outsider-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+          "isLocal": true,
+          "localMetadata": {
+            "resourceVersion": "0",
+            "annotations": {}
+          },
+          "identityProviderId": ""
+        }
+      }
+    },
+    {
+      "label": "Create synthetic agreement proposal",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "f03f98d4-afe2-4995-8e9f-53e5abdc3dcb",
+          "userId": "retainflow-client",
+          "actAs": [
+            "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "CreateCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Proposal",
+                "createArguments": {
+                  "client": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "contractor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "terms": {
+                    "projectId": "Synthetic funded painting c16cc41d",
+                    "scope": "Fictional painting on client-owned property",
+                    "materialsResponsibility": "Client supplies paint",
+                    "laborResponsibility": "Hired painter supplies labor",
+                    "disputePath": "Documented bilateral resolution",
+                    "totalKobo": "100000",
+                    "milestones": [
+                      {
+                        "title": "Painting inspection",
+                        "amountKobo": "100000",
+                        "acceptanceCriteria": "Even coverage and clean site",
+                        "dueDate": "2030-01-15"
+                      }
+                    ]
+                  },
+                  "expiresAt": "2026-11-28T08:15:57.946Z"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "transaction": {
+          "updateId": "12202a3657bf8b8266405feae7d7d8d8cb8db70478a1bb6702928dc5eb20d5f0e79e",
+          "commandId": "f03f98d4-afe2-4995-8e9f-53e5abdc3dcb",
+          "workflowId": "",
+          "effectiveAt": "2026-11-27T08:15:58.924992Z",
+          "events": [
+            {
+              "CreatedEvent": {
+                "offset": 28,
+                "nodeId": 0,
+                "contractId": "002038ddd333e2234e9cd10daa52027d4dc7d228eb34793c7ed2d7f0217acc00bbca121220d5245e5e75da630b83aa3509730b603e145abc0104e0e9aae5f00ee49fb69953",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Proposal",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "client": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "contractor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "terms": {
+                    "projectId": "Synthetic funded painting c16cc41d",
+                    "scope": "Fictional painting on client-owned property",
+                    "materialsResponsibility": "Client supplies paint",
+                    "laborResponsibility": "Hired painter supplies labor",
+                    "disputePath": "Documented bilateral resolution",
+                    "totalKobo": "100000",
+                    "milestones": [
+                      {
+                        "title": "Painting inspection",
+                        "amountKobo": "100000",
+                        "acceptanceCriteria": "Even coverage and clean site",
+                        "dueDate": "2030-01-15"
+                      }
+                    ]
+                  },
+                  "expiresAt": "2026-11-28T08:15:57.946Z"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "signatories": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "observers": [
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "createdAt": "2026-11-27T08:15:58.924992Z",
+                "packageName": "retainflow",
+                "representativePackageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+                "acsDelta": true
+              }
+            }
+          ],
+          "offset": 28,
+          "synchronizerId": "synchronizer-1::122030a82e8c7344a0456e6e97de7391bf347fe98540eee809c722c1156d9393e514",
+          "traceContext": {
+            "traceparent": "00-4fb2a137f427b6a7221b9c4965c10b61-b6535c4d4bcd8452-03",
+            "tracestate": null
+          },
+          "recordTime": "2026-11-27T08:16:10.297814Z",
+          "externalTransactionHash": null,
+          "paidTrafficCost": 0,
+          "transactionHash": null
+        }
+      }
+    },
+    {
+      "label": "Worker accepts agreement",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "45effeda-01f0-4359-b0c7-91db57d480b3",
+          "userId": "retainflow-contractor",
+          "actAs": [
+            "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Proposal",
+                "contractId": "002038ddd333e2234e9cd10daa52027d4dc7d228eb34793c7ed2d7f0217acc00bbca121220d5245e5e75da630b83aa3509730b603e145abc0104e0e9aae5f00ee49fb69953",
+                "choice": "Accept",
+                "choiceArgument": {}
+              }
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "transaction": {
+          "updateId": "12207541dd0a0f16bd14eded848fb7aee90424b76a387ecc701570a9c8ea6a2fccc4",
+          "commandId": "45effeda-01f0-4359-b0c7-91db57d480b3",
+          "workflowId": "",
+          "effectiveAt": "2026-11-27T08:16:12.872115Z",
+          "events": [
+            {
+              "ArchivedEvent": {
+                "offset": 31,
+                "nodeId": 0,
+                "contractId": "002038ddd333e2234e9cd10daa52027d4dc7d228eb34793c7ed2d7f0217acc00bbca121220d5245e5e75da630b83aa3509730b603e145abc0104e0e9aae5f00ee49fb69953",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Proposal",
+                "witnessParties": [
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "packageName": "retainflow",
+                "implementedInterfaces": []
+              }
+            },
+            {
+              "CreatedEvent": {
+                "offset": 31,
+                "nodeId": 1,
+                "contractId": "004fd838385de6c383a8714101dc2ecfba316e92d72e9a1660cdc49c2f5d378a35ca121220ade7f1068384a6c5e4495037c30cdba78483a7f0ff7868d9417e6031416958af",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Agreement",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "client": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "contractor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "terms": {
+                    "projectId": "Synthetic funded painting c16cc41d",
+                    "scope": "Fictional painting on client-owned property",
+                    "materialsResponsibility": "Client supplies paint",
+                    "laborResponsibility": "Hired painter supplies labor",
+                    "disputePath": "Documented bilateral resolution",
+                    "totalKobo": "100000",
+                    "milestones": [
+                      {
+                        "title": "Painting inspection",
+                        "amountKobo": "100000",
+                        "acceptanceCriteria": "Even coverage and clean site",
+                        "dueDate": "2030-01-15"
+                      }
+                    ]
+                  },
+                  "progress": [
+                    {
+                      "stage": "Ready",
+                      "evidence": [],
+                      "reviewReason": "",
+                      "disputeResponse": "",
+                      "paymentReference": ""
+                    }
+                  ],
+                  "history": [
+                    {
+                      "actor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                      "action": "Agreement accepted",
+                      "milestoneIndex": null,
+                      "reason": "Both parties committed to the proposed terms",
+                      "recordedAt": "2026-11-27T08:16:12.872115Z"
+                    }
+                  ],
+                  "revision": "1",
+                  "origin": "002038ddd333e2234e9cd10daa52027d4dc7d228eb34793c7ed2d7f0217acc00bbca121220d5245e5e75da630b83aa3509730b603e145abc0104e0e9aae5f00ee49fb69953"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "signatories": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "observers": [],
+                "createdAt": "2026-11-27T08:16:12.872115Z",
+                "packageName": "retainflow",
+                "representativePackageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+                "acsDelta": true
+              }
+            }
+          ],
+          "offset": 31,
+          "synchronizerId": "synchronizer-1::122030a82e8c7344a0456e6e97de7391bf347fe98540eee809c722c1156d9393e514",
+          "traceContext": {
+            "traceparent": "00-9ecd62300a9352999f35904be28c3088-f171b67b99b0ddae-03",
+            "tracestate": null
+          },
+          "recordTime": "2026-11-27T08:16:13.270688Z",
+          "externalTransactionHash": null,
+          "paidTrafficCost": 0,
+          "transactionHash": null
+        }
+      }
+    },
+    {
+      "label": "Reject client minting issuer test units",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "6b4c258f-d402-427c-8e9f-59aeddb6469e",
+          "userId": "retainflow-client",
+          "actAs": [
+            "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "CreateCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestHolding",
+                "createArguments": {
+                  "issuer": "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "owner": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "units": "100"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": 400,
+      "response": {
+        "code": "DAML_AUTHORIZATION_ERROR",
+        "cause": "Interpretation error: Error: node NodeId(0) (c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestHolding) requires authorizers retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a, but only rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a were given",
+        "correlationId": "aa4eadb0-531b-4d45-b1a4-36f3b4ab8ffa",
+        "traceId": "154e4f6be42c1267ba0db6a061bb4c7f",
+        "context": {
+          "participant": "'sandbox'",
+          "category": "8",
+          "tid": "154e4f6be42c1267ba0db6a061bb4c7f",
+          "definite_answer": "false",
+          "commands": "{readAs: [], deduplicationPeriod: {duration: 'PT168H'}, submittedAt: '2026-11-27T08:16:14.615314Z', submissionId: 'aa4eadb0-531b-4d45-b1a4-36f3b4ab8ffa', actAs: ['rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a'], commandId: '6b4c258f-d402-427c-8e9f-59aeddb6469e', userId: 'retainflow-client', workflowId: }"
+        },
+        "resources": [],
+        "errorCategory": 8,
+        "grpcCodeValue": 3,
+        "retryInfo": null,
+        "definiteAnswer": null
+      }
+    },
+    {
+      "label": "Issuer mints 100 non-redeemable test units",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "f9eee37f-7fa7-4c17-987a-8f47653478a1",
+          "userId": "retainflow-test-issuer-c16cc41d",
+          "actAs": [
+            "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "CreateCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestHolding",
+                "createArguments": {
+                  "issuer": "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "owner": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "units": "100"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "transaction": {
+          "updateId": "1220b6bf772822ce4f97280b55754f869f92d873e11c25840dc5dd570861351f562f",
+          "commandId": "f9eee37f-7fa7-4c17-987a-8f47653478a1",
+          "workflowId": "",
+          "effectiveAt": "2026-11-27T08:16:14.859511Z",
+          "events": [
+            {
+              "CreatedEvent": {
+                "offset": 34,
+                "nodeId": 0,
+                "contractId": "0001424c7c42db63af5bd2e29f160fb18e50d2bbdf480bc967f337fd1bdfd02da6ca121220fd7c6cfb0e74b9d923fea9540545f7bc4051508aa08e74eb23d3dd08ae64aa55",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestHolding",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "issuer": "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "owner": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "units": "100"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "signatories": [
+                  "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "observers": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "createdAt": "2026-11-27T08:16:14.859511Z",
+                "packageName": "retainflow",
+                "representativePackageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+                "acsDelta": true
+              }
+            }
+          ],
+          "offset": 34,
+          "synchronizerId": "synchronizer-1::122030a82e8c7344a0456e6e97de7391bf347fe98540eee809c722c1156d9393e514",
+          "traceContext": {
+            "traceparent": "00-4a271b7271bf7d167a6eb795a970a56b-502f4a7f1fc720c6-03",
+            "tracestate": null
+          },
+          "recordTime": "2026-11-27T08:16:15.028433Z",
+          "externalTransactionHash": null,
+          "paidTrafficCost": 0,
+          "transactionHash": null
+        }
+      }
+    },
+    {
+      "label": "Issuer mints 75 test units for withdrawal test",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "546dfd94-8d8d-4d3d-ad97-5fa11a6d2290",
+          "userId": "retainflow-test-issuer-c16cc41d",
+          "actAs": [
+            "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "CreateCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestHolding",
+                "createArguments": {
+                  "issuer": "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "owner": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "units": "75"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "transaction": {
+          "updateId": "122015198ba2ebb4ac8a44749d99a22be5ea7201587bf37c9dd715030b7832ae73c2",
+          "commandId": "546dfd94-8d8d-4d3d-ad97-5fa11a6d2290",
+          "workflowId": "",
+          "effectiveAt": "2026-11-27T08:16:15.722113Z",
+          "events": [
+            {
+              "CreatedEvent": {
+                "offset": 37,
+                "nodeId": 0,
+                "contractId": "0084373b860073d9c62d128d5aa274ad4be7de89014f4e1d3257b2f98d59fff36cca1212205d900b00a171e576880481974c23cb43c3288257a7b581b4b40f6408e85b4040",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestHolding",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "issuer": "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "owner": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "units": "75"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "signatories": [
+                  "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "observers": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "createdAt": "2026-11-27T08:16:15.722113Z",
+                "packageName": "retainflow",
+                "representativePackageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+                "acsDelta": true
+              }
+            }
+          ],
+          "offset": 37,
+          "synchronizerId": "synchronizer-1::122030a82e8c7344a0456e6e97de7391bf347fe98540eee809c722c1156d9393e514",
+          "traceContext": {
+            "traceparent": "00-eeba2a8f621eb7184735eef7b3f9586b-422c87b0fa54267b-03",
+            "tracestate": null
+          },
+          "recordTime": "2026-11-27T08:16:15.842519Z",
+          "externalTransactionHash": null,
+          "paidTrafficCost": 0,
+          "transactionHash": null
+        }
+      }
+    },
+    {
+      "label": "Offer 75 test units",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "e43d71d1-5bbf-4fc1-af67-e57031dc5f2f",
+          "userId": "retainflow-client",
+          "actAs": [
+            "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestHolding",
+                "contractId": "0084373b860073d9c62d128d5aa274ad4be7de89014f4e1d3257b2f98d59fff36cca1212205d900b00a171e576880481974c23cb43c3288257a7b581b4b40f6408e85b4040",
+                "choice": "OfferTestFunding",
+                "choiceArgument": {
+                  "beneficiary": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "agreementId": "004fd838385de6c383a8714101dc2ecfba316e92d72e9a1660cdc49c2f5d378a35ca121220ade7f1068384a6c5e4495037c30cdba78483a7f0ff7868d9417e6031416958af",
+                  "milestoneIndex": "0"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "transaction": {
+          "updateId": "1220aa854b312be953409c6eeb11340a69f294efd362b529985980a24d3bcb71a31b",
+          "commandId": "e43d71d1-5bbf-4fc1-af67-e57031dc5f2f",
+          "workflowId": "",
+          "effectiveAt": "2026-11-27T08:16:16.482391Z",
+          "events": [
+            {
+              "ArchivedEvent": {
+                "offset": 40,
+                "nodeId": 0,
+                "contractId": "0084373b860073d9c62d128d5aa274ad4be7de89014f4e1d3257b2f98d59fff36cca1212205d900b00a171e576880481974c23cb43c3288257a7b581b4b40f6408e85b4040",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestHolding",
+                "witnessParties": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "packageName": "retainflow",
+                "implementedInterfaces": []
+              }
+            },
+            {
+              "CreatedEvent": {
+                "offset": 40,
+                "nodeId": 1,
+                "contractId": "003ea703d3698c470bdddb54c08df998d121a3f1a8b31429bd45048a4d36868e59ca121220d0ea65a6f36bfcd84885220b9ea085a3729f4657b0198ad9550c9e917ecb64fa",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestFundingOffer",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "issuer": "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "client": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "beneficiary": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "units": "75",
+                  "agreementId": "004fd838385de6c383a8714101dc2ecfba316e92d72e9a1660cdc49c2f5d378a35ca121220ade7f1068384a6c5e4495037c30cdba78483a7f0ff7868d9417e6031416958af",
+                  "milestoneIndex": "0"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "signatories": [
+                  "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "observers": [
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "createdAt": "2026-11-27T08:16:16.482391Z",
+                "packageName": "retainflow",
+                "representativePackageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+                "acsDelta": true
+              }
+            }
+          ],
+          "offset": 40,
+          "synchronizerId": "synchronizer-1::122030a82e8c7344a0456e6e97de7391bf347fe98540eee809c722c1156d9393e514",
+          "traceContext": {
+            "traceparent": "00-07c60d7589ef2bf2717c95261943ddeb-b478b5b1d24fc43a-03",
+            "tracestate": null
+          },
+          "recordTime": "2026-11-27T08:16:16.595501Z",
+          "externalTransactionHash": null,
+          "paidTrafficCost": 0,
+          "transactionHash": null
+        }
+      }
+    },
+    {
+      "label": "Withdraw unaccepted offer; not protected funding",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "d7a4dfac-7024-47d7-b664-e483cea7c95a",
+          "userId": "retainflow-client",
+          "actAs": [
+            "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestFundingOffer",
+                "contractId": "003ea703d3698c470bdddb54c08df998d121a3f1a8b31429bd45048a4d36868e59ca121220d0ea65a6f36bfcd84885220b9ea085a3729f4657b0198ad9550c9e917ecb64fa",
+                "choice": "WithdrawTestFundingOffer",
+                "choiceArgument": {}
+              }
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "transaction": {
+          "updateId": "12205a2b592646510feeeb0eb5d679d830ded4a4abffa528f71e35cfca6caf4cdf68",
+          "commandId": "d7a4dfac-7024-47d7-b664-e483cea7c95a",
+          "workflowId": "",
+          "effectiveAt": "2026-11-27T08:16:17.252103Z",
+          "events": [
+            {
+              "ArchivedEvent": {
+                "offset": 43,
+                "nodeId": 0,
+                "contractId": "003ea703d3698c470bdddb54c08df998d121a3f1a8b31429bd45048a4d36868e59ca121220d0ea65a6f36bfcd84885220b9ea085a3729f4657b0198ad9550c9e917ecb64fa",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestFundingOffer",
+                "witnessParties": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "packageName": "retainflow",
+                "implementedInterfaces": []
+              }
+            },
+            {
+              "CreatedEvent": {
+                "offset": 43,
+                "nodeId": 1,
+                "contractId": "0005cd31300fd232ee77c62f54c5efac4fc8b9ae716a1f3262124042174fcfa04eca12122021702d4ca954227d18f2d7eb4acfa57a439158b398002349f55b5ebd1cf378fa",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestHolding",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "issuer": "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "owner": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "units": "75"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "signatories": [
+                  "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "observers": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "createdAt": "2026-11-27T08:16:17.252103Z",
+                "packageName": "retainflow",
+                "representativePackageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+                "acsDelta": true
+              }
+            }
+          ],
+          "offset": 43,
+          "synchronizerId": "synchronizer-1::122030a82e8c7344a0456e6e97de7391bf347fe98540eee809c722c1156d9393e514",
+          "traceContext": {
+            "traceparent": "00-471a9d889b94c840bc648fc6b4c01f7d-c40e91a97ec428bd-03",
+            "tracestate": null
+          },
+          "recordTime": "2026-11-27T08:16:17.354413Z",
+          "externalTransactionHash": null,
+          "paidTrafficCost": 0,
+          "transactionHash": null
+        }
+      }
+    },
+    {
+      "label": "Before funding holdings ledger end",
+      "path": "/v2/state/ledger-end",
+      "status": 200,
+      "response": {
+        "offset": 45,
+        "synchronizerTimes": []
+      }
+    },
+    {
+      "label": "Before funding holdings",
+      "path": "/v2/state/active-contracts",
+      "request": {
+        "activeAtOffset": 45,
+        "eventFormat": {
+          "filtersByParty": {
+            "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a": {}
+          },
+          "verbose": true
+        }
+      },
+      "status": 200,
+      "response": [
+        {
+          "workflowId": "",
+          "contractEntry": {
+            "JsActiveContract": {
+              "createdEvent": {
+                "offset": 34,
+                "nodeId": 0,
+                "contractId": "0001424c7c42db63af5bd2e29f160fb18e50d2bbdf480bc967f337fd1bdfd02da6ca121220fd7c6cfb0e74b9d923fea9540545f7bc4051508aa08e74eb23d3dd08ae64aa55",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestHolding",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "issuer": "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "owner": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "units": "100"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "signatories": [
+                  "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "observers": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "createdAt": "2026-11-27T08:16:14.859511Z",
+                "packageName": "retainflow",
+                "representativePackageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+                "acsDelta": true
+              },
+              "synchronizerId": "synchronizer-1::122030a82e8c7344a0456e6e97de7391bf347fe98540eee809c722c1156d9393e514",
+              "reassignmentCounter": 0
+            }
+          },
+          "streamContinuationToken": "CgIIChIEbZIIPg=="
+        },
+        {
+          "workflowId": "",
+          "contractEntry": {
+            "JsActiveContract": {
+              "createdEvent": {
+                "offset": 43,
+                "nodeId": 1,
+                "contractId": "0005cd31300fd232ee77c62f54c5efac4fc8b9ae716a1f3262124042174fcfa04eca12122021702d4ca954227d18f2d7eb4acfa57a439158b398002349f55b5ebd1cf378fa",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestHolding",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "issuer": "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "owner": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "units": "75"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "signatories": [
+                  "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "observers": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "createdAt": "2026-11-27T08:16:17.252103Z",
+                "packageName": "retainflow",
+                "representativePackageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+                "acsDelta": true
+              },
+              "synchronizerId": "synchronizer-1::122030a82e8c7344a0456e6e97de7391bf347fe98540eee809c722c1156d9393e514",
+              "reassignmentCounter": 0
+            }
+          },
+          "streamContinuationToken": "CgIIDxIEbZIIPg=="
+        }
+      ]
+    },
+    {
+      "label": "Offer 100 test units",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "2436c09f-c887-478b-8bba-17df63ddabff",
+          "userId": "retainflow-client",
+          "actAs": [
+            "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestHolding",
+                "contractId": "0001424c7c42db63af5bd2e29f160fb18e50d2bbdf480bc967f337fd1bdfd02da6ca121220fd7c6cfb0e74b9d923fea9540545f7bc4051508aa08e74eb23d3dd08ae64aa55",
+                "choice": "OfferTestFunding",
+                "choiceArgument": {
+                  "beneficiary": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "agreementId": "004fd838385de6c383a8714101dc2ecfba316e92d72e9a1660cdc49c2f5d378a35ca121220ade7f1068384a6c5e4495037c30cdba78483a7f0ff7868d9417e6031416958af",
+                  "milestoneIndex": "0"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "transaction": {
+          "updateId": "1220af6350d8cdb941f0875366d97524fbc3be2a6e9d6a86f7789a1e58a9310a9dd1",
+          "commandId": "2436c09f-c887-478b-8bba-17df63ddabff",
+          "workflowId": "",
+          "effectiveAt": "2026-11-27T08:16:18.265013Z",
+          "events": [
+            {
+              "ArchivedEvent": {
+                "offset": 46,
+                "nodeId": 0,
+                "contractId": "0001424c7c42db63af5bd2e29f160fb18e50d2bbdf480bc967f337fd1bdfd02da6ca121220fd7c6cfb0e74b9d923fea9540545f7bc4051508aa08e74eb23d3dd08ae64aa55",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestHolding",
+                "witnessParties": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "packageName": "retainflow",
+                "implementedInterfaces": []
+              }
+            },
+            {
+              "CreatedEvent": {
+                "offset": 46,
+                "nodeId": 1,
+                "contractId": "00160ce18384da6aeafabe0feeed6c1a15aabd10f3de70b7b4ba5fa83822967755ca121220a688e3e15eb47b19d650b6df33dbb892f44f474219dd14dde0bdcd3e89a79c8f",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestFundingOffer",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "issuer": "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "client": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "beneficiary": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "units": "100",
+                  "agreementId": "004fd838385de6c383a8714101dc2ecfba316e92d72e9a1660cdc49c2f5d378a35ca121220ade7f1068384a6c5e4495037c30cdba78483a7f0ff7868d9417e6031416958af",
+                  "milestoneIndex": "0"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "signatories": [
+                  "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "observers": [
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "createdAt": "2026-11-27T08:16:18.265013Z",
+                "packageName": "retainflow",
+                "representativePackageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+                "acsDelta": true
+              }
+            }
+          ],
+          "offset": 46,
+          "synchronizerId": "synchronizer-1::122030a82e8c7344a0456e6e97de7391bf347fe98540eee809c722c1156d9393e514",
+          "traceContext": {
+            "traceparent": "00-1336bb19908d8916b590f156dc01a56d-61951bb98335bd25-03",
+            "tracestate": null
+          },
+          "recordTime": "2026-11-27T08:16:18.394544Z",
+          "externalTransactionHash": null,
+          "paidTrafficCost": 0,
+          "transactionHash": null
+        }
+      }
+    },
+    {
+      "label": "Reject double use of source holding",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "e8e42465-a7ed-43d8-a75e-c2526516631e",
+          "userId": "retainflow-client",
+          "actAs": [
+            "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestHolding",
+                "contractId": "0001424c7c42db63af5bd2e29f160fb18e50d2bbdf480bc967f337fd1bdfd02da6ca121220fd7c6cfb0e74b9d923fea9540545f7bc4051508aa08e74eb23d3dd08ae64aa55",
+                "choice": "OfferTestFunding",
+                "choiceArgument": {
+                  "beneficiary": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "agreementId": "004fd838385de6c383a8714101dc2ecfba316e92d72e9a1660cdc49c2f5d378a35ca121220ade7f1068384a6c5e4495037c30cdba78483a7f0ff7868d9417e6031416958af",
+                  "milestoneIndex": "0"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": 404,
+      "response": {
+        "code": "CONTRACT_NOT_FOUND",
+        "cause": "Contract could not be found with id 0001424c7c42db63af5bd2e29f160fb18e50d2bbdf480bc967f337fd1bdfd02da6ca121220fd7c6cfb0e74b9d923fea9540545f7bc4051508aa08e74eb23d3dd08ae64aa55",
+        "correlationId": "211a8779-021e-453b-a563-86f7b6c5078f",
+        "traceId": "a48b9ca76b2652d2fc5b77b439a6e8c6",
+        "context": {
+          "participant": "'sandbox'",
+          "category": "11",
+          "tid": "a48b9ca76b2652d2fc5b77b439a6e8c6",
+          "definite_answer": "false",
+          "commands": "{readAs: [], deduplicationPeriod: {duration: 'PT168H'}, submittedAt: '2026-11-27T08:16:19.053716Z', submissionId: '211a8779-021e-453b-a563-86f7b6c5078f', actAs: ['rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a'], commandId: 'e8e42465-a7ed-43d8-a75e-c2526516631e', userId: 'retainflow-client', workflowId: }"
+        },
+        "resources": [
+          [
+            "CONTRACT_ID",
+            "0001424c7c42db63af5bd2e29f160fb18e50d2bbdf480bc967f337fd1bdfd02da6ca121220fd7c6cfb0e74b9d923fea9540545f7bc4051508aa08e74eb23d3dd08ae64aa55"
+          ]
+        ],
+        "errorCategory": 11,
+        "grpcCodeValue": 5,
+        "retryInfo": null,
+        "definiteAnswer": null
+      }
+    },
+    {
+      "label": "Reject client accepting for worker",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "5b47f647-eba8-4922-b56b-e5ab579129ed",
+          "userId": "retainflow-client",
+          "actAs": [
+            "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestFundingOffer",
+                "contractId": "00160ce18384da6aeafabe0feeed6c1a15aabd10f3de70b7b4ba5fa83822967755ca121220a688e3e15eb47b19d650b6df33dbb892f44f474219dd14dde0bdcd3e89a79c8f",
+                "choice": "AcceptTestFunding",
+                "choiceArgument": {}
+              }
+            }
+          ]
+        }
+      },
+      "status": 400,
+      "response": {
+        "code": "DAML_AUTHORIZATION_ERROR",
+        "cause": "Interpretation error: Error: node NodeId(0) (c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestFundingOffer) requires authorizers rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a, but only rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a were given",
+        "correlationId": "d1a8a6ed-00c3-4bcd-bd1c-96c696a64ab0",
+        "traceId": "0132e252d587f435fa5b96cf75ec88e9",
+        "context": {
+          "participant": "'sandbox'",
+          "category": "8",
+          "tid": "0132e252d587f435fa5b96cf75ec88e9",
+          "definite_answer": "false",
+          "commands": "{readAs: [], deduplicationPeriod: {duration: 'PT168H'}, submittedAt: '2026-11-27T08:16:19.119210Z', submissionId: 'd1a8a6ed-00c3-4bcd-bd1c-96c696a64ab0', actAs: ['rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a'], commandId: '5b47f647-eba8-4922-b56b-e5ab579129ed', userId: 'retainflow-client', workflowId: }"
+        },
+        "resources": [],
+        "errorCategory": 8,
+        "grpcCodeValue": 3,
+        "retryInfo": null,
+        "definiteAnswer": null
+      }
+    },
+    {
+      "label": "Worker accepts protected test-unit lock",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "dfa5aca8-7fe9-457f-96a4-8f1dc8f485a2",
+          "userId": "retainflow-contractor",
+          "actAs": [
+            "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestFundingOffer",
+                "contractId": "00160ce18384da6aeafabe0feeed6c1a15aabd10f3de70b7b4ba5fa83822967755ca121220a688e3e15eb47b19d650b6df33dbb892f44f474219dd14dde0bdcd3e89a79c8f",
+                "choice": "AcceptTestFunding",
+                "choiceArgument": {}
+              }
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "transaction": {
+          "updateId": "1220ac85baa9974d4ccffa6f7c0c48aad0b10a77575cd0defb900d8dcc695f82e0d4",
+          "commandId": "dfa5aca8-7fe9-457f-96a4-8f1dc8f485a2",
+          "workflowId": "",
+          "effectiveAt": "2026-11-27T08:16:19.190027Z",
+          "events": [
+            {
+              "ArchivedEvent": {
+                "offset": 49,
+                "nodeId": 0,
+                "contractId": "00160ce18384da6aeafabe0feeed6c1a15aabd10f3de70b7b4ba5fa83822967755ca121220a688e3e15eb47b19d650b6df33dbb892f44f474219dd14dde0bdcd3e89a79c8f",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestFundingOffer",
+                "witnessParties": [
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "packageName": "retainflow",
+                "implementedInterfaces": []
+              }
+            },
+            {
+              "CreatedEvent": {
+                "offset": 49,
+                "nodeId": 2,
+                "contractId": "005eb41f4eadaab6522c81b3c1a583660de7817f1b74ba88d2c4b1910ac1c4c8a6ca1212204fdda527745803324ff2d096ed772c85ffe4563ff01c1ab0758d031ebbbe207b",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:FundedTestMilestone",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "issuer": "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "client": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "beneficiary": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "units": "100",
+                  "milestoneIndex": "0",
+                  "milestone": {
+                    "title": "Painting inspection",
+                    "amountKobo": "100000",
+                    "acceptanceCriteria": "Even coverage and clean site",
+                    "dueDate": "2030-01-15"
+                  },
+                  "fundedAt": "2026-11-27T08:16:19.190027Z",
+                  "origin": "002038ddd333e2234e9cd10daa52027d4dc7d228eb34793c7ed2d7f0217acc00bbca121220d5245e5e75da630b83aa3509730b603e145abc0104e0e9aae5f00ee49fb69953"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "signatories": [
+                  "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "observers": [],
+                "createdAt": "2026-11-27T08:16:19.190027Z",
+                "packageName": "retainflow",
+                "representativePackageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+                "acsDelta": true
+              }
+            }
+          ],
+          "offset": 49,
+          "synchronizerId": "synchronizer-1::122030a82e8c7344a0456e6e97de7391bf347fe98540eee809c722c1156d9393e514",
+          "traceContext": {
+            "traceparent": "00-16ee981471e69dbf382b48149846069e-dafd227cb5e667d2-03",
+            "tracestate": null
+          },
+          "recordTime": "2026-11-27T08:16:19.315960Z",
+          "externalTransactionHash": null,
+          "paidTrafficCost": 0,
+          "transactionHash": null
+        }
+      }
+    },
+    {
+      "label": "Outsider cannot see funded lock ledger end",
+      "path": "/v2/state/ledger-end",
+      "status": 200,
+      "response": {
+        "offset": 51,
+        "synchronizerTimes": []
+      }
+    },
+    {
+      "label": "Outsider cannot see funded lock",
+      "path": "/v2/state/active-contracts",
+      "request": {
+        "activeAtOffset": 51,
+        "eventFormat": {
+          "filtersByParty": {
+            "retainflow-funding-outsider-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a": {}
+          },
+          "verbose": true
+        }
+      },
+      "status": 200,
+      "response": []
+    },
+    {
+      "label": "Actual accepted lock ledger end",
+      "path": "/v2/state/ledger-end",
+      "status": 200,
+      "response": {
+        "offset": 51,
+        "synchronizerTimes": []
+      }
+    },
+    {
+      "label": "Actual accepted lock",
+      "path": "/v2/state/active-contracts",
+      "request": {
+        "activeAtOffset": 51,
+        "eventFormat": {
+          "filtersByParty": {
+            "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a": {}
+          },
+          "verbose": true
+        }
+      },
+      "status": 200,
+      "response": [
+        {
+          "workflowId": "",
+          "contractEntry": {
+            "JsActiveContract": {
+              "createdEvent": {
+                "offset": 31,
+                "nodeId": 1,
+                "contractId": "004fd838385de6c383a8714101dc2ecfba316e92d72e9a1660cdc49c2f5d378a35ca121220ade7f1068384a6c5e4495037c30cdba78483a7f0ff7868d9417e6031416958af",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Agreement",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "client": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "contractor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "terms": {
+                    "projectId": "Synthetic funded painting c16cc41d",
+                    "scope": "Fictional painting on client-owned property",
+                    "materialsResponsibility": "Client supplies paint",
+                    "laborResponsibility": "Hired painter supplies labor",
+                    "disputePath": "Documented bilateral resolution",
+                    "totalKobo": "100000",
+                    "milestones": [
+                      {
+                        "title": "Painting inspection",
+                        "amountKobo": "100000",
+                        "acceptanceCriteria": "Even coverage and clean site",
+                        "dueDate": "2030-01-15"
+                      }
+                    ]
+                  },
+                  "progress": [
+                    {
+                      "stage": "Ready",
+                      "evidence": [],
+                      "reviewReason": "",
+                      "disputeResponse": "",
+                      "paymentReference": ""
+                    }
+                  ],
+                  "history": [
+                    {
+                      "actor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                      "action": "Agreement accepted",
+                      "milestoneIndex": null,
+                      "reason": "Both parties committed to the proposed terms",
+                      "recordedAt": "2026-11-27T08:16:12.872115Z"
+                    }
+                  ],
+                  "revision": "1",
+                  "origin": "002038ddd333e2234e9cd10daa52027d4dc7d228eb34793c7ed2d7f0217acc00bbca121220d5245e5e75da630b83aa3509730b603e145abc0104e0e9aae5f00ee49fb69953"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "signatories": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "observers": [],
+                "createdAt": "2026-11-27T08:16:12.872115Z",
+                "packageName": "retainflow",
+                "representativePackageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+                "acsDelta": true
+              },
+              "synchronizerId": "synchronizer-1::122030a82e8c7344a0456e6e97de7391bf347fe98540eee809c722c1156d9393e514",
+              "reassignmentCounter": 0
+            }
+          },
+          "streamContinuationToken": "CgIICRIEaiarhQ=="
+        },
+        {
+          "workflowId": "",
+          "contractEntry": {
+            "JsActiveContract": {
+              "createdEvent": {
+                "offset": 43,
+                "nodeId": 1,
+                "contractId": "0005cd31300fd232ee77c62f54c5efac4fc8b9ae716a1f3262124042174fcfa04eca12122021702d4ca954227d18f2d7eb4acfa57a439158b398002349f55b5ebd1cf378fa",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestHolding",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "issuer": "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "owner": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "units": "75"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "signatories": [
+                  "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "observers": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "createdAt": "2026-11-27T08:16:17.252103Z",
+                "packageName": "retainflow",
+                "representativePackageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+                "acsDelta": true
+              },
+              "synchronizerId": "synchronizer-1::122030a82e8c7344a0456e6e97de7391bf347fe98540eee809c722c1156d9393e514",
+              "reassignmentCounter": 0
+            }
+          },
+          "streamContinuationToken": "CgIIDxIEaiarhQ=="
+        },
+        {
+          "workflowId": "",
+          "contractEntry": {
+            "JsActiveContract": {
+              "createdEvent": {
+                "offset": 49,
+                "nodeId": 2,
+                "contractId": "005eb41f4eadaab6522c81b3c1a583660de7817f1b74ba88d2c4b1910ac1c4c8a6ca1212204fdda527745803324ff2d096ed772c85ffe4563ff01c1ab0758d031ebbbe207b",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:FundedTestMilestone",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "issuer": "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "client": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "beneficiary": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "units": "100",
+                  "milestoneIndex": "0",
+                  "milestone": {
+                    "title": "Painting inspection",
+                    "amountKobo": "100000",
+                    "acceptanceCriteria": "Even coverage and clean site",
+                    "dueDate": "2030-01-15"
+                  },
+                  "fundedAt": "2026-11-27T08:16:19.190027Z",
+                  "origin": "002038ddd333e2234e9cd10daa52027d4dc7d228eb34793c7ed2d7f0217acc00bbca121220d5245e5e75da630b83aa3509730b603e145abc0104e0e9aae5f00ee49fb69953"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "signatories": [
+                  "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "observers": [],
+                "createdAt": "2026-11-27T08:16:19.190027Z",
+                "packageName": "retainflow",
+                "representativePackageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+                "acsDelta": true
+              },
+              "synchronizerId": "synchronizer-1::122030a82e8c7344a0456e6e97de7391bf347fe98540eee809c722c1156d9393e514",
+              "reassignmentCounter": 0
+            }
+          },
+          "streamContinuationToken": "CgIIExIEaiarhQ=="
+        }
+      ]
+    },
+    {
+      "label": "Reject client-only refund",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "b5e8f5da-1799-470a-80b7-8d400248cdb4",
+          "userId": "retainflow-client",
+          "actAs": [
+            "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:FundedTestMilestone",
+                "contractId": "005eb41f4eadaab6522c81b3c1a583660de7817f1b74ba88d2c4b1910ac1c4c8a6ca1212204fdda527745803324ff2d096ed772c85ffe4563ff01c1ab0758d031ebbbe207b",
+                "choice": "RefundTestFunding",
+                "choiceArgument": {
+                  "reason": "Unilateral reclaim"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": 400,
+      "response": {
+        "code": "DAML_AUTHORIZATION_ERROR",
+        "cause": "Interpretation error: Error: node NodeId(0) (c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:FundedTestMilestone) requires authorizers rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a,rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a, but only rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a were given",
+        "correlationId": "a6ac2b17-9546-4a06-8bec-e8d1901403cf",
+        "traceId": "ecc13883b71af1555ef1b199e31ffbeb",
+        "context": {
+          "participant": "'sandbox'",
+          "category": "8",
+          "tid": "ecc13883b71af1555ef1b199e31ffbeb",
+          "definite_answer": "false",
+          "commands": "{readAs: [], deduplicationPeriod: {duration: 'PT168H'}, submittedAt: '2026-11-27T08:16:20.019270Z', submissionId: 'a6ac2b17-9546-4a06-8bec-e8d1901403cf', actAs: ['rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a'], commandId: 'b5e8f5da-1799-470a-80b7-8d400248cdb4', userId: 'retainflow-client', workflowId: }"
+        },
+        "resources": [],
+        "errorCategory": 8,
+        "grpcCodeValue": 3,
+        "retryInfo": null,
+        "definiteAnswer": null
+      }
+    },
+    {
+      "label": "Reject premature release",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "1cc80fa0-9d70-49f5-8c24-8d491189394f",
+          "userId": "retainflow-client",
+          "actAs": [
+            "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:FundedTestMilestone",
+                "contractId": "005eb41f4eadaab6522c81b3c1a583660de7817f1b74ba88d2c4b1910ac1c4c8a6ca1212204fdda527745803324ff2d096ed772c85ffe4563ff01c1ab0758d031ebbbe207b",
+                "choice": "ReleaseTestFunding",
+                "choiceArgument": {
+                  "agreementId": "004fd838385de6c383a8714101dc2ecfba316e92d72e9a1660cdc49c2f5d378a35ca121220ade7f1068384a6c5e4495037c30cdba78483a7f0ff7868d9417e6031416958af"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": 400,
+      "response": {
+        "code": "DAML_FAILURE",
+        "cause": "Interpretation error: Error: User failure: UNHANDLED_EXCEPTION/DA.Exception.AssertionFailed:AssertionFailed (error category 9): Release requires approved, undisputed work",
+        "correlationId": "3ea7d7b6-0cea-4fa1-a534-f41cff0087ea",
+        "traceId": "89307d765edb245b61ebc5fe58392fb3",
+        "context": {
+          "participant": "'sandbox'",
+          "error_id": "UNHANDLED_EXCEPTION/DA.Exception.AssertionFailed:AssertionFailed",
+          "exercise_trace": "    in choice c7c2922e:RetainFlow.TestFunding:FundedTestMilestone:ReleaseTestFunding on contract 005eb41f4e (#0)\n    in exercise command c7c2922e:RetainFlow.TestFunding:FundedTestMilestone:ReleaseTestFunding on contract 005eb41f4e.\n",
+          "category": "9",
+          "tid": "89307d765edb245b61ebc5fe58392fb3",
+          "definite_answer": "false",
+          "commands": "{readAs: [], deduplicationPeriod: {duration: 'PT168H'}, submittedAt: '2026-11-27T08:16:20.070984Z', submissionId: '3ea7d7b6-0cea-4fa1-a534-f41cff0087ea', actAs: ['rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a'], commandId: '1cc80fa0-9d70-49f5-8c24-8d491189394f', userId: 'retainflow-client', workflowId: }"
+        },
+        "resources": [],
+        "errorCategory": 9,
+        "grpcCodeValue": 9,
+        "retryInfo": null,
+        "definiteAnswer": null
+      }
+    },
+    {
+      "label": "Reject contractor self-release",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "d55dbaad-1317-4f96-80bb-7faa6f8b84ad",
+          "userId": "retainflow-contractor",
+          "actAs": [
+            "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:FundedTestMilestone",
+                "contractId": "005eb41f4eadaab6522c81b3c1a583660de7817f1b74ba88d2c4b1910ac1c4c8a6ca1212204fdda527745803324ff2d096ed772c85ffe4563ff01c1ab0758d031ebbbe207b",
+                "choice": "ReleaseTestFunding",
+                "choiceArgument": {
+                  "agreementId": "004fd838385de6c383a8714101dc2ecfba316e92d72e9a1660cdc49c2f5d378a35ca121220ade7f1068384a6c5e4495037c30cdba78483a7f0ff7868d9417e6031416958af"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": 400,
+      "response": {
+        "code": "DAML_AUTHORIZATION_ERROR",
+        "cause": "Interpretation error: Error: node NodeId(0) (c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:FundedTestMilestone) requires authorizers rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a, but only rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a were given",
+        "correlationId": "ba725061-3879-4c24-bfe7-2a069deca073",
+        "traceId": "52b738ada199db53f544e101ded4f384",
+        "context": {
+          "participant": "'sandbox'",
+          "category": "8",
+          "tid": "52b738ada199db53f544e101ded4f384",
+          "definite_answer": "false",
+          "commands": "{readAs: [], deduplicationPeriod: {duration: 'PT168H'}, submittedAt: '2026-11-27T08:16:20.174162Z', submissionId: 'ba725061-3879-4c24-bfe7-2a069deca073', actAs: ['rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a'], commandId: 'd55dbaad-1317-4f96-80bb-7faa6f8b84ad', userId: 'retainflow-contractor', workflowId: }"
+        },
+        "resources": [],
+        "errorCategory": 8,
+        "grpcCodeValue": 3,
+        "retryInfo": null,
+        "definiteAnswer": null
+      }
+    },
+    {
+      "label": "Reject outsider release",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "8a868acc-f8e1-4571-a5f0-3c5747fee830",
+          "userId": "retainflow-funding-outsider-c16cc41d",
+          "actAs": [
+            "retainflow-funding-outsider-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:FundedTestMilestone",
+                "contractId": "005eb41f4eadaab6522c81b3c1a583660de7817f1b74ba88d2c4b1910ac1c4c8a6ca1212204fdda527745803324ff2d096ed772c85ffe4563ff01c1ab0758d031ebbbe207b",
+                "choice": "ReleaseTestFunding",
+                "choiceArgument": {
+                  "agreementId": "004fd838385de6c383a8714101dc2ecfba316e92d72e9a1660cdc49c2f5d378a35ca121220ade7f1068384a6c5e4495037c30cdba78483a7f0ff7868d9417e6031416958af"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": 404,
+      "response": {
+        "code": "CONTRACT_NOT_FOUND",
+        "cause": "Contract could not be found with id 005eb41f4eadaab6522c81b3c1a583660de7817f1b74ba88d2c4b1910ac1c4c8a6ca1212204fdda527745803324ff2d096ed772c85ffe4563ff01c1ab0758d031ebbbe207b",
+        "correlationId": "d6f4de88-71bb-45b9-8b9f-8a2e09e9007e",
+        "traceId": "e3b95e4c70dbf7790b6e6706e9b6cb73",
+        "context": {
+          "participant": "'sandbox'",
+          "category": "11",
+          "tid": "e3b95e4c70dbf7790b6e6706e9b6cb73",
+          "definite_answer": "false",
+          "commands": "{readAs: [], deduplicationPeriod: {duration: 'PT168H'}, submittedAt: '2026-11-27T08:16:20.225840Z', submissionId: 'd6f4de88-71bb-45b9-8b9f-8a2e09e9007e', actAs: ['retainflow-funding-outsider-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a'], commandId: '8a868acc-f8e1-4571-a5f0-3c5747fee830', userId: 'retainflow-funding-outsider-c16cc41d', workflowId: }"
+        },
+        "resources": [
+          [
+            "CONTRACT_ID",
+            "005eb41f4eadaab6522c81b3c1a583660de7817f1b74ba88d2c4b1910ac1c4c8a6ca1212204fdda527745803324ff2d096ed772c85ffe4563ff01c1ab0758d031ebbbe207b"
+          ]
+        ],
+        "errorCategory": 11,
+        "grpcCodeValue": 5,
+        "retryInfo": null,
+        "definiteAnswer": null
+      }
+    },
+    {
+      "label": "Create synthetic agreement proposal",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "0638ed6d-4f46-4968-b363-30bc99e3ca7b",
+          "userId": "retainflow-client",
+          "actAs": [
+            "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "CreateCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Proposal",
+                "createArguments": {
+                  "client": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "contractor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "terms": {
+                    "projectId": "Synthetic funded painting c16cc41d",
+                    "scope": "Fictional painting on client-owned property",
+                    "materialsResponsibility": "Client supplies paint",
+                    "laborResponsibility": "Hired painter supplies labor",
+                    "disputePath": "Documented bilateral resolution",
+                    "totalKobo": "100000",
+                    "milestones": [
+                      {
+                        "title": "Painting inspection",
+                        "amountKobo": "100000",
+                        "acceptanceCriteria": "Even coverage and clean site",
+                        "dueDate": "2030-01-15"
+                      }
+                    ]
+                  },
+                  "expiresAt": "2026-11-28T08:16:20.258Z"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "transaction": {
+          "updateId": "1220b6dc692de6b1338b5c894fb999e9714fda865405a877aa4aedda68d200213d9d",
+          "commandId": "0638ed6d-4f46-4968-b363-30bc99e3ca7b",
+          "workflowId": "",
+          "effectiveAt": "2026-11-27T08:16:20.277089Z",
+          "events": [
+            {
+              "CreatedEvent": {
+                "offset": 52,
+                "nodeId": 0,
+                "contractId": "00d9f42919c8a36865600d6c4323eea20fd3a682749c963a5a1fe8ee3cda9cbcedca1212208e1791a283a016f439fca063b42683c55ee01f88862ebd62c432242ce8109637",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Proposal",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "client": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "contractor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "terms": {
+                    "projectId": "Synthetic funded painting c16cc41d",
+                    "scope": "Fictional painting on client-owned property",
+                    "materialsResponsibility": "Client supplies paint",
+                    "laborResponsibility": "Hired painter supplies labor",
+                    "disputePath": "Documented bilateral resolution",
+                    "totalKobo": "100000",
+                    "milestones": [
+                      {
+                        "title": "Painting inspection",
+                        "amountKobo": "100000",
+                        "acceptanceCriteria": "Even coverage and clean site",
+                        "dueDate": "2030-01-15"
+                      }
+                    ]
+                  },
+                  "expiresAt": "2026-11-28T08:16:20.258Z"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "signatories": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "observers": [
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "createdAt": "2026-11-27T08:16:20.277089Z",
+                "packageName": "retainflow",
+                "representativePackageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+                "acsDelta": true
+              }
+            }
+          ],
+          "offset": 52,
+          "synchronizerId": "synchronizer-1::122030a82e8c7344a0456e6e97de7391bf347fe98540eee809c722c1156d9393e514",
+          "traceContext": {
+            "traceparent": "00-16701104ebaec6aadf642e716e0a7066-3d82dd50fd4a7841-03",
+            "tracestate": null
+          },
+          "recordTime": "2026-11-27T08:16:20.384209Z",
+          "externalTransactionHash": null,
+          "paidTrafficCost": 0,
+          "transactionHash": null
+        }
+      }
+    },
+    {
+      "label": "Worker accepts agreement",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "bc2e439a-88a5-43a7-8d47-dd0f1086cb8c",
+          "userId": "retainflow-contractor",
+          "actAs": [
+            "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Proposal",
+                "contractId": "00d9f42919c8a36865600d6c4323eea20fd3a682749c963a5a1fe8ee3cda9cbcedca1212208e1791a283a016f439fca063b42683c55ee01f88862ebd62c432242ce8109637",
+                "choice": "Accept",
+                "choiceArgument": {}
+              }
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "transaction": {
+          "updateId": "1220bd51ed0972936a497d8b575c760b8695105cc0e28c2d8193108cdc7c2618bbe6",
+          "commandId": "bc2e439a-88a5-43a7-8d47-dd0f1086cb8c",
+          "workflowId": "",
+          "effectiveAt": "2026-11-27T08:16:20.929440Z",
+          "events": [
+            {
+              "ArchivedEvent": {
+                "offset": 55,
+                "nodeId": 0,
+                "contractId": "00d9f42919c8a36865600d6c4323eea20fd3a682749c963a5a1fe8ee3cda9cbcedca1212208e1791a283a016f439fca063b42683c55ee01f88862ebd62c432242ce8109637",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Proposal",
+                "witnessParties": [
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "packageName": "retainflow",
+                "implementedInterfaces": []
+              }
+            },
+            {
+              "CreatedEvent": {
+                "offset": 55,
+                "nodeId": 1,
+                "contractId": "0042a93da6c78cb5435bf55927c78ac5b8ca4753a78c6bd23bc467fe3c1a63fde6ca121220c0028e7402cd732030a29d631dbd4d291c285a2de10c66ac3637d08bf1751da1",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Agreement",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "client": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "contractor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "terms": {
+                    "projectId": "Synthetic funded painting c16cc41d",
+                    "scope": "Fictional painting on client-owned property",
+                    "materialsResponsibility": "Client supplies paint",
+                    "laborResponsibility": "Hired painter supplies labor",
+                    "disputePath": "Documented bilateral resolution",
+                    "totalKobo": "100000",
+                    "milestones": [
+                      {
+                        "title": "Painting inspection",
+                        "amountKobo": "100000",
+                        "acceptanceCriteria": "Even coverage and clean site",
+                        "dueDate": "2030-01-15"
+                      }
+                    ]
+                  },
+                  "progress": [
+                    {
+                      "stage": "Ready",
+                      "evidence": [],
+                      "reviewReason": "",
+                      "disputeResponse": "",
+                      "paymentReference": ""
+                    }
+                  ],
+                  "history": [
+                    {
+                      "actor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                      "action": "Agreement accepted",
+                      "milestoneIndex": null,
+                      "reason": "Both parties committed to the proposed terms",
+                      "recordedAt": "2026-11-27T08:16:20.92944Z"
+                    }
+                  ],
+                  "revision": "1",
+                  "origin": "00d9f42919c8a36865600d6c4323eea20fd3a682749c963a5a1fe8ee3cda9cbcedca1212208e1791a283a016f439fca063b42683c55ee01f88862ebd62c432242ce8109637"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "signatories": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "observers": [],
+                "createdAt": "2026-11-27T08:16:20.929440Z",
+                "packageName": "retainflow",
+                "representativePackageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+                "acsDelta": true
+              }
+            }
+          ],
+          "offset": 55,
+          "synchronizerId": "synchronizer-1::122030a82e8c7344a0456e6e97de7391bf347fe98540eee809c722c1156d9393e514",
+          "traceContext": {
+            "traceparent": "00-572b0a55020f25cc70e1247beff592bb-b353bcef159ed830-03",
+            "tracestate": null
+          },
+          "recordTime": "2026-11-27T08:16:21.037100Z",
+          "externalTransactionHash": null,
+          "paidTrafficCost": 0,
+          "transactionHash": null
+        }
+      }
+    },
+    {
+      "label": "Submit evidence on different job with same name",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "85607f88-513d-469d-9d9e-b6817f99d235",
+          "userId": "retainflow-contractor",
+          "actAs": [
+            "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Agreement",
+                "contractId": "0042a93da6c78cb5435bf55927c78ac5b8ca4753a78c6bd23bc467fe3c1a63fde6ca121220c0028e7402cd732030a29d631dbd4d291c285a2de10c66ac3637d08bf1751da1",
+                "choice": "SubmitWork",
+                "choiceArgument": {
+                  "milestoneIndex": "0",
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "storageReference": "private:synthetic-funding-proof",
+                  "notes": "Synthetic fixture; no property photograph"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "transaction": {
+          "updateId": "1220d9674fed869c868ed9905fc99786d1a8dcb7bb6427d778966533c0b2c1ad0ac1",
+          "commandId": "85607f88-513d-469d-9d9e-b6817f99d235",
+          "workflowId": "",
+          "effectiveAt": "2026-11-27T08:16:21.545219Z",
+          "events": [
+            {
+              "ArchivedEvent": {
+                "offset": 58,
+                "nodeId": 0,
+                "contractId": "0042a93da6c78cb5435bf55927c78ac5b8ca4753a78c6bd23bc467fe3c1a63fde6ca121220c0028e7402cd732030a29d631dbd4d291c285a2de10c66ac3637d08bf1751da1",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Agreement",
+                "witnessParties": [
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "packageName": "retainflow",
+                "implementedInterfaces": []
+              }
+            },
+            {
+              "CreatedEvent": {
+                "offset": 58,
+                "nodeId": 1,
+                "contractId": "00fee32e468cb735f4ea12fb5128b1675d013e9ae4fc507a5826a456563d03ed61ca1212207ffb8cd446b8e05c4e6746d71896c37072f649b49ff5e271c0ebc8ffd78de79c",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Agreement",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "client": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "contractor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "terms": {
+                    "projectId": "Synthetic funded painting c16cc41d",
+                    "scope": "Fictional painting on client-owned property",
+                    "materialsResponsibility": "Client supplies paint",
+                    "laborResponsibility": "Hired painter supplies labor",
+                    "disputePath": "Documented bilateral resolution",
+                    "totalKobo": "100000",
+                    "milestones": [
+                      {
+                        "title": "Painting inspection",
+                        "amountKobo": "100000",
+                        "acceptanceCriteria": "Even coverage and clean site",
+                        "dueDate": "2030-01-15"
+                      }
+                    ]
+                  },
+                  "progress": [
+                    {
+                      "stage": "Submitted",
+                      "evidence": [
+                        {
+                          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                          "storageReference": "private:synthetic-funding-proof",
+                          "notes": "Synthetic fixture; no property photograph",
+                          "submittedAt": "2026-11-27T08:16:21.545219Z"
+                        }
+                      ],
+                      "reviewReason": "",
+                      "disputeResponse": "",
+                      "paymentReference": ""
+                    }
+                  ],
+                  "history": [
+                    {
+                      "actor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                      "action": "Agreement accepted",
+                      "milestoneIndex": null,
+                      "reason": "Both parties committed to the proposed terms",
+                      "recordedAt": "2026-11-27T08:16:20.92944Z"
+                    },
+                    {
+                      "actor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                      "action": "Work submitted",
+                      "milestoneIndex": "0",
+                      "reason": "Synthetic fixture; no property photograph",
+                      "recordedAt": "2026-11-27T08:16:21.545219Z"
+                    }
+                  ],
+                  "revision": "1",
+                  "origin": "00d9f42919c8a36865600d6c4323eea20fd3a682749c963a5a1fe8ee3cda9cbcedca1212208e1791a283a016f439fca063b42683c55ee01f88862ebd62c432242ce8109637"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "signatories": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "observers": [],
+                "createdAt": "2026-11-27T08:16:21.545219Z",
+                "packageName": "retainflow",
+                "representativePackageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+                "acsDelta": true
+              }
+            }
+          ],
+          "offset": 58,
+          "synchronizerId": "synchronizer-1::122030a82e8c7344a0456e6e97de7391bf347fe98540eee809c722c1156d9393e514",
+          "traceContext": {
+            "traceparent": "00-294d0eaed46e253dbf5df73db99e87a7-96b62b626b34bcfc-03",
+            "tracestate": null
+          },
+          "recordTime": "2026-11-27T08:16:21.742579Z",
+          "externalTransactionHash": null,
+          "paidTrafficCost": 0,
+          "transactionHash": null
+        }
+      }
+    },
+    {
+      "label": "Approve different job",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "0d77243e-a820-44fc-842e-5476338a5c26",
+          "userId": "retainflow-client",
+          "actAs": [
+            "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Agreement",
+                "contractId": "00fee32e468cb735f4ea12fb5128b1675d013e9ae4fc507a5826a456563d03ed61ca1212207ffb8cd446b8e05c4e6746d71896c37072f649b49ff5e271c0ebc8ffd78de79c",
+                "choice": "ApproveWork",
+                "choiceArgument": {
+                  "milestoneIndex": "0"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "transaction": {
+          "updateId": "122015369d200472fa5ea588ef61323c4cc30eb0a734bfa603935e09c2846113beee",
+          "commandId": "0d77243e-a820-44fc-842e-5476338a5c26",
+          "workflowId": "",
+          "effectiveAt": "2026-11-27T08:16:22.550505Z",
+          "events": [
+            {
+              "ArchivedEvent": {
+                "offset": 61,
+                "nodeId": 0,
+                "contractId": "00fee32e468cb735f4ea12fb5128b1675d013e9ae4fc507a5826a456563d03ed61ca1212207ffb8cd446b8e05c4e6746d71896c37072f649b49ff5e271c0ebc8ffd78de79c",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Agreement",
+                "witnessParties": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "packageName": "retainflow",
+                "implementedInterfaces": []
+              }
+            },
+            {
+              "CreatedEvent": {
+                "offset": 61,
+                "nodeId": 1,
+                "contractId": "00ccbd21bfa0de55a40490a1eac4335571c016de9019b0b01bcb7e9b5b513b209eca121220aca785cc6552f88e026c50763cc4e0e386881f8a616f133cf70ef171bdd0a308",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Agreement",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "client": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "contractor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "terms": {
+                    "projectId": "Synthetic funded painting c16cc41d",
+                    "scope": "Fictional painting on client-owned property",
+                    "materialsResponsibility": "Client supplies paint",
+                    "laborResponsibility": "Hired painter supplies labor",
+                    "disputePath": "Documented bilateral resolution",
+                    "totalKobo": "100000",
+                    "milestones": [
+                      {
+                        "title": "Painting inspection",
+                        "amountKobo": "100000",
+                        "acceptanceCriteria": "Even coverage and clean site",
+                        "dueDate": "2030-01-15"
+                      }
+                    ]
+                  },
+                  "progress": [
+                    {
+                      "stage": "PaymentDue",
+                      "evidence": [
+                        {
+                          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                          "storageReference": "private:synthetic-funding-proof",
+                          "notes": "Synthetic fixture; no property photograph",
+                          "submittedAt": "2026-11-27T08:16:21.545219Z"
+                        }
+                      ],
+                      "reviewReason": "",
+                      "disputeResponse": "",
+                      "paymentReference": ""
+                    }
+                  ],
+                  "history": [
+                    {
+                      "actor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                      "action": "Agreement accepted",
+                      "milestoneIndex": null,
+                      "reason": "Both parties committed to the proposed terms",
+                      "recordedAt": "2026-11-27T08:16:20.92944Z"
+                    },
+                    {
+                      "actor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                      "action": "Work submitted",
+                      "milestoneIndex": "0",
+                      "reason": "Synthetic fixture; no property photograph",
+                      "recordedAt": "2026-11-27T08:16:21.545219Z"
+                    },
+                    {
+                      "actor": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                      "action": "Milestone approved; payment due",
+                      "milestoneIndex": "0",
+                      "reason": "Approval creates an obligation, not a transfer",
+                      "recordedAt": "2026-11-27T08:16:22.550505Z"
+                    }
+                  ],
+                  "revision": "1",
+                  "origin": "00d9f42919c8a36865600d6c4323eea20fd3a682749c963a5a1fe8ee3cda9cbcedca1212208e1791a283a016f439fca063b42683c55ee01f88862ebd62c432242ce8109637"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "signatories": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "observers": [],
+                "createdAt": "2026-11-27T08:16:22.550505Z",
+                "packageName": "retainflow",
+                "representativePackageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+                "acsDelta": true
+              }
+            }
+          ],
+          "offset": 61,
+          "synchronizerId": "synchronizer-1::122030a82e8c7344a0456e6e97de7391bf347fe98540eee809c722c1156d9393e514",
+          "traceContext": {
+            "traceparent": "00-1f7ace747e128430f3bf24c8dbda3152-0c2df2de726b7595-03",
+            "tracestate": null
+          },
+          "recordTime": "2026-11-27T08:16:22.697786Z",
+          "externalTransactionHash": null,
+          "paidTrafficCost": 0,
+          "transactionHash": null
+        }
+      }
+    },
+    {
+      "label": "Reject release against another job sharing project name",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "f65be269-977c-466c-bcb8-f07cd98b3cfd",
+          "userId": "retainflow-client",
+          "actAs": [
+            "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:FundedTestMilestone",
+                "contractId": "005eb41f4eadaab6522c81b3c1a583660de7817f1b74ba88d2c4b1910ac1c4c8a6ca1212204fdda527745803324ff2d096ed772c85ffe4563ff01c1ab0758d031ebbbe207b",
+                "choice": "ReleaseTestFunding",
+                "choiceArgument": {
+                  "agreementId": "00ccbd21bfa0de55a40490a1eac4335571c016de9019b0b01bcb7e9b5b513b209eca121220aca785cc6552f88e026c50763cc4e0e386881f8a616f133cf70ef171bdd0a308"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": 400,
+      "response": {
+        "code": "DAML_FAILURE",
+        "cause": "Interpretation error: Error: User failure: UNHANDLED_EXCEPTION/DA.Exception.AssertionFailed:AssertionFailed (error category 9): Release must match the funded activeAgreement",
+        "correlationId": "f61015af-9647-404e-b4ba-b882fd50df15",
+        "traceId": "02dc0253929a0d66d346d2bc580ef92b",
+        "context": {
+          "participant": "'sandbox'",
+          "error_id": "UNHANDLED_EXCEPTION/DA.Exception.AssertionFailed:AssertionFailed",
+          "exercise_trace": "    in choice c7c2922e:RetainFlow.TestFunding:FundedTestMilestone:ReleaseTestFunding on contract 005eb41f4e (#0)\n    in exercise command c7c2922e:RetainFlow.TestFunding:FundedTestMilestone:ReleaseTestFunding on contract 005eb41f4e.\n",
+          "category": "9",
+          "tid": "02dc0253929a0d66d346d2bc580ef92b",
+          "definite_answer": "false",
+          "commands": "{readAs: [], deduplicationPeriod: {duration: 'PT168H'}, submittedAt: '2026-11-27T08:16:23.208996Z', submissionId: 'f61015af-9647-404e-b4ba-b882fd50df15', actAs: ['rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a'], commandId: 'f65be269-977c-466c-bcb8-f07cd98b3cfd', userId: 'retainflow-client', workflowId: }"
+        },
+        "resources": [],
+        "errorCategory": 9,
+        "grpcCodeValue": 9,
+        "retryInfo": null,
+        "definiteAnswer": null
+      }
+    },
+    {
+      "label": "Worker submits funded-job evidence",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "a4b96ccf-c2fd-45d8-a73e-8fc287dd2334",
+          "userId": "retainflow-contractor",
+          "actAs": [
+            "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Agreement",
+                "contractId": "004fd838385de6c383a8714101dc2ecfba316e92d72e9a1660cdc49c2f5d378a35ca121220ade7f1068384a6c5e4495037c30cdba78483a7f0ff7868d9417e6031416958af",
+                "choice": "SubmitWork",
+                "choiceArgument": {
+                  "milestoneIndex": "0",
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "storageReference": "private:synthetic-funding-proof",
+                  "notes": "Synthetic fixture; no property photograph"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "transaction": {
+          "updateId": "1220296bb58d0cf54fd723ba66287ad43de8b112cb5fad9f40c32655844c722ddcf8",
+          "commandId": "a4b96ccf-c2fd-45d8-a73e-8fc287dd2334",
+          "workflowId": "",
+          "effectiveAt": "2026-11-27T08:16:23.263604Z",
+          "events": [
+            {
+              "ArchivedEvent": {
+                "offset": 64,
+                "nodeId": 0,
+                "contractId": "004fd838385de6c383a8714101dc2ecfba316e92d72e9a1660cdc49c2f5d378a35ca121220ade7f1068384a6c5e4495037c30cdba78483a7f0ff7868d9417e6031416958af",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Agreement",
+                "witnessParties": [
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "packageName": "retainflow",
+                "implementedInterfaces": []
+              }
+            },
+            {
+              "CreatedEvent": {
+                "offset": 64,
+                "nodeId": 1,
+                "contractId": "0043cb5b1a3d797684cc893ba147268126b7d7a8517c95c84c7d7ef08cef885353ca121220f2aa978383d604cfd18839fc997709c5155b91d88a16da2b679f566659b947d5",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Agreement",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "client": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "contractor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "terms": {
+                    "projectId": "Synthetic funded painting c16cc41d",
+                    "scope": "Fictional painting on client-owned property",
+                    "materialsResponsibility": "Client supplies paint",
+                    "laborResponsibility": "Hired painter supplies labor",
+                    "disputePath": "Documented bilateral resolution",
+                    "totalKobo": "100000",
+                    "milestones": [
+                      {
+                        "title": "Painting inspection",
+                        "amountKobo": "100000",
+                        "acceptanceCriteria": "Even coverage and clean site",
+                        "dueDate": "2030-01-15"
+                      }
+                    ]
+                  },
+                  "progress": [
+                    {
+                      "stage": "Submitted",
+                      "evidence": [
+                        {
+                          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                          "storageReference": "private:synthetic-funding-proof",
+                          "notes": "Synthetic fixture; no property photograph",
+                          "submittedAt": "2026-11-27T08:16:23.263604Z"
+                        }
+                      ],
+                      "reviewReason": "",
+                      "disputeResponse": "",
+                      "paymentReference": ""
+                    }
+                  ],
+                  "history": [
+                    {
+                      "actor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                      "action": "Agreement accepted",
+                      "milestoneIndex": null,
+                      "reason": "Both parties committed to the proposed terms",
+                      "recordedAt": "2026-11-27T08:16:12.872115Z"
+                    },
+                    {
+                      "actor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                      "action": "Work submitted",
+                      "milestoneIndex": "0",
+                      "reason": "Synthetic fixture; no property photograph",
+                      "recordedAt": "2026-11-27T08:16:23.263604Z"
+                    }
+                  ],
+                  "revision": "1",
+                  "origin": "002038ddd333e2234e9cd10daa52027d4dc7d228eb34793c7ed2d7f0217acc00bbca121220d5245e5e75da630b83aa3509730b603e145abc0104e0e9aae5f00ee49fb69953"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "signatories": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "observers": [],
+                "createdAt": "2026-11-27T08:16:23.263604Z",
+                "packageName": "retainflow",
+                "representativePackageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+                "acsDelta": true
+              }
+            }
+          ],
+          "offset": 64,
+          "synchronizerId": "synchronizer-1::122030a82e8c7344a0456e6e97de7391bf347fe98540eee809c722c1156d9393e514",
+          "traceContext": {
+            "traceparent": "00-09432e81a0dab341b4d422a2a3e10c0a-f61638327a3a5d40-03",
+            "tracestate": null
+          },
+          "recordTime": "2026-11-27T08:16:23.376714Z",
+          "externalTransactionHash": null,
+          "paidTrafficCost": 0,
+          "transactionHash": null
+        }
+      }
+    },
+    {
+      "label": "Client approves funded milestone",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "343474df-e1d9-46ac-981e-c7023ac4c26d",
+          "userId": "retainflow-client",
+          "actAs": [
+            "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Agreement",
+                "contractId": "0043cb5b1a3d797684cc893ba147268126b7d7a8517c95c84c7d7ef08cef885353ca121220f2aa978383d604cfd18839fc997709c5155b91d88a16da2b679f566659b947d5",
+                "choice": "ApproveWork",
+                "choiceArgument": {
+                  "milestoneIndex": "0"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "transaction": {
+          "updateId": "1220224e4eb63f5b19d0a5b3c5446ac01075b4e918faf062b8f7118f0fd43d4b054b",
+          "commandId": "343474df-e1d9-46ac-981e-c7023ac4c26d",
+          "workflowId": "",
+          "effectiveAt": "2026-11-27T08:16:23.918415Z",
+          "events": [
+            {
+              "ArchivedEvent": {
+                "offset": 67,
+                "nodeId": 0,
+                "contractId": "0043cb5b1a3d797684cc893ba147268126b7d7a8517c95c84c7d7ef08cef885353ca121220f2aa978383d604cfd18839fc997709c5155b91d88a16da2b679f566659b947d5",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Agreement",
+                "witnessParties": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "packageName": "retainflow",
+                "implementedInterfaces": []
+              }
+            },
+            {
+              "CreatedEvent": {
+                "offset": 67,
+                "nodeId": 1,
+                "contractId": "00f319999e5063b582e487852c4fcd68cc9716bf27075056675890d089714e4565ca121220cb2c10ec35df3e69898ab55633843630a500f02f48e1f2e78fef579c7b179328",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Agreement",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "client": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "contractor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "terms": {
+                    "projectId": "Synthetic funded painting c16cc41d",
+                    "scope": "Fictional painting on client-owned property",
+                    "materialsResponsibility": "Client supplies paint",
+                    "laborResponsibility": "Hired painter supplies labor",
+                    "disputePath": "Documented bilateral resolution",
+                    "totalKobo": "100000",
+                    "milestones": [
+                      {
+                        "title": "Painting inspection",
+                        "amountKobo": "100000",
+                        "acceptanceCriteria": "Even coverage and clean site",
+                        "dueDate": "2030-01-15"
+                      }
+                    ]
+                  },
+                  "progress": [
+                    {
+                      "stage": "PaymentDue",
+                      "evidence": [
+                        {
+                          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                          "storageReference": "private:synthetic-funding-proof",
+                          "notes": "Synthetic fixture; no property photograph",
+                          "submittedAt": "2026-11-27T08:16:23.263604Z"
+                        }
+                      ],
+                      "reviewReason": "",
+                      "disputeResponse": "",
+                      "paymentReference": ""
+                    }
+                  ],
+                  "history": [
+                    {
+                      "actor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                      "action": "Agreement accepted",
+                      "milestoneIndex": null,
+                      "reason": "Both parties committed to the proposed terms",
+                      "recordedAt": "2026-11-27T08:16:12.872115Z"
+                    },
+                    {
+                      "actor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                      "action": "Work submitted",
+                      "milestoneIndex": "0",
+                      "reason": "Synthetic fixture; no property photograph",
+                      "recordedAt": "2026-11-27T08:16:23.263604Z"
+                    },
+                    {
+                      "actor": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                      "action": "Milestone approved; payment due",
+                      "milestoneIndex": "0",
+                      "reason": "Approval creates an obligation, not a transfer",
+                      "recordedAt": "2026-11-27T08:16:23.918415Z"
+                    }
+                  ],
+                  "revision": "1",
+                  "origin": "002038ddd333e2234e9cd10daa52027d4dc7d228eb34793c7ed2d7f0217acc00bbca121220d5245e5e75da630b83aa3509730b603e145abc0104e0e9aae5f00ee49fb69953"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "signatories": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "observers": [],
+                "createdAt": "2026-11-27T08:16:23.918415Z",
+                "packageName": "retainflow",
+                "representativePackageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+                "acsDelta": true
+              }
+            }
+          ],
+          "offset": 67,
+          "synchronizerId": "synchronizer-1::122030a82e8c7344a0456e6e97de7391bf347fe98540eee809c722c1156d9393e514",
+          "traceContext": {
+            "traceparent": "00-d95110e399322856a113a23fa0263f94-7c99916a11140269-03",
+            "tracestate": null
+          },
+          "recordTime": "2026-11-27T08:16:24.008368Z",
+          "externalTransactionHash": null,
+          "paidTrafficCost": 0,
+          "transactionHash": null
+        }
+      }
+    },
+    {
+      "label": "Client documents dispute",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "0382c97b-91dd-4605-bcca-df2350a9e07e",
+          "userId": "retainflow-client",
+          "actAs": [
+            "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Agreement",
+                "contractId": "00f319999e5063b582e487852c4fcd68cc9716bf27075056675890d089714e4565ca121220cb2c10ec35df3e69898ab55633843630a500f02f48e1f2e78fef579c7b179328",
+                "choice": "OpenDispute",
+                "choiceArgument": {
+                  "raisedBy": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "milestoneIndex": "0",
+                  "reason": "Synthetic inspection dispute"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "transaction": {
+          "updateId": "1220e7c8af5706b3f941317f41f5d6b5d66d389fe482562bd0f6915fcfe0303372f9",
+          "commandId": "0382c97b-91dd-4605-bcca-df2350a9e07e",
+          "workflowId": "",
+          "effectiveAt": "2026-11-27T08:16:24.554961Z",
+          "events": [
+            {
+              "ArchivedEvent": {
+                "offset": 70,
+                "nodeId": 0,
+                "contractId": "00f319999e5063b582e487852c4fcd68cc9716bf27075056675890d089714e4565ca121220cb2c10ec35df3e69898ab55633843630a500f02f48e1f2e78fef579c7b179328",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Agreement",
+                "witnessParties": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "packageName": "retainflow",
+                "implementedInterfaces": []
+              }
+            },
+            {
+              "CreatedEvent": {
+                "offset": 70,
+                "nodeId": 1,
+                "contractId": "00a9610226852ac35d9c599b2f4592c43ec10271ad642df165ddd21c115f9bf7b3ca121220295685060af8e8428143e9ec33ad2dea563e8e99ed62bff6c2627f40ee562ca7",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Agreement",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "client": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "contractor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "terms": {
+                    "projectId": "Synthetic funded painting c16cc41d",
+                    "scope": "Fictional painting on client-owned property",
+                    "materialsResponsibility": "Client supplies paint",
+                    "laborResponsibility": "Hired painter supplies labor",
+                    "disputePath": "Documented bilateral resolution",
+                    "totalKobo": "100000",
+                    "milestones": [
+                      {
+                        "title": "Painting inspection",
+                        "amountKobo": "100000",
+                        "acceptanceCriteria": "Even coverage and clean site",
+                        "dueDate": "2030-01-15"
+                      }
+                    ]
+                  },
+                  "progress": [
+                    {
+                      "stage": "Disputed",
+                      "evidence": [
+                        {
+                          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                          "storageReference": "private:synthetic-funding-proof",
+                          "notes": "Synthetic fixture; no property photograph",
+                          "submittedAt": "2026-11-27T08:16:23.263604Z"
+                        }
+                      ],
+                      "reviewReason": "Synthetic inspection dispute",
+                      "disputeResponse": "",
+                      "paymentReference": ""
+                    }
+                  ],
+                  "history": [
+                    {
+                      "actor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                      "action": "Agreement accepted",
+                      "milestoneIndex": null,
+                      "reason": "Both parties committed to the proposed terms",
+                      "recordedAt": "2026-11-27T08:16:12.872115Z"
+                    },
+                    {
+                      "actor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                      "action": "Work submitted",
+                      "milestoneIndex": "0",
+                      "reason": "Synthetic fixture; no property photograph",
+                      "recordedAt": "2026-11-27T08:16:23.263604Z"
+                    },
+                    {
+                      "actor": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                      "action": "Milestone approved; payment due",
+                      "milestoneIndex": "0",
+                      "reason": "Approval creates an obligation, not a transfer",
+                      "recordedAt": "2026-11-27T08:16:23.918415Z"
+                    },
+                    {
+                      "actor": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                      "action": "Dispute opened",
+                      "milestoneIndex": "0",
+                      "reason": "Synthetic inspection dispute",
+                      "recordedAt": "2026-11-27T08:16:24.554961Z"
+                    }
+                  ],
+                  "revision": "1",
+                  "origin": "002038ddd333e2234e9cd10daa52027d4dc7d228eb34793c7ed2d7f0217acc00bbca121220d5245e5e75da630b83aa3509730b603e145abc0104e0e9aae5f00ee49fb69953"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "signatories": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "observers": [],
+                "createdAt": "2026-11-27T08:16:24.554961Z",
+                "packageName": "retainflow",
+                "representativePackageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+                "acsDelta": true
+              }
+            }
+          ],
+          "offset": 70,
+          "synchronizerId": "synchronizer-1::122030a82e8c7344a0456e6e97de7391bf347fe98540eee809c722c1156d9393e514",
+          "traceContext": {
+            "traceparent": "00-b037e35e981348948983991afdb05125-b00bbb2e16928b00-03",
+            "tracestate": null
+          },
+          "recordTime": "2026-11-27T08:16:24.636217Z",
+          "externalTransactionHash": null,
+          "paidTrafficCost": 0,
+          "transactionHash": null
+        }
+      }
+    },
+    {
+      "label": "Reject release while disputed",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "64faba65-05a1-4126-89f7-8cb76b553a7b",
+          "userId": "retainflow-client",
+          "actAs": [
+            "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:FundedTestMilestone",
+                "contractId": "005eb41f4eadaab6522c81b3c1a583660de7817f1b74ba88d2c4b1910ac1c4c8a6ca1212204fdda527745803324ff2d096ed772c85ffe4563ff01c1ab0758d031ebbbe207b",
+                "choice": "ReleaseTestFunding",
+                "choiceArgument": {
+                  "agreementId": "00a9610226852ac35d9c599b2f4592c43ec10271ad642df165ddd21c115f9bf7b3ca121220295685060af8e8428143e9ec33ad2dea563e8e99ed62bff6c2627f40ee562ca7"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": 400,
+      "response": {
+        "code": "DAML_FAILURE",
+        "cause": "Interpretation error: Error: User failure: UNHANDLED_EXCEPTION/DA.Exception.AssertionFailed:AssertionFailed (error category 9): Release requires approved, undisputed work",
+        "correlationId": "7811dd9c-35f5-474b-8f96-46f3287a3c43",
+        "traceId": "6abf752e2bb514eff1ec18ceafbbb816",
+        "context": {
+          "participant": "'sandbox'",
+          "error_id": "UNHANDLED_EXCEPTION/DA.Exception.AssertionFailed:AssertionFailed",
+          "exercise_trace": "    in choice c7c2922e:RetainFlow.TestFunding:FundedTestMilestone:ReleaseTestFunding on contract 005eb41f4e (#0)\n    in exercise command c7c2922e:RetainFlow.TestFunding:FundedTestMilestone:ReleaseTestFunding on contract 005eb41f4e.\n",
+          "category": "9",
+          "tid": "6abf752e2bb514eff1ec18ceafbbb816",
+          "definite_answer": "false",
+          "commands": "{readAs: [], deduplicationPeriod: {duration: 'PT168H'}, submittedAt: '2026-11-27T08:16:25.245763Z', submissionId: '7811dd9c-35f5-474b-8f96-46f3287a3c43', actAs: ['rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a'], commandId: '64faba65-05a1-4126-89f7-8cb76b553a7b', userId: 'retainflow-client', workflowId: }"
+        },
+        "resources": [],
+        "errorCategory": 9,
+        "grpcCodeValue": 9,
+        "retryInfo": null,
+        "definiteAnswer": null
+      }
+    },
+    {
+      "label": "Client proposes dispute resolution",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "33446491-c0d0-49f7-92df-4cb2ccd8148a",
+          "userId": "retainflow-client",
+          "actAs": [
+            "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Agreement",
+                "contractId": "00a9610226852ac35d9c599b2f4592c43ec10271ad642df165ddd21c115f9bf7b3ca121220295685060af8e8428143e9ec33ad2dea563e8e99ed62bff6c2627f40ee562ca7",
+                "choice": "ProposeJointAction",
+                "choiceArgument": {
+                  "proposedBy": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "action": {
+                    "tag": "SettleDispute",
+                    "value": {
+                      "index": "0",
+                      "approved": true,
+                      "explanation": "Synthetic joint inspection complete"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "transaction": {
+          "updateId": "1220e93e05fa3553ae5d29575dc1bc8099de5dd6e4a617ad87e1d19907706bfe8cda",
+          "commandId": "33446491-c0d0-49f7-92df-4cb2ccd8148a",
+          "workflowId": "",
+          "effectiveAt": "2026-11-27T08:16:25.306907Z",
+          "events": [
+            {
+              "ArchivedEvent": {
+                "offset": 73,
+                "nodeId": 0,
+                "contractId": "00a9610226852ac35d9c599b2f4592c43ec10271ad642df165ddd21c115f9bf7b3ca121220295685060af8e8428143e9ec33ad2dea563e8e99ed62bff6c2627f40ee562ca7",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Agreement",
+                "witnessParties": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "packageName": "retainflow",
+                "implementedInterfaces": []
+              }
+            },
+            {
+              "CreatedEvent": {
+                "offset": 73,
+                "nodeId": 1,
+                "contractId": "00ed3c22c64bbf31444a883403cd94d6d4f97b8226db1ff540d55f6d37b5b04b87ca121220b7be4ad8873db2c72ade4622d1ab42000b27c76c16bf7789f0aa71d8020fc3c8",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:JointActionProposal",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "prior": {
+                    "client": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                    "contractor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                    "terms": {
+                      "projectId": "Synthetic funded painting c16cc41d",
+                      "scope": "Fictional painting on client-owned property",
+                      "materialsResponsibility": "Client supplies paint",
+                      "laborResponsibility": "Hired painter supplies labor",
+                      "disputePath": "Documented bilateral resolution",
+                      "totalKobo": "100000",
+                      "milestones": [
+                        {
+                          "title": "Painting inspection",
+                          "amountKobo": "100000",
+                          "acceptanceCriteria": "Even coverage and clean site",
+                          "dueDate": "2030-01-15"
+                        }
+                      ]
+                    },
+                    "progress": [
+                      {
+                        "stage": "Disputed",
+                        "evidence": [
+                          {
+                            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                            "storageReference": "private:synthetic-funding-proof",
+                            "notes": "Synthetic fixture; no property photograph",
+                            "submittedAt": "2026-11-27T08:16:23.263604Z"
+                          }
+                        ],
+                        "reviewReason": "Synthetic inspection dispute",
+                        "disputeResponse": "",
+                        "paymentReference": ""
+                      }
+                    ],
+                    "history": [
+                      {
+                        "actor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                        "action": "Agreement accepted",
+                        "milestoneIndex": null,
+                        "reason": "Both parties committed to the proposed terms",
+                        "recordedAt": "2026-11-27T08:16:12.872115Z"
+                      },
+                      {
+                        "actor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                        "action": "Work submitted",
+                        "milestoneIndex": "0",
+                        "reason": "Synthetic fixture; no property photograph",
+                        "recordedAt": "2026-11-27T08:16:23.263604Z"
+                      },
+                      {
+                        "actor": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                        "action": "Milestone approved; payment due",
+                        "milestoneIndex": "0",
+                        "reason": "Approval creates an obligation, not a transfer",
+                        "recordedAt": "2026-11-27T08:16:23.918415Z"
+                      },
+                      {
+                        "actor": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                        "action": "Dispute opened",
+                        "milestoneIndex": "0",
+                        "reason": "Synthetic inspection dispute",
+                        "recordedAt": "2026-11-27T08:16:24.554961Z"
+                      },
+                      {
+                        "actor": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                        "action": "Joint action proposed; awaiting other party",
+                        "milestoneIndex": null,
+                        "reason": "SettleDispute (SettlementAction {index = 0, approved = True, explanation = \"Synthetic joint inspection complete\"})",
+                        "recordedAt": "2026-11-27T08:16:25.306907Z"
+                      }
+                    ],
+                    "revision": "1",
+                    "origin": "002038ddd333e2234e9cd10daa52027d4dc7d228eb34793c7ed2d7f0217acc00bbca121220d5245e5e75da630b83aa3509730b603e145abc0104e0e9aae5f00ee49fb69953"
+                  },
+                  "proposedBy": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "action": {
+                    "tag": "SettleDispute",
+                    "value": {
+                      "index": "0",
+                      "approved": true,
+                      "explanation": "Synthetic joint inspection complete"
+                    }
+                  }
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "signatories": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "observers": [],
+                "createdAt": "2026-11-27T08:16:25.306907Z",
+                "packageName": "retainflow",
+                "representativePackageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+                "acsDelta": true
+              }
+            }
+          ],
+          "offset": 73,
+          "synchronizerId": "synchronizer-1::122030a82e8c7344a0456e6e97de7391bf347fe98540eee809c722c1156d9393e514",
+          "traceContext": {
+            "traceparent": "00-029a0fbb7ba3ece0800e4617383724ca-6ec0f415cebb15c6-03",
+            "tracestate": null
+          },
+          "recordTime": "2026-11-27T08:16:25.401474Z",
+          "externalTransactionHash": null,
+          "paidTrafficCost": 0,
+          "transactionHash": null
+        }
+      }
+    },
+    {
+      "label": "Worker independently accepts resolution",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "718c14cf-cb78-49f6-8299-6841601c70fb",
+          "userId": "retainflow-contractor",
+          "actAs": [
+            "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:JointActionProposal",
+                "contractId": "00ed3c22c64bbf31444a883403cd94d6d4f97b8226db1ff540d55f6d37b5b04b87ca121220b7be4ad8873db2c72ade4622d1ab42000b27c76c16bf7789f0aa71d8020fc3c8",
+                "choice": "AcceptJointAction",
+                "choiceArgument": {}
+              }
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "transaction": {
+          "updateId": "1220b8711672f11b3b105b78e93ae8055d5c135c3fdc5dbc5acf36f4f1a36a8c6f3d",
+          "commandId": "718c14cf-cb78-49f6-8299-6841601c70fb",
+          "workflowId": "",
+          "effectiveAt": "2026-11-27T08:16:25.970248Z",
+          "events": [
+            {
+              "ArchivedEvent": {
+                "offset": 76,
+                "nodeId": 0,
+                "contractId": "00ed3c22c64bbf31444a883403cd94d6d4f97b8226db1ff540d55f6d37b5b04b87ca121220b7be4ad8873db2c72ade4622d1ab42000b27c76c16bf7789f0aa71d8020fc3c8",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:JointActionProposal",
+                "witnessParties": [
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "packageName": "retainflow",
+                "implementedInterfaces": []
+              }
+            },
+            {
+              "CreatedEvent": {
+                "offset": 76,
+                "nodeId": 1,
+                "contractId": "00abdddff10f226a22b9b474771843054acd7a7cb7824379d9e72e4c753f74fb7fca1212205a538a648db43f9974e973618dd1e88e63b6b183b7852431a4f6e909d5685207",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Agreement",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "client": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "contractor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "terms": {
+                    "projectId": "Synthetic funded painting c16cc41d",
+                    "scope": "Fictional painting on client-owned property",
+                    "materialsResponsibility": "Client supplies paint",
+                    "laborResponsibility": "Hired painter supplies labor",
+                    "disputePath": "Documented bilateral resolution",
+                    "totalKobo": "100000",
+                    "milestones": [
+                      {
+                        "title": "Painting inspection",
+                        "amountKobo": "100000",
+                        "acceptanceCriteria": "Even coverage and clean site",
+                        "dueDate": "2030-01-15"
+                      }
+                    ]
+                  },
+                  "progress": [
+                    {
+                      "stage": "PaymentDue",
+                      "evidence": [
+                        {
+                          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                          "storageReference": "private:synthetic-funding-proof",
+                          "notes": "Synthetic fixture; no property photograph",
+                          "submittedAt": "2026-11-27T08:16:23.263604Z"
+                        }
+                      ],
+                      "reviewReason": "Synthetic joint inspection complete",
+                      "disputeResponse": "",
+                      "paymentReference": ""
+                    }
+                  ],
+                  "history": [
+                    {
+                      "actor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                      "action": "Agreement accepted",
+                      "milestoneIndex": null,
+                      "reason": "Both parties committed to the proposed terms",
+                      "recordedAt": "2026-11-27T08:16:12.872115Z"
+                    },
+                    {
+                      "actor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                      "action": "Work submitted",
+                      "milestoneIndex": "0",
+                      "reason": "Synthetic fixture; no property photograph",
+                      "recordedAt": "2026-11-27T08:16:23.263604Z"
+                    },
+                    {
+                      "actor": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                      "action": "Milestone approved; payment due",
+                      "milestoneIndex": "0",
+                      "reason": "Approval creates an obligation, not a transfer",
+                      "recordedAt": "2026-11-27T08:16:23.918415Z"
+                    },
+                    {
+                      "actor": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                      "action": "Dispute opened",
+                      "milestoneIndex": "0",
+                      "reason": "Synthetic inspection dispute",
+                      "recordedAt": "2026-11-27T08:16:24.554961Z"
+                    },
+                    {
+                      "actor": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                      "action": "Joint action proposed; awaiting other party",
+                      "milestoneIndex": null,
+                      "reason": "SettleDispute (SettlementAction {index = 0, approved = True, explanation = \"Synthetic joint inspection complete\"})",
+                      "recordedAt": "2026-11-27T08:16:25.306907Z"
+                    },
+                    {
+                      "actor": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                      "action": "Joint action accepted by other party",
+                      "milestoneIndex": null,
+                      "reason": "SettleDispute (SettlementAction {index = 0, approved = True, explanation = \"Synthetic joint inspection complete\"})",
+                      "recordedAt": "2026-11-27T08:16:25.970248Z"
+                    }
+                  ],
+                  "revision": "1",
+                  "origin": "002038ddd333e2234e9cd10daa52027d4dc7d228eb34793c7ed2d7f0217acc00bbca121220d5245e5e75da630b83aa3509730b603e145abc0104e0e9aae5f00ee49fb69953"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "signatories": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "observers": [],
+                "createdAt": "2026-11-27T08:16:25.970248Z",
+                "packageName": "retainflow",
+                "representativePackageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+                "acsDelta": true
+              }
+            }
+          ],
+          "offset": 76,
+          "synchronizerId": "synchronizer-1::122030a82e8c7344a0456e6e97de7391bf347fe98540eee809c722c1156d9393e514",
+          "traceContext": {
+            "traceparent": "00-ee2df366c1ebf374606d03f12c84c030-cf93bb9f6e94ce72-03",
+            "tracestate": null
+          },
+          "recordTime": "2026-11-27T08:16:26.045563Z",
+          "externalTransactionHash": null,
+          "paidTrafficCost": 0,
+          "transactionHash": null
+        }
+      }
+    },
+    {
+      "label": "Atomically release 100 actual test units",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "5dfeaa0d-2119-41dc-baa2-53b9c628e5e8",
+          "userId": "retainflow-client",
+          "actAs": [
+            "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:FundedTestMilestone",
+                "contractId": "005eb41f4eadaab6522c81b3c1a583660de7817f1b74ba88d2c4b1910ac1c4c8a6ca1212204fdda527745803324ff2d096ed772c85ffe4563ff01c1ab0758d031ebbbe207b",
+                "choice": "ReleaseTestFunding",
+                "choiceArgument": {
+                  "agreementId": "00abdddff10f226a22b9b474771843054acd7a7cb7824379d9e72e4c753f74fb7fca1212205a538a648db43f9974e973618dd1e88e63b6b183b7852431a4f6e909d5685207"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "response": {
+        "transaction": {
+          "updateId": "12207231a0110e900a90f585b51d02986c46b4479b2c16a930d3296cbac3a5cc55f6",
+          "commandId": "5dfeaa0d-2119-41dc-baa2-53b9c628e5e8",
+          "workflowId": "",
+          "effectiveAt": "2026-11-27T08:16:26.438285Z",
+          "events": [
+            {
+              "ArchivedEvent": {
+                "offset": 79,
+                "nodeId": 0,
+                "contractId": "005eb41f4eadaab6522c81b3c1a583660de7817f1b74ba88d2c4b1910ac1c4c8a6ca1212204fdda527745803324ff2d096ed772c85ffe4563ff01c1ab0758d031ebbbe207b",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:FundedTestMilestone",
+                "witnessParties": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "packageName": "retainflow",
+                "implementedInterfaces": []
+              }
+            },
+            {
+              "CreatedEvent": {
+                "offset": 79,
+                "nodeId": 3,
+                "contractId": "000a55980b1f573efb1c524cf63050525d53565441f9b83780fb202d6351e44abeca12122053666c4e5f6111ac87be2e2dc29d186836f79d422fd70867d5c5a3ff3f155ecf",
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.TestFunding:TestReleaseReceipt",
+                "contractKey": null,
+                "contractKeyHash": "",
+                "createArgument": {
+                  "issuer": "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "client": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "beneficiary": "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "units": "100",
+                  "origin": "002038ddd333e2234e9cd10daa52027d4dc7d228eb34793c7ed2d7f0217acc00bbca121220d5245e5e75da630b83aa3509730b603e145abc0104e0e9aae5f00ee49fb69953",
+                  "milestoneIndex": "0",
+                  "recipientHolding": "0074533b4fc19dff58482b121dfc96a05f6d7b1d550dc9a9c870690d7b93fa04b4ca121220c1588aebc7439160e0d20201b8121382f8777bfd13cce97829e6e44a2601758c",
+                  "releasedAt": "2026-11-27T08:16:26.438285Z"
+                },
+                "createdEventBlob": "",
+                "interfaceViews": [],
+                "witnessParties": [
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "signatories": [
+                  "retainflow-test-issuer-c16cc41d::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a",
+                  "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                ],
+                "observers": [],
+                "createdAt": "2026-11-27T08:16:26.438285Z",
+                "packageName": "retainflow",
+                "representativePackageId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f",
+                "acsDelta": true
+              }
+            }
+          ],
+          "offset": 79,
+          "synchronizerId": "synchronizer-1::122030a82e8c7344a0456e6e97de7391bf347fe98540eee809c722c1156d9393e514",
+          "traceContext": {
+            "traceparent": "00-a11a64715265c5b88876604e29e9b7e5-9088560117f49986-03",
+            "tracestate": null
+          },
+          "recordTime": "2026-11-27T08:16:26.517327Z",
+          "externalTransactionHash": null,
+          "paidTrafficCost": 0,
+          "transactionHash": null
+        }
+      }
+    }
+  ],
+  "error": "Missing created TestHolding"
+}

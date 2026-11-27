@@ -1,11 +1,16 @@
-# Genuine technical demo — contract baseline
+# Genuine local product demo
 
-Use only a local synthetic environment. The brother/client and hired worker/painter are separate ledger parties. The fixture's ₦120,000 is fictional; acknowledgement labels explicitly say no money moved.
+Follow README setup. Use two separate browser profiles/accounts. The client's pilot role is the brother commissioning work on his own property; the contractor is his hired painter. Public fixtures are fictional.
 
-1. `bash scripts/setup-tools.sh`; `npm run verify:contracts`.
-2. In a separate terminal, start the sandbox command in DEPLOYMENT.md with the verified 3.6.3 flags. Wait for `Canton sandbox is ready` and an actual 200 `/readyz` response.
-3. Upload and execute all scripts with the command in TEST_RESULTS.md. This is real participant execution, separate from IDE tests.
-4. Run `python3 scripts/ledger-proof.py`. Inspect docs/PROOF/ledger-api-run.json for each command, returned update ID, synthetic party and predecessor/successor contract. Show the 400 owner-acceptance rejection and 404 duplicate-finalization response.
-5. Inspect the final ClosedJob payload and its history. Explain that payment was self-reported and mutually acknowledged in a synthetic rehearsal. No token or bank settlement occurred.
+1. Client signs in and creates a proposal: scope, materials/labor responsibility, exact NGN amount, dates and inspectable milestone criteria. Load the fictional example only if demonstrating synthetic data.
+2. Worker signs in separately, inspects all terms and accepts. The client cannot accept on the worker's behalf.
+3. Before starting, propose amended terms. The other participant reviews the replacement and accepts or rejects; no self-acceptance.
+4. Worker uploads a synthetic evidence note/photo and completion notes. Client privately downloads it, then approves, requests correction or opens a reasoned dispute.
+5. Respond to a dispute and propose a resolution. The other account accepts. Show the ledger history and consuming contract/update IDs.
+6. Record an **unverified external payment report** with reference `REHEARSAL-NO-MONEY-MOVED`. The worker acknowledges or rejects. This does not prove a transfer or hold money.
+7. Complete all three milestones and separately agree to closure. Export the private audit JSON.
+8. Run `node scripts/funding-proof.mjs` for the separate funded-test prototype. Show its raw proof, issuer/recipient holdings, accepted lock and atomic release ID, plus wrong-party, premature, wrong-job, disputed and duplicate release rejections. These are non-redeemable custom test units, not NGN or Canton Coin. Funding is not integrated into the browser yet.
 
-Do not show raw real identities, tokens, addresses or property photographs. The script is a trusted test harness on a loopback-only, unauthenticated node; do not expose it as an application API. Signed-in app and funded test assets are next milestones. No video has been rendered or claimed.
+`npm run test:e2e` executes the browser journey and captures desktop/tablet/mobile screenshots with synthetic evidence. Read its actual result before claiming success. `node scripts/auth-proof.mjs` checks 401/403 party boundaries. Old `ledger-proof.py` is a historical unauthenticated harness, not the current app demo.
+
+Never show passwords, JWTs, real property addresses or unconsented photographs. Final video remains deferred until requested or officially required. No render, public deployment or real customer feedback is claimed.

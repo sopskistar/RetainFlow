@@ -54,6 +54,23 @@ data AuditEntry = AuditEntry
     recordedAt : Time
   deriving (Eq, Show)
 
+data SettlementAction = SettlementAction with
+    index : Int
+    approved : Bool
+    explanation : Text
+  deriving (Eq, Show)
+
+data AmendmentAction = AmendmentAction with
+    replacement : Terms
+    explanation : Text
+  deriving (Eq, Show)
+
+data JointAction = SettleDispute SettlementAction | ChangeTerms AmendmentAction | FinishJob
+  deriving (Eq, Show)
+
+data JointResult = Updated (ContractId Agreement) | Finished (ContractId ClosedJob)
+  deriving (Eq, Show)
+
 validTerms : Terms -> Bool
 validTerms t =
   t.projectId /= "" && t.scope /= "" && t.materialsResponsibility /= "" &&
@@ -103,7 +120,7 @@ template Proposal
         assertMsg "Milestone due dates must not precede acceptance" (all (\m -> m.dueDate >= toDateUTC now) terms.milestones)
         accepted <- entry contractor "Agreement accepted" None "Both parties committed to the proposed terms"
         create Agreement with
-          client; contractor; terms
+          client; contractor; terms; origin = Some self
           progress = map (const initialProgress) terms.milestones
           history = [accepted]
           revision = 1
@@ -113,14 +130,14 @@ template Proposal
       controller contractor
       do
         assertMsg "A decline reason is required" (reason /= "")
-        create ProposalOutcome with client; contractor; projectId = terms.projectId; outcome = "Declined"; reason
+        create ProposalOutcome with client; contractor; origin = Some self; projectId = terms.projectId; outcome = "Declined"; reason
 
     choice Withdraw : ContractId ProposalOutcome
       with reason : Text
       controller client
       do
         assertMsg "A withdrawal reason is required" (reason /= "")
-        create ProposalOutcome with client; contractor; projectId = terms.projectId; outcome = "Withdrawn"; reason
+        create ProposalOutcome with client; contractor; origin = Some self; projectId = terms.projectId; outcome = "Withdrawn"; reason
 
 template ProposalOutcome
   with
@@ -129,6 +146,7 @@ template ProposalOutcome
     projectId : Text
     outcome : Text
     reason : Text
+    origin : Optional (ContractId Proposal)
   where
     signatory client
     observer contractor
@@ -144,6 +162,7 @@ template Agreement
     progress : [Progress]
     history : [AuditEntry]
     revision : Int
+    origin : Optional (ContractId Proposal)
   where
     signatory client, contractor
     ensure client /= contractor && validTerms terms &&
@@ -296,7 +315,93 @@ template Agreement
       do
         assertMsg "Every milestone must be mutually acknowledged before closure" (all (\p -> p.stage == PaymentAcknowledged) progress)
         event <- entry client "Job closed by both parties" None "All milestone payment reports mutually acknowledged"
-        create ClosedJob with client; contractor; terms; progress; history = history ++ [event]; revision
+        create ClosedJob with client; contractor; origin; terms; progress; history = history ++ [event]; revision
+
+    -- UI actions use separate submissions. The proposer cannot impersonate
+    -- the other party or accept their own proposal. State is frozen until
+    -- acceptance, rejection or withdrawal consumes the offer.
+    choice ProposeJointAction : ContractId JointActionProposal
+      with
+        proposedBy : Party
+        action : JointAction
+      controller proposedBy
+      do
+        assertMsg "Only an original party can propose joint action" (proposedBy == client || proposedBy == contractor)
+        validateJointAction this action
+        event <- entry proposedBy "Joint action proposed; awaiting other party" None (show action)
+        create JointActionProposal with
+          prior = this with history = history ++ [event]
+          proposedBy; action
+
+validateJointAction : Agreement -> JointAction -> Update ()
+validateJointAction prior action = case action of
+  SettleDispute resolution -> do
+    p <- atIndex resolution.index prior.progress
+    assertMsg "Resolution requires an open dispute and a reason" (p.stage == Disputed && resolution.explanation /= "")
+  ChangeTerms amendment -> do
+    let replacement = amendment.replacement
+    let reason = amendment.explanation
+    assertMsg "Amendment must preserve project identity and valid terms" (validTerms replacement && replacement.projectId == prior.terms.projectId && reason /= "")
+    assertMsg "Only unstarted terms can be amended" (all (\p -> p.stage == Ready && null p.evidence) prior.progress)
+    now <- getTime
+    assertMsg "Amended due dates cannot be in the past" (all (\m -> m.dueDate >= toDateUTC now) replacement.milestones)
+  FinishJob -> assertMsg "All milestone payments must be mutually acknowledged" (all (\p -> p.stage == PaymentAcknowledged) prior.progress)
+
+template JointActionProposal
+  with
+    prior : Agreement
+    proposedBy : Party
+    action : JointAction
+  where
+    signatory prior.client, prior.contractor
+    ensure proposedBy == prior.client || proposedBy == prior.contractor
+
+    choice AcceptJointAction : JointResult
+      controller if proposedBy == prior.client then prior.contractor else prior.client
+      do
+        validateJointAction prior action
+        let acceptedBy = if proposedBy == prior.client then prior.contractor else prior.client
+        event <- entry acceptedBy "Joint action accepted by other party" None (show action)
+        case action of
+          SettleDispute resolution -> do
+            let i = resolution.index
+            p <- atIndex i prior.progress
+            cid <- create prior with
+              progress = replaceAt i (p with stage = if resolution.approved then PaymentDue else CorrectionRequested; reviewReason = resolution.explanation) prior.progress
+              history = prior.history ++ [event]
+            pure (Updated cid)
+          ChangeTerms amendment -> do
+            let replacement = amendment.replacement
+            cid <- create prior with
+              terms = replacement
+              progress = map (const initialProgress) replacement.milestones
+              history = prior.history ++ [event]
+              revision = prior.revision + 1
+            pure (Updated cid)
+          FinishJob -> do
+            cid <- create ClosedJob with
+              client = prior.client; contractor = prior.contractor
+              origin = prior.origin
+              terms = prior.terms; progress = prior.progress
+              history = prior.history ++ [event]; revision = prior.revision
+            pure (Finished cid)
+
+    choice RejectJointAction : ContractId Agreement
+      with reason : Text
+      controller if proposedBy == prior.client then prior.contractor else prior.client
+      do
+        assertMsg "A rejection reason is required" (reason /= "")
+        let actor = if proposedBy == prior.client then prior.contractor else prior.client
+        event <- entry actor "Joint action rejected" None reason
+        create prior with history = prior.history ++ [event]
+
+    choice WithdrawJointAction : ContractId Agreement
+      with reason : Text
+      controller proposedBy
+      do
+        assertMsg "A withdrawal reason is required" (reason /= "")
+        event <- entry proposedBy "Joint action withdrawn" None reason
+        create prior with history = prior.history ++ [event]
 
 template ClosedJob
   with
@@ -306,5 +411,6 @@ template ClosedJob
     progress : [Progress]
     history : [AuditEntry]
     revision : Int
+    origin : Optional (ContractId Proposal)
   where
     signatory client, contractor

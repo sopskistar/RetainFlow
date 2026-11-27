@@ -1,0 +1,107 @@
+module RetainFlow.TestFunding where
+
+import RetainFlow.Agreement
+
+-- A deliberately non-redeemable test asset, NOT Canton Coin, NGN, a stablecoin,
+-- a bank deposit or a Token Standard implementation. The issuer is trusted to
+-- mint/burn holdings. It cannot unilaterally release a jointly accepted lock.
+template TestHolding
+  with
+    issuer : Party
+    owner : Party
+    units : Int
+  where
+    signatory issuer
+    observer owner
+    ensure units > 0 && units <= 100000000000
+
+    choice OfferTestFunding : ContractId TestFundingOffer
+      with
+        beneficiary : Party
+        agreementId : ContractId Agreement
+        milestoneIndex : Int
+      controller owner
+      do
+        assertMsg "Funding requires a separate beneficiary" (owner /= beneficiary && milestoneIndex >= 0)
+        create TestFundingOffer with issuer; client = owner; beneficiary; units; agreementId; milestoneIndex
+
+template TestFundingOffer
+  with
+    issuer : Party
+    client : Party
+    beneficiary : Party
+    units : Int
+    agreementId : ContractId Agreement
+    milestoneIndex : Int
+  where
+    signatory issuer, client
+    observer beneficiary
+
+    -- Before acceptance this is a withdrawable offer, never 'protected funds'.
+    choice WithdrawTestFundingOffer : ContractId TestHolding
+      controller client
+      do create TestHolding with issuer; owner = client; units
+
+    choice AcceptTestFunding : ContractId FundedTestMilestone
+      controller beneficiary
+      do
+        activeAgreement <- fetch agreementId
+        assertMsg "Funding must match both original activeAgreement parties" (activeAgreement.client == client && activeAgreement.contractor == beneficiary)
+        assertMsg "Funding requires a stable original proposal" (activeAgreement.origin /= None)
+        p <- atIndex milestoneIndex activeAgreement.progress
+        milestone <- atIndex milestoneIndex activeAgreement.terms.milestones
+        assertMsg "Fund before starting work" (p.stage == Ready && null p.evidence)
+        fundedAt <- getTime
+        create FundedTestMilestone with
+          issuer; client; beneficiary; units; milestoneIndex; milestone; fundedAt
+          origin = activeAgreement.origin
+
+template FundedTestMilestone
+  with
+    issuer : Party
+    client : Party
+    beneficiary : Party
+    units : Int
+    milestoneIndex : Int
+    milestone : MilestoneTerms
+    fundedAt : Time
+    origin : Optional (ContractId Proposal)
+  where
+    signatory issuer, client, beneficiary
+    ensure client /= beneficiary && units > 0 && origin /= None
+
+    choice ReleaseTestFunding : ContractId TestReleaseReceipt
+      with agreementId : ContractId Agreement
+      controller client
+      do
+        activeAgreement <- fetch agreementId
+        assertMsg "Release must match the funded activeAgreement" (activeAgreement.client == client && activeAgreement.contractor == beneficiary && activeAgreement.origin == origin)
+        current <- atIndex milestoneIndex activeAgreement.terms.milestones
+        assertMsg "Funded milestone terms have changed; jointly refund and fund again" (current == milestone)
+        p <- atIndex milestoneIndex activeAgreement.progress
+        assertMsg "Release requires approved, undisputed work" (p.stage == PaymentDue)
+        recipientHolding <- create TestHolding with issuer; owner = beneficiary; units
+        releasedAt <- getTime
+        create TestReleaseReceipt with issuer; client; beneficiary; units; origin; milestoneIndex; recipientHolding; releasedAt
+
+    -- No client-only reclaim, expiry escape, platform override or dispute bypass.
+    -- This has a deliberate liveness limit: unresolved disputes lock TEST units.
+    choice RefundTestFunding : ContractId TestHolding
+      with reason : Text
+      controller client, beneficiary
+      do
+        assertMsg "A joint refund reason is required" (reason /= "")
+        create TestHolding with issuer; owner = client; units
+
+template TestReleaseReceipt
+  with
+    issuer : Party
+    client : Party
+    beneficiary : Party
+    units : Int
+    origin : Optional (ContractId Proposal)
+    milestoneIndex : Int
+    recipientHolding : ContractId TestHolding
+    releasedAt : Time
+  where
+    signatory issuer, client, beneficiary

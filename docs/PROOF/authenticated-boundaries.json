@@ -1,0 +1,114 @@
+{
+  "environment": "Canton 3.6.3 authenticated single-participant sandbox",
+  "records": [
+    {
+      "label": "Unauthenticated requests denied",
+      "path": "/v2/state/ledger-end",
+      "request": null,
+      "status": 401,
+      "response": {
+        "code": "NA",
+        "cause": "A security-sensitive error has been received",
+        "correlationId": "9a8060904591b125d9e1a9d063ee5656",
+        "traceId": "9a8060904591b125d9e1a9d063ee5656",
+        "context": {},
+        "resources": [],
+        "errorCategory": -1,
+        "grpcCodeValue": 16,
+        "retryInfo": null,
+        "definiteAnswer": null
+      }
+    },
+    {
+      "label": "Client token can read ledger end",
+      "path": "/v2/state/ledger-end",
+      "request": null,
+      "status": 200,
+      "response": {
+        "offset": 162,
+        "synchronizerTimes": []
+      }
+    },
+    {
+      "label": "Client rights are party-specific",
+      "path": "/v2/users/retainflow-client/rights",
+      "request": null,
+      "status": 200,
+      "response": {
+        "rights": [
+          {
+            "kind": {
+              "CanActAs": {
+                "value": {
+                  "party": "rf-app-client-359aa0d0::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "Client cannot request worker-private contracts",
+      "path": "/v2/state/active-contracts",
+      "request": {
+        "activeAtOffset": 162,
+        "eventFormat": {
+          "filtersByParty": {
+            "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a": {}
+          },
+          "verbose": true
+        }
+      },
+      "status": 403,
+      "response": {
+        "code": "NA",
+        "cause": "A security-sensitive error has been received",
+        "correlationId": "9255e449d81812d49d3d089e3c4f94e6",
+        "traceId": "9255e449d81812d49d3d089e3c4f94e6",
+        "context": {},
+        "resources": [],
+        "errorCategory": -1,
+        "grpcCodeValue": 7,
+        "retryInfo": null,
+        "definiteAnswer": null
+      }
+    },
+    {
+      "label": "Client token cannot submit as worker",
+      "path": "/v2/commands/submit-and-wait-for-transaction",
+      "request": {
+        "commands": {
+          "commandId": "e94d2f03-ac90-4100-89db-f194d3e6b04f",
+          "userId": "retainflow-client",
+          "actAs": [
+            "rf-app-contractor-3308bf2c::1220e8a771812a5948606403f743944d1e464d6f74f3bd64dea7849b98ed672c377a"
+          ],
+          "commands": [
+            {
+              "ExerciseCommand": {
+                "templateId": "c7c2922e5d5d6056b19decb31799516ee88e984a6c8044d1da393d2289baf49f:RetainFlow.Agreement:Proposal",
+                "contractId": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                "choice": "Accept",
+                "choiceArgument": {}
+              }
+            }
+          ]
+        }
+      },
+      "status": 403,
+      "response": {
+        "code": "NA",
+        "cause": "A security-sensitive error has been received",
+        "correlationId": "149f972128c1758bbf8f38a4c4662c9f",
+        "traceId": "149f972128c1758bbf8f38a4c4662c9f",
+        "context": {},
+        "resources": [],
+        "errorCategory": -1,
+        "grpcCodeValue": 7,
+        "retryInfo": null,
+        "definiteAnswer": null
+      }
+    }
+  ]
+}

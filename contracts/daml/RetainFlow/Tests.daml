@@ -7,6 +7,70 @@ import DA.Optional (isSome)
 import DA.List (head)
 import DA.Time (addRelTime, days)
 import RetainFlow.Agreement
+import RetainFlow.TestFunding
+
+testAssetProtection : Script ()
+testAssetProtection = do
+  (client, worker, outsider, proposal) <- setup
+  issuer <- allocateParty "NonRedeemableTestIssuer"
+  activeAgreement <- accept worker proposal
+  submitMustFail client $ createCmd TestHolding with issuer; owner = client; units = 100
+  holding <- submit issuer $ createCmd TestHolding with issuer; owner = client; units = 100
+  offer <- submit client $ exerciseCmd holding OfferTestFunding with beneficiary = worker; agreementId = activeAgreement; milestoneIndex = 0
+  submitMustFail client $ exerciseCmd holding OfferTestFunding with beneficiary = worker; agreementId = activeAgreement; milestoneIndex = 0
+  submitMustFail client $ exerciseCmd offer AcceptTestFunding
+  locked <- submit worker $ exerciseCmd offer AcceptTestFunding
+  hidden <- query @FundedTestMilestone outsider
+  assert (null hidden)
+  submitMustFail client $ exerciseCmd locked RefundTestFunding with reason = "Unilateral reclaim"
+  submitMustFail worker $ exerciseCmd locked ReleaseTestFunding with agreementId = activeAgreement
+  submitMustFail outsider $ exerciseCmd locked ReleaseTestFunding with agreementId = activeAgreement
+  submitMustFail client $ exerciseCmd locked ReleaseTestFunding with agreementId = activeAgreement
+  submitted <- submitProof worker activeAgreement 0
+  approved <- submit client $ exerciseCmd submitted ApproveWork with milestoneIndex = 0
+  disputed <- submit client $ exerciseCmd approved OpenDispute with raisedBy = client; milestoneIndex = 0; reason = "Synthetic dispute"
+  submitMustFail client $ exerciseCmd locked ReleaseTestFunding with agreementId = disputed
+  resolved <- submitMulti [client, worker] [] $ exerciseCmd disputed ResolveDispute with milestoneIndex = 0; approve = True; reason = "Synthetic joint resolution"
+  receipt <- submit client $ exerciseCmd locked ReleaseTestFunding with agreementId = resolved
+  submitMustFail client $ exerciseCmd locked ReleaseTestFunding with agreementId = resolved
+  result <- queryContractId worker receipt
+  assert (isSome result)
+  holdings <- query @TestHolding worker
+  assert (length holdings == 1)
+  assert (all (\(_, h) -> h.owner == worker && h.units == 100 && h.issuer == issuer) holdings)
+  clientHoldings <- query @TestHolding client
+  assert (null clientHoldings)
+
+testAssetRefundAndOfferWithdrawal : Script ()
+testAssetRefundAndOfferWithdrawal = do
+  (client, worker, _, proposal) <- setup
+  issuer <- allocateParty "RefundTestIssuer"
+  activeAgreement <- accept worker proposal
+  holding <- submit issuer $ createCmd TestHolding with issuer; owner = client; units = 75
+  offer <- submit client $ exerciseCmd holding OfferTestFunding with beneficiary = worker; agreementId = activeAgreement; milestoneIndex = 1
+  returned <- submit client $ exerciseCmd offer WithdrawTestFundingOffer
+  offer2 <- submit client $ exerciseCmd returned OfferTestFunding with beneficiary = worker; agreementId = activeAgreement; milestoneIndex = 1
+  locked <- submit worker $ exerciseCmd offer2 AcceptTestFunding
+  refund <- submitMulti [client, worker] [] $ exerciseCmd locked RefundTestFunding with reason = "Both consent to cancellation"
+  result <- queryContractId client refund
+  assert (isSome result)
+  locks <- query @FundedTestMilestone client
+  assert (null locks)
+
+testAssetCannotReleaseAgainstOtherJob : Script ()
+testAssetCannotReleaseAgainstOtherJob = do
+  (client, worker, _, proposal) <- setup
+  issuer <- allocateParty "BindingTestIssuer"
+  activeAgreement <- accept worker proposal
+  holding <- submit issuer $ createCmd TestHolding with issuer; owner = client; units = 40
+  offer <- submit client $ exerciseCmd holding OfferTestFunding with beneficiary = worker; agreementId = activeAgreement; milestoneIndex = 0
+  locked <- submit worker $ exerciseCmd offer AcceptTestFunding
+  now <- getTime
+  different <- submit client $ createCmd Proposal with client; contractor = worker; terms = sampleTerms; expiresAt = addRelTime now (days 7)
+  other <- accept worker different
+  submitted <- submitProof worker other 0
+  approved <- submit client $ exerciseCmd submitted ApproveWork with milestoneIndex = 0
+  submitMustFail client $ exerciseCmd locked ReleaseTestFunding with agreementId = approved
 
 sampleTerms : Terms
 sampleTerms = Terms with
@@ -65,9 +129,9 @@ clientCannotAcceptForWorker = do
 
 clientCannotManufactureAgreement : Script ()
 clientCannotManufactureAgreement = do
-  (client, worker, _, _) <- setup
+  (client, worker, _, proposal) <- setup
   submitMustFail client $ createCmd Agreement with
-    client; contractor = worker; terms = sampleTerms
+    client; contractor = worker; origin = Some proposal; terms = sampleTerms
     progress = map (const initialProgress) sampleTerms.milestones
     history = []; revision = 1
   debug "PASS: unilateral bilateral-contract creation rejected"
@@ -201,3 +265,35 @@ expiredProposalRejected = do
   expired <- submit client $ createCmd Proposal with client; contractor = worker; terms = sampleTerms; expiresAt = now
   submitMustFail worker $ exerciseCmd expired Accept
   debug "PASS: expired proposal rejected using ledger time"
+
+separatePartyResolution : Script ()
+separatePartyResolution = do
+  (client, worker, _, proposal) <- setup
+  activeId <- accept worker proposal
+  submitted <- submitProof worker activeId 0
+  disputed <- submit client $ exerciseCmd submitted OpenDispute with raisedBy = client; milestoneIndex = 0; reason = "Inspection mismatch"
+  offer <- submit client $ exerciseCmd disputed ProposeJointAction with proposedBy = client; action = SettleDispute (SettlementAction 0 True "Joint inspection")
+  submitMustFail client $ exerciseCmd offer AcceptJointAction
+  submitMustFail worker $ exerciseCmd disputed ApproveWork with milestoneIndex = 0
+  Updated resolved <- submit worker $ exerciseCmd offer AcceptJointAction
+  Some value <- queryContractId client resolved
+  assert ((head value.progress).stage == PaymentDue)
+  submitMustFail worker $ exerciseCmd offer AcceptJointAction
+  debug "PASS: separate-party settlement rejects proposer self-consent, frozen writes and replay"
+
+jointProposalRejectionAndWithdrawal : Script ()
+jointProposalRejectionAndWithdrawal = do
+  (client, worker, _, proposal) <- setup
+  activeId <- accept worker proposal
+  let replacement = sampleTerms with scope = "Bilateral proposed scope"
+  offer <- submit worker $ exerciseCmd activeId ProposeJointAction with proposedBy = worker; action = ChangeTerms (AmendmentAction replacement "Requested change")
+  rejected <- submit client $ exerciseCmd offer RejectJointAction with reason = "Keep original scope"
+  Some original <- queryContractId worker rejected
+  assert (original.terms == sampleTerms)
+  another <- submit client $ exerciseCmd rejected ProposeJointAction with proposedBy = client; action = ChangeTerms (AmendmentAction replacement "Try amended dates")
+  restored <- submit client $ exerciseCmd another WithdrawJointAction with reason = "No longer needed"
+  finalOffer <- submit client $ exerciseCmd restored ProposeJointAction with proposedBy = client; action = ChangeTerms (AmendmentAction replacement "Both will review")
+  Updated amended <- submit worker $ exerciseCmd finalOffer AcceptJointAction
+  Some result <- queryContractId client amended
+  assert (result.terms == replacement && result.revision == 2)
+  debug "PASS: rejection and withdrawal restore prior terms; counterparty acceptance applies amendment"

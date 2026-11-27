@@ -1,0 +1,35 @@
+{
+  "name": "retainflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Private bilateral painting milestones on Canton; no custody or settlement claims",
+  "scripts": {
+    "contracts:build": "bash scripts/dpm.sh build",
+    "contracts:test": "bash scripts/dpm.sh test --show-coverage",
+    "verify:contracts": "python3 scripts/checkpoint.py",
+    "check": "git diff --check",
+    "dev": "next dev --webpack --hostname 127.0.0.1 --port 3150",
+    "build": "next build --webpack",
+    "start": "next start --hostname 127.0.0.1 --port 3150",
+    "typecheck": "tsc --noEmit",
+    "demo:provision": "node scripts/demo-config.mjs provision",
+    "test:e2e": "playwright test",
+    "format:check": "prettier --check app lib tests scripts/*.mjs next.config.ts playwright.config.ts tsconfig.json package.json"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  }
+}

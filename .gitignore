@@ -155,6 +155,8 @@ vite.config.ts.timestamp-*
 *.dar
 *.hprof
 .hallmark/salt
+test-results/
+playwright-report/
 
 # Turbo Repo (https://turborepo.dev/)
 .turbo

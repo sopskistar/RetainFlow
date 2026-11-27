@@ -24,4 +24,19 @@ Before describing protection, prove whether the sender can withdraw before accep
 5. Reject duplicate release; prove mutually authorized cancellation/refund and expiry recovery. Distinguish pending transfer from accepted recipient holdings.
 6. UI says **Test asset funded/released** only after verifying these actual ledger artifacts. NGN obligations remain separate, with no conversion/redemption implication.
 
-Current status: research and implementation target. No assets have been issued, allocated, transferred or deposited. Full Splice LocalNet needs more available host RAM than the environment currently has. No funds, production wallet credentials or hosting purchases are needed for the test demonstration.
+## Executed custom test-asset prototype (2026-11-27)
+
+Implemented `RetainFlow.TestFunding` with non-redeemable `TestHolding`, withdrawable `TestFundingOffer`, jointly accepted `FundedTestMilestone` and `TestReleaseReceipt`. These are actual Canton contracts with integer test units, not a simulated database balance. They have **no monetary value**, no NGN conversion/redemption, no Canton Coin identity and no Token Standard wallet compatibility.
+
+[Actual authenticated sandbox proof](PROOF/test-asset-ledger.json) passed: **18 committed transactions, 10 expected rejected commands**. The test issuer minted 175 units. An unaccepted 75-unit offer was withdrawn. A separately accepted 100-unit lock rejected client-only reclaim, premature release, contractor/outsider release, a different job with the same name, and disputed release. Separate client/worker submissions resolved the dispute. Release consumed the lock and atomically created a 100-unit contractor holding plus receipt. Authorized queries verified client 75 / contractor 100, conserved total 175. Duplicate release failed. No bank/crypto money moved and the NGN obligation remained unchanged.
+
+The first proof attempt released units successfully but then failed by expecting the recipient holding's event in the non-stakeholder client's response. Canton correctly filtered it. That failed run is retained as `PROOF/test-asset-initial-visibility-failure.json`; the corrected proof verifies the receipt-linked holding through its authorized issuer view. It is not counted as a passing end-to-end run.
+
+### Prototype limitations and next gate
+
+- Trusted test issuer can mint and burn unallocated holdings. It sees funding metadata and transaction disclosures. This is not a production asset or custody design.
+- Accepted lock has no unilateral client/issuer reclaim or expiry escape. Bilateral refund is tested in IDE scenarios; unresolved disputes can lock units indefinitely. A real rail needs reviewed recovery and legal terms.
+- Multiple distinct locks can be separately funded for one milestone; no unique funding gate is implemented. No partial release, fee handling, issuer registry validation or standardized instrument integration.
+- Release requires client action after client-approved, undisputed work. A hostile client can still refuse approval/release; reviewed acceptance deadlines/arbitration and liveness are core future protection work. No guaranteed payment claim is justified.
+- Browser funding controls, independent refund proposals and test-funding audit presentation are the next application milestone. Current web payment reporting remains unfunded external accountability.
+- Standard V2 committed allocations, full LocalNet, multi-validator privacy and DevNet compatibility remain unverified. Host memory currently prevents safe full Splice LocalNet startup. No real funds, production wallet credentials or purchases are needed for the next test integration.

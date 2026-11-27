@@ -1,0 +1,50 @@
+{
+  "browser": "158.0.8127.18",
+  "status": "passed",
+  "checks": [
+    {
+      "label": "Amendment draft retained after explicitly injected BFF 503",
+      "passed": true,
+      "ledgerSubmission": false
+    },
+    {
+      "label": "Keyboard skip link is first focus target",
+      "passed": true
+    },
+    {
+      "label": "Full original decision record expands with native disclosure",
+      "passed": true
+    },
+    {
+      "label": "desktop audit viewport",
+      "width": 1440,
+      "height": 1000,
+      "noHorizontalOverflow": true
+    },
+    {
+      "label": "tablet audit viewport",
+      "width": 834,
+      "height": 1112,
+      "noHorizontalOverflow": true
+    },
+    {
+      "label": "mobile audit viewport",
+      "width": 390,
+      "height": 844,
+      "noHorizontalOverflow": true
+    },
+    {
+      "label": "Body text on paper",
+      "foreground": "oklch(0.18 0.006 60)",
+      "background": "oklch(0.96 0.011 85)",
+      "contrastRatio": 16.7
+    },
+    {
+      "label": "Secondary text on paper",
+      "foreground": "oklch(0.44 0.012 60)",
+      "background": "oklch(0.96 0.011 85)",
+      "contrastRatio": 6.92
+    }
+  ],
+  "errors": []
+}

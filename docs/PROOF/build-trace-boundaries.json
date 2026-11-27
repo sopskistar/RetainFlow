@@ -1,0 +1,10 @@
+{
+  "traceFilesChecked": 6,
+  "privateEntries": 0,
+  "checkedPrefixes": [
+    ".local/",
+    ".tools/",
+    "contracts/.daml/",
+    "docs/PROOF/"
+  ]
+}
