@@ -1,0 +1,89 @@
+{
+  "environment": "authenticated local sandbox",
+  "asset": {
+    "name": "RetainFlow test units",
+    "issuer": "rf-test-issuer-71f80dd7::12205c668d34f5af2daf3bb133629523b75f2be443acb1b9b9c181b39f576dc2a6ad",
+    "standard": "Custom Daml test asset; no CIP conformance demonstrated",
+    "redeemable": false
+  },
+  "verifiedAt": "2026-12-01T03:03:34.777Z",
+  "updateIds": [
+    {
+      "action": "Create proposal and invite worker",
+      "updateId": "122088767873abbc42a44e4db8592319b34c40e1fe3a413122a6f33ab11c647c81ea",
+      "offset": 47
+    },
+    {
+      "action": "Accept this agreement",
+      "updateId": "122043bb45cb06104a66e024ca763b0eb473180b970e0d8573f5d9ceae5fbd891499",
+      "offset": 51
+    },
+    {
+      "action": "Reserve 100 test units",
+      "updateId": "1220373f656dfb75df01bf49c1d8aca0511496be0f25e302c5f73d1ce53ff41e812f",
+      "offset": 54
+    },
+    {
+      "action": "Accept test funding",
+      "updateId": "1220db1e1de89ba7ed68b6c62359d848cad5eaa620f917748b813326722cde4dca1d",
+      "offset": 57
+    },
+    {
+      "action": "Submit work for review",
+      "updateId": "1220c085b12e90540d3eada0341964e90b5eb9ef23410eacd78c47cd44f92af8cd5d",
+      "offset": 60
+    },
+    {
+      "action": "Approve work",
+      "updateId": "1220b8b885b31179e1dfb5ebee0dc57fe44e296717c2d86162a4e4dc94f9c650eaad",
+      "offset": 63
+    },
+    {
+      "action": "Release 100 test units to contractor",
+      "updateId": "1220e87c029f700809ef453044a07a4fabb9c4cd09e72de7cff14d12bded5196be99",
+      "offset": 66
+    },
+    {
+      "action": "Reserve 100 test units",
+      "updateId": "122014eca8a11074d6879874a0e7d51445d0f8ad92fcca027a69e2081ac9de4379fc",
+      "offset": 70
+    },
+    {
+      "action": "Accept test funding",
+      "updateId": "12209e3d50f60a3c59e5c8a274526bf6474d24a5ca116e1f1cffda2bd7d4e75dede1",
+      "offset": 73
+    },
+    {
+      "action": "Request joint refund",
+      "updateId": "1220c179d1d28f8aac2abed0d7b1f17e231d6b5694d0cb32e79f955f654be71b3dfb",
+      "offset": 76
+    },
+    {
+      "action": "Accept joint refund",
+      "updateId": "1220aaf1dbf7bc40ee3923fcfca90038ae17aee0c9f3537e873dc769ce1acde72e6f",
+      "offset": 79
+    }
+  ],
+  "finalClientUnits": "9800",
+  "finalWorkerUnits": "200",
+  "milestones": [
+    {
+      "milestoneIndex": "0",
+      "state": "TestTokensReleased",
+      "receiptContractId": "00c3f7957bdd943ba763e34ab211b3a67373ae74af69b1a28d7d2d4f4f6aa4ca5aca121220261990aa835189af1707624a0c4c47b4346e0f6321154a50bf706b2dfddb1ba7",
+      "recipientHoldingId": "00f6876c517c7f90d849334de94ffa4310329179d949c079da475119a80a6dac93ca121220ca361faae745f92b50e79e17008a79a6301bd00da88e362455aeb53090a2aa80"
+    },
+    {
+      "milestoneIndex": "1",
+      "state": "TestFundsRefunded",
+      "receiptContractId": "00f4e0fb9ff04baa17bb19998eb34e7e0322700e678ff656a5ea3f31507a5fa998ca121220c602c623f6a175bc6b50c9a0090afeb19b5f9591a28c212b9da86947f81e7e5c",
+      "recipientHoldingId": "001a499944a5a58cbc4bd22fdf4cfd2ee4ebb06de010aec56cd26f5881dab2b933ca121220bdb59403765eeb0ec5822045c0d487f0629d540c6480b6a74bbb6a51c3ce0348"
+    },
+    {
+      "milestoneIndex": "2",
+      "state": "Unfunded",
+      "receiptContractId": null,
+      "recipientHoldingId": null
+    }
+  ]
+}

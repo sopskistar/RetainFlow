@@ -16,5 +16,128 @@
     "exitCode": 0,
     "passed": 14
   },
-  "devNetPublicScanHttpStatus": 403
+  "devNetPublicScanHttpStatus": 403,
+  "fundedBrowser": {
+    "environment": "authenticated local sandbox",
+    "passed": 1,
+    "committedLedgerUpdates": 11,
+    "testUnitsReleasedToContractor": 100,
+    "testUnitsRefundedToClient": 100,
+    "ledgerRecord": "browser-funding-ledger.json",
+    "playwrightStats": {
+      "startTime": "2026-12-01T03:02:06.519Z",
+      "duration": 95962.467,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "applicationRegression": {
+    "environment": "authenticated local sandbox",
+    "browserTestsPassed": 2,
+    "securityChecksPassed": 20,
+    "agreementWorkflowUpdates": [
+      {
+        "updateId": "12201a1b306d7033d60d3b594dabd1a9fe58cbdc6e32c24cfb41a2f9865ca356d1d2",
+        "offset": 88
+      },
+      {
+        "updateId": "1220306271fbed282bda393a01e42f9fb3699913c588099c23eb2f968c9e50f92e0c",
+        "offset": 92
+      },
+      {
+        "updateId": "12207215ec084d66bf58d5e2d983b995d1a9aa87b283c6c1c320c174fd859b3c812c",
+        "offset": 95
+      },
+      {
+        "updateId": "122006ba4a887e2a0a4fa4c968214b3bc2176de3d9db4511a022548730852ae9d6d5",
+        "offset": 98
+      },
+      {
+        "updateId": "12205777d455973208e453bc688fca2d28f4a476c973291e6b0896d1103ba087cef8",
+        "offset": 101
+      },
+      {
+        "updateId": "122032550e939f10d9634c808d25552081efd30836674f47d8aee27c9d527bbcb5f6",
+        "offset": 104
+      },
+      {
+        "updateId": "122046a3e258c01a1432bfa4b465dd929254c88c248cf1ac4e647b87d15b4bd2f789",
+        "offset": 107
+      },
+      {
+        "updateId": "122087a071556c5c035537ad2b5734527ad5b2005548aa3fcf996de0f6180caa349e",
+        "offset": 110
+      },
+      {
+        "updateId": "122027e39f3050321b6fcdc4723e894adc153a0f06cc584227b55989d4920358e628",
+        "offset": 113
+      },
+      {
+        "updateId": "1220e279d282bf04e9182da69e6dc3ab6ba7483304a255f7c88bef755e1fa0847f54",
+        "offset": 116
+      },
+      {
+        "updateId": "122099b368239948198f4a7fe9baef5df297b84204c1880fc24cd2f2d0f8b2127af2",
+        "offset": 119
+      },
+      {
+        "updateId": "1220725ff3a6afb4ce5a8d0193dccf151b8153d3d58b208ff7108947994ed38db7ea",
+        "offset": 122
+      },
+      {
+        "updateId": "1220a1f81af5110434475a6ae7f9ad722db2d3619cda45db63fc18507f068097e0a7",
+        "offset": 125
+      },
+      {
+        "updateId": "1220c6a54e6a000c8601c1ecc27f93255bc451ca63ade54f406da61c53e0a8f7b52c",
+        "offset": 128
+      },
+      {
+        "updateId": "1220368083b87ba971326323b7acce287306f82df72d2bee18d75177ca0ed7e56d66",
+        "offset": 131
+      },
+      {
+        "updateId": "1220b461ef8ffb5ebab53dc6da8bfacfc01edcfc655e469c1f8e0fe534c5cfecfc02",
+        "offset": 134
+      },
+      {
+        "updateId": "122082cfb4b72c18bd2fc89d3b91bed3279232ea8a832035e830e3ce9075538da028",
+        "offset": 137
+      },
+      {
+        "updateId": "122018a251acb7ff3c1b983ae32d7ca629ca7b2c691246bbadfbd26a43c1c7914efd",
+        "offset": 140
+      },
+      {
+        "updateId": "1220cc74128b6d54f7da9267a9c1855e42c15bcc0da02912be8f18149dfbf2709307",
+        "offset": 143
+      },
+      {
+        "updateId": "1220ba90ab1e7413463c7100ba20a93c062acf54ef502d122787b5307c9a14a45b13",
+        "offset": 146
+      },
+      {
+        "updateId": "1220c3f7bddc6c6a5ecea6ce1067de5775771d1511e22b852b090a66a4edf7ff5c51",
+        "offset": 149
+      },
+      {
+        "updateId": "122062bcb8c5ec58da50057a3a3255c82e49cfd58282afd58a8afde57e06e6848dc8",
+        "offset": 152
+      },
+      {
+        "updateId": "1220c71112374d3dd8ed153ace8c1d07e2d1a04b83f06699cee17456882acce83b9a",
+        "offset": 156
+      }
+    ],
+    "playwrightStats": {
+      "startTime": "2026-12-01T03:03:43.748Z",
+      "duration": 128858.16600000001,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  }
 }
