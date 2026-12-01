@@ -1,0 +1,148 @@
+module RetainFlow.ProtectedFundingTests where
+
+import Daml.Script
+import DA.Time (addRelTime, days, seconds)
+import DA.List (head)
+import DA.Optional (fromSome, isSome)
+import RetainFlow.Agreement
+import RetainFlow.TestFunding
+import RetainFlow.Tests (sampleTerms, submitProof)
+
+protectedSetup : Script (Party, Party, Party, Party, ContractId Agreement, ContractId FundingRegistration, ContractId TestHolding)
+protectedSetup = do
+  client <- allocateParty "ProtectedBrotherClient"
+  worker <- allocateParty "ProtectedHiredPainter"
+  issuer <- allocateParty "ProtectedNonRedeemableIssuer"
+  outsider <- allocateParty "ProtectedOutsider"
+  now <- getTime
+  let policy = FundingPolicy 0 issuer 100 (addRelTime now (days 3)) (addRelTime now (days 30)) 60
+  let terms = sampleTerms with testFundingPolicy = Some [policy]
+  proposal <- submit client $ createCmd Proposal with client; contractor = worker; terms; expiresAt = addRelTime now (days 2)
+  active <- submit worker $ exerciseCmd proposal Accept
+  state <- queryContractId client active
+  let plan = head (fromSome (fromSome state).fundingEntries)
+  holding <- submit issuer $ createCmd TestHolding with issuer; owner = client; units = 250
+  pure (client, worker, issuer, outsider, active, plan.registration, holding)
+
+lockFunding : Party -> Party -> ContractId Agreement -> ContractId FundingRegistration -> ContractId TestHolding -> Script (ContractId Agreement, ContractId ProtectedTestMilestone)
+lockFunding client worker active registrationId holding = do
+  offer <- submit client $ exerciseCmd holding OfferProtectedFunding with registrationId; additionalHoldings = []
+  updated <- submit worker $ exerciseCmd offer AcceptProtectedFunding with activeId = active
+  locks <- query @ProtectedTestMilestone client
+  pure (updated, fst (head locks))
+
+protectedReleaseLifecycle : Script ()
+protectedReleaseLifecycle = do
+  (client, worker, _, _, active, reg, holding) <- protectedSetup
+  (funded, locked) <- lockFunding client worker active reg holding
+  work <- submitProof worker funded 0
+  approved <- submit client $ exerciseCmd work ApproveWork with milestoneIndex = 0
+  completed <- submit worker $ exerciseCmd locked ReleaseProtectedFunding with activeId = approved; releasedBy = worker
+  submitMustFail client $ exerciseCmd locked ReleaseProtectedFunding with activeId = approved; releasedBy = client
+  state <- queryContractId client completed
+  let result = head (fromSome (fromSome state).fundingEntries)
+  assert (isSome result.completion)
+  recipient <- query @TestHolding worker
+  assert (sum (map ((.units) . snd) recipient) == 100)
+  source <- query @TestHolding client
+  assert (sum (map ((.units) . snd) source) == 150)
+
+protectedRejectsPrematureAndOutsider : Script ()
+protectedRejectsPrematureAndOutsider = do
+  (client, worker, _, outsider, active, reg, holding) <- protectedSetup
+  submitMustFail worker $ exerciseCmd holding OfferProtectedFunding with registrationId = reg; additionalHoldings = []
+  submitMustFail worker $ exerciseCmd active SubmitWork with milestoneIndex = 0; sha256 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"; storageReference = "private:test"; notes = "Must fund first"
+  (funded, locked) <- lockFunding client worker active reg holding
+  submitMustFail client $ exerciseCmd locked ReleaseProtectedFunding with activeId = funded; releasedBy = client
+  submitMustFail worker $ exerciseCmd locked ReleaseProtectedFunding with activeId = funded; releasedBy = worker
+  submitMustFail outsider $ exerciseCmd locked ReleaseProtectedFunding with activeId = funded; releasedBy = outsider
+  hidden <- query @ProtectedTestMilestone outsider
+  assert (null hidden)
+
+protectedRefundNeedsOtherParty : Script ()
+protectedRefundNeedsOtherParty = do
+  (client, worker, _, _, active, reg, holding) <- protectedSetup
+  (funded, locked) <- lockFunding client worker active reg holding
+  request <- submit client $ exerciseCmd locked ProposeProtectedRefund with activeId = funded; proposedBy = client; reason = "Both parties cancel the synthetic job"
+  submitMustFail client $ exerciseCmd request AcceptProtectedRefund with activeId = funded
+  cancelled <- submit worker $ exerciseCmd request AcceptProtectedRefund with activeId = funded
+  submitMustFail worker $ exerciseCmd request AcceptProtectedRefund with activeId = cancelled
+  state <- queryContractId client cancelled
+  assert ((head (fromSome state).progress).stage == Cancelled)
+  holdings <- query @TestHolding client
+  assert (sum (map ((.units) . snd) holdings) == 250)
+
+protectedRefundRejectionAndWithdrawal : Script ()
+protectedRefundRejectionAndWithdrawal = do
+  (client, worker, _, _, active, reg, holding) <- protectedSetup
+  (funded, locked) <- lockFunding client worker active reg holding
+  proposed <- submit client $ exerciseCmd locked ProposeProtectedRefund with activeId = funded; proposedBy = client; reason = "Proposed cancellation"
+  restored <- submit worker $ exerciseCmd proposed RejectProtectedRefund with reason = "Continue the work"
+  proposed2 <- submit worker $ exerciseCmd restored ProposeProtectedRefund with activeId = funded; proposedBy = worker; reason = "Alternative cancellation"
+  restored2 <- submit worker $ exerciseCmd proposed2 WithdrawProtectedRefund
+  result <- queryContractId client restored2
+  assert (isSome result)
+
+protectedDisputeBlocksAllSettlement : Script ()
+protectedDisputeBlocksAllSettlement = do
+  (client, worker, _, _, active, reg, holding) <- protectedSetup
+  (funded, locked) <- lockFunding client worker active reg holding
+  work <- submitProof worker funded 0
+  disputed <- submit client $ exerciseCmd work OpenDispute with raisedBy = client; milestoneIndex = 0; reason = "Coverage must be inspected"
+  submitMustFail client $ exerciseCmd locked ReleaseProtectedFunding with activeId = disputed; releasedBy = client
+  submitMustFail worker $ exerciseCmd locked ProposeProtectedRefund with activeId = disputed; proposedBy = worker; reason = "Cannot bypass dispute"
+  passTime (days 31)
+  submitMustFail client $ exerciseCmd locked RecoverAbandonedFunding with activeId = disputed; recoveredBy = client
+
+protectedUnusedRecovery : Script ()
+protectedUnusedRecovery = do
+  (client, worker, _, _, active, reg, holding) <- protectedSetup
+  (funded, locked) <- lockFunding client worker active reg holding
+  submitMustFail client $ exerciseCmd locked RecoverAbandonedFunding with activeId = funded; recoveredBy = client
+  passTime (days 31)
+  recovered <- submit worker $ exerciseCmd locked RecoverAbandonedFunding with activeId = funded; recoveredBy = worker
+  state <- queryContractId client recovered
+  assert ((head (fromSome state).progress).stage == Cancelled)
+  holdings <- query @TestHolding client
+  assert (sum (map ((.units) . snd) holdings) == 250)
+
+protectedExpiredRefundRestoresLock : Script ()
+protectedExpiredRefundRestoresLock = do
+  (client, worker, _, _, active, reg, holding) <- protectedSetup
+  (funded, locked) <- lockFunding client worker active reg holding
+  request <- submit client $ exerciseCmd locked ProposeProtectedRefund with activeId = funded; proposedBy = client; reason = "A proposed refund"
+  passTime (seconds 61)
+  submitMustFail worker $ exerciseCmd request AcceptProtectedRefund with activeId = funded
+  restored <- submit worker $ exerciseCmd request RestoreExpiredRefund with restoredBy = worker
+  result <- queryContractId client restored
+  assert (isSome result)
+
+protectedUnfundedExpiry : Script ()
+protectedUnfundedExpiry = do
+  (client, _, _, _, active, _, _) <- protectedSetup
+  submitMustFail client $ exerciseCmd active CancelUnfundedPlan with milestoneIndex = 0; cancelledBy = client
+  passTime (days 4)
+  cancelled <- submit client $ exerciseCmd active CancelUnfundedPlan with milestoneIndex = 0; cancelledBy = client
+  state <- queryContractId client cancelled
+  assert ((head (fromSome state).progress).stage == Cancelled)
+
+protectedInsufficientAndWrongIssuer : Script ()
+protectedInsufficientAndWrongIssuer = do
+  (client, _, issuer, outsider, _, reg, _) <- protectedSetup
+  small <- submit issuer $ createCmd TestHolding with issuer; owner = client; units = 50
+  submitMustFail client $ exerciseCmd small OfferProtectedFunding with registrationId = reg; additionalHoldings = []
+  wrong <- submit outsider $ createCmd TestHolding with issuer = outsider; owner = client; units = 500
+  submitMustFail client $ exerciseCmd wrong OfferProtectedFunding with registrationId = reg; additionalHoldings = []
+  submitMustFail client $ exerciseCmd small OfferProtectedFunding with registrationId = reg; additionalHoldings = [small]
+
+protectedRegistrationCannotDoubleActivate : Script ()
+protectedRegistrationCannotDoubleActivate = do
+  (client, worker, issuer, _, active, reg, first) <- protectedSetup
+  second <- submit issuer $ createCmd TestHolding with issuer; owner = client; units = 100
+  one <- submit client $ exerciseCmd first OfferProtectedFunding with registrationId = reg; additionalHoldings = []
+  two <- submit client $ exerciseCmd second OfferProtectedFunding with registrationId = reg; additionalHoldings = []
+  funded <- submit worker $ exerciseCmd one AcceptProtectedFunding with activeId = active
+  submitMustFail worker $ exerciseCmd two AcceptProtectedFunding with activeId = funded
+  submit client $ exerciseCmd two WithdrawProtectedOffer
+  locks <- query @ProtectedTestMilestone client
+  assert (length locks == 1)

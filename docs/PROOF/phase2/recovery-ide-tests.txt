@@ -1,0 +1,167 @@
+
+2026-12-01 02:27:38.47 [ERROR]  [test ScriptService]
+SCRIPT SERVICE STDERR: Picked up JAVA_TOOL_OPTIONS: -Xmx768m -XX:ActiveProcessorCount=2
+File:     daml/RetainFlow/Tests.daml
+Hidden:   no
+Range:    33:15-33:26
+Source:   typecheck
+Severity: DsWarning
+Message:
+[0;93mdaml/RetainFlow/Tests.daml:33:15: warning:
+    In the use of ‘submitMulti’
+    (imported from Daml.Script, but defined in Daml.Script.Internal.Questions.Submit):
+    Deprecated: "Legacy API, use `submit`, `actAs` and `readAs` separately"[0m
+File:     daml/RetainFlow/Tests.daml
+Hidden:   no
+Range:    54:13-54:24
+Source:   typecheck
+Severity: DsWarning
+Message:
+[0;93mdaml/RetainFlow/Tests.daml:54:13: warning:
+    In the use of ‘submitMulti’
+    (imported from Daml.Script, but defined in Daml.Script.Internal.Questions.Submit):
+    Deprecated: "Legacy API, use `submit`, `actAs` and `readAs` separately"[0m
+File:     daml/RetainFlow/Tests.daml
+Hidden:   no
+Range:    120:13-120:24
+Source:   typecheck
+Severity: DsWarning
+Message:
+[0;93mdaml/RetainFlow/Tests.daml:120:13: warning:
+    In the use of ‘submitMulti’
+    (imported from Daml.Script, but defined in Daml.Script.Internal.Questions.Submit):
+    Deprecated: "Legacy API, use `submit`, `actAs` and `readAs` separately"[0m
+File:     daml/RetainFlow/Tests.daml
+Hidden:   no
+Range:    169:14-169:25
+Source:   typecheck
+Severity: DsWarning
+Message:
+[0;93mdaml/RetainFlow/Tests.daml:169:14: warning:
+    In the use of ‘submitMulti’
+    (imported from Daml.Script, but defined in Daml.Script.Internal.Questions.Submit):
+    Deprecated: "Legacy API, use `submit`, `actAs` and `readAs` separately"[0m
+File:     daml/RetainFlow/Tests.daml
+Hidden:   no
+Range:    198:17-198:28
+Source:   typecheck
+Severity: DsWarning
+Message:
+[0;93mdaml/RetainFlow/Tests.daml:198:17: warning:
+    In the use of ‘submitMulti’
+    (imported from Daml.Script, but defined in Daml.Script.Internal.Questions.Submit):
+    Deprecated: "Legacy API, use `submit`, `actAs` and `readAs` separately"[0m
+File:     daml/RetainFlow/Tests.daml
+Hidden:   no
+Range:    201:15-201:26
+Source:   typecheck
+Severity: DsWarning
+Message:
+[0;93mdaml/RetainFlow/Tests.daml:201:15: warning:
+    In the use of ‘submitMulti’
+    (imported from Daml.Script, but defined in Daml.Script.Internal.Questions.Submit):
+    Deprecated: "Legacy API, use `submit`, `actAs` and `readAs` separately"[0m
+File:     daml/RetainFlow/Tests.daml
+Hidden:   no
+Range:    235:3-235:22
+Source:   typecheck
+Severity: DsWarning
+Message:
+[0;93mdaml/RetainFlow/Tests.daml:235:3: warning:
+    In the use of ‘submitMultiMustFail’
+    (imported from Daml.Script, but defined in Daml.Script.Internal.Questions.Submit):
+    Deprecated: "Legacy API, use `submitMustFail`, `actAs` and `readAs` separately"[0m
+File:     daml/RetainFlow/ProtectedFundingTests.daml
+Hidden:   no
+Range:    12:1-12:15
+Source:   Core to Daml-LF
+Severity: DsWarning
+Message:
+[0;93mUsed tuple of size 7. Daml only has Show, Eq, Ord instances for tuples of size <= 5.[0m
+[4;1m
+Test Summary[m
+
+daml/RetainFlow/ProtectedFundingTests.daml:protectedSetup: ok, 3 active contracts, 3 transactions.
+daml/RetainFlow/ProtectedFundingTests.daml:protectedDisputeBlocksAllSettlement: ok, 4 active contracts, 11 transactions.
+daml/RetainFlow/ProtectedFundingTests.daml:protectedInsufficientAndWrongIssuer: ok, 5 active contracts, 8 transactions.
+daml/RetainFlow/ProtectedFundingTests.daml:protectedRegistrationCannotDoubleActivate: ok, 5 active contracts, 9 transactions.
+daml/RetainFlow/ProtectedFundingTests.daml:protectedRejectsPrematureAndOutsider: ok, 4 active contracts, 10 transactions.
+daml/RetainFlow/ProtectedFundingTests.daml:protectedReleaseLifecycle: ok, 6 active contracts, 9 transactions.
+daml/RetainFlow/ProtectedFundingTests.daml:protectedUnfundedExpiry: ok, 3 active contracts, 6 transactions.
+daml/RetainFlow/ProtectedFundingTests.daml:protectedUnusedRecovery: ok, 6 active contracts, 8 transactions.
+daml/RetainFlow/ProtectedFundingTests.daml:protectedRefundRejectionAndWithdrawal: ok, 4 active contracts, 9 transactions.
+daml/RetainFlow/ProtectedFundingTests.daml:protectedExpiredRefundRestoresLock: ok, 4 active contracts, 9 transactions.
+daml/RetainFlow/ProtectedFundingTests.daml:protectedRefundNeedsOtherParty: ok, 6 active contracts, 9 transactions.
+daml/RetainFlow/Tests.daml:setup: ok, 1 active contracts, 1 transactions.
+daml/RetainFlow/Tests.daml:clientCannotAcceptForWorker: ok, 1 active contracts, 2 transactions.
+daml/RetainFlow/Tests.daml:clientCannotManufactureAgreement: ok, 1 active contracts, 2 transactions.
+daml/RetainFlow/Tests.daml:correctionPreservesEvidence: ok, 1 active contracts, 6 transactions.
+daml/RetainFlow/Tests.daml:disputeCannotBeBypassed: ok, 1 active contracts, 13 transactions.
+daml/RetainFlow/Tests.daml:duplicateAndStaleRequestsFail: ok, 1 active contracts, 11 transactions.
+daml/RetainFlow/Tests.daml:expiredProposalRejected: ok, 2 active contracts, 3 transactions.
+daml/RetainFlow/Tests.daml:invalidTermsAndEvidenceRejected: ok, 1 active contracts, 6 transactions.
+daml/RetainFlow/Tests.daml:outsiderPrivacyAndAuthorization: ok, 1 active contracts, 4 transactions.
+daml/RetainFlow/Tests.daml:paymentReportsAreNotSettlement: ok, 1 active contracts, 8 transactions.
+daml/RetainFlow/Tests.daml:unilateralAmendmentRejected: ok, 1 active contracts, 5 transactions.
+daml/RetainFlow/Tests.daml:workerCannotApproveOwnWork: ok, 1 active contracts, 4 transactions.
+daml/RetainFlow/Tests.daml:happyPath: ok, 1 active contracts, 15 transactions.
+daml/RetainFlow/Tests.daml:declineAndWithdraw: ok, 2 active contracts, 6 transactions.
+daml/RetainFlow/Tests.daml:jointProposalRejectionAndWithdrawal: ok, 1 active contracts, 8 transactions.
+daml/RetainFlow/Tests.daml:separatePartyResolution: ok, 1 active contracts, 9 transactions.
+daml/RetainFlow/Tests.daml:testAssetCannotReleaseAgainstOtherJob: ok, 3 active contracts, 10 transactions.
+daml/RetainFlow/Tests.daml:testAssetRefundAndOfferWithdrawal: ok, 2 active contracts, 8 transactions.
+daml/RetainFlow/Tests.daml:testAssetProtection: ok, 3 active contracts, 19 transactions.
+Modules internal to this package:
+- Internal templates
+  16 defined
+  16 (100.0%) created
+  internal templates never created: 0
+- Internal template choices
+  54 defined
+  38 ( 70.4%) exercised
+  internal template choices never exercised: 16
+    RetainFlow.Agreement:Agreement:Archive
+    RetainFlow.Agreement:ClosedJob:Archive
+    RetainFlow.Agreement:FundingActivation:Archive
+    RetainFlow.Agreement:FundingCompletion:Archive
+    RetainFlow.Agreement:FundingRegistration:Archive
+    RetainFlow.Agreement:JointActionProposal:Archive
+    RetainFlow.Agreement:Proposal:Archive
+    RetainFlow.Agreement:ProposalOutcome:Archive
+    RetainFlow.TestFunding:FundedTestMilestone:Archive
+    RetainFlow.TestFunding:ProtectedFundingOffer:Archive
+    RetainFlow.TestFunding:ProtectedRefundDecision:Archive
+    RetainFlow.TestFunding:ProtectedTestMilestone:Archive
+    RetainFlow.TestFunding:ProtectedTestReceipt:Archive
+    RetainFlow.TestFunding:TestFundingOffer:Archive
+    RetainFlow.TestFunding:TestHolding:Archive
+    RetainFlow.TestFunding:TestReleaseReceipt:Archive
+- Internal interface implementations
+  0 defined
+    0 internal interfaces
+    0 external interfaces
+- Internal interface choices
+  0 defined
+  0 (100.0%) exercised
+  internal interface choices never exercised: 0
+Modules external to this package:
+- External templates
+  0 defined
+  0 (100.0%) created in any tests
+  0 (100.0%) created in internal tests
+  0 (100.0%) created in external tests
+  external templates never created: 0
+- External template choices
+  0 defined
+  0 (100.0%) exercised in any tests
+  0 (100.0%) exercised in internal tests
+  0 (100.0%) exercised in external tests
+  external template choices never exercised: 0
+- External interface implementations
+  0 defined
+- External interface choices
+  0 defined
+  0 (100.0%) exercised in any tests
+  0 (100.0%) exercised in internal tests
+  0 (100.0%) exercised in external tests
+  external interface choices never exercised: 0

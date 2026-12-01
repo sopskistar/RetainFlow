@@ -1,6 +1,6 @@
 Running single package build of retainflow as no multi-package.yaml was found.
 
-2026-11-27 07:59:07.68 [INFO]  [build]
+2026-11-29 01:08:03.20 [INFO]  [build]
 Compiling retainflow to a DAR.
 File:     daml/RetainFlow/Tests.daml
 Hidden:   no
@@ -86,5 +86,5 @@ Message:
   Upgrade this warning to an error -Werror=template-interface-depends-on-daml-script
   Disable this warning entirely with -Wno-template-interface-depends-on-daml-script[0m
 
-2026-11-27 07:59:20.73 [INFO]  [build]
+2026-11-29 01:08:06.33 [INFO]  [build]
 Created .daml/dist/retainflow-0.4.0.dar

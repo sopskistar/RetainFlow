@@ -1,5 +1,5 @@
 
-2026-11-27 07:59:34.67 [ERROR]  [test ScriptService]
+2026-11-29 01:08:08.22 [ERROR]  [test ScriptService]
 SCRIPT SERVICE STDERR: Picked up JAVA_TOOL_OPTIONS: -Xmx512m
 File:     daml/RetainFlow/Tests.daml
 Hidden:   no

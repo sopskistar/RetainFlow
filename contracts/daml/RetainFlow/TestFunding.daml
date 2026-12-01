@@ -1,6 +1,9 @@
 module RetainFlow.TestFunding where
 
 import RetainFlow.Agreement
+import DA.Optional (fromOptional, isSome)
+import DA.Time (addRelTime, seconds)
+import DA.List (dedup)
 
 -- A deliberately non-redeemable test asset, NOT Canton Coin, NGN, a stablecoin,
 -- a bank deposit or a Token Standard implementation. The issuer is trusted to
@@ -24,6 +27,33 @@ template TestHolding
       do
         assertMsg "Funding requires a separate beneficiary" (owner /= beneficiary && milestoneIndex >= 0)
         create TestFundingOffer with issuer; client = owner; beneficiary; units; agreementId; milestoneIndex
+
+    -- The browser uses this protected path. Legacy prototype choices remain for
+    -- checkpoint reproducibility, but are never counted as protected app funds.
+    choice OfferProtectedFunding : ContractId ProtectedFundingOffer
+      with
+        registrationId : ContractId FundingRegistration
+        additionalHoldings : [ContractId TestHolding]
+      controller owner
+      do
+        plan <- fetch registrationId
+        assertMsg "Only the registered client and issuer may fund" (plan.client == owner && plan.policy.issuer == issuer)
+        now <- getTime
+        assertMsg "The funding deadline has passed" (now < plan.policy.fundBy)
+        assertMsg "Duplicate holdings are invalid" (length (dedup additionalHoldings) == length additionalHoldings && notElem self additionalHoldings)
+        extras <- mapA fetch additionalHoldings
+        assertMsg "All inputs must have the same owner and issuer" (all (\h -> h.owner == owner && h.issuer == issuer) extras)
+        let total = units + sum (map (.units) extras)
+        assertMsg "Insufficient actual test holdings" (total >= plan.policy.units)
+        mapA archive additionalHoldings
+        if total > plan.policy.units then do
+          create TestHolding with issuer; owner; units = total - plan.policy.units
+          pure ()
+        else pure ()
+        create ProtectedFundingOffer with
+          issuer; client = owner; beneficiary = plan.contractor
+          origin = plan.origin; registration = registrationId; policy = plan.policy
+
 
 template TestFundingOffer
   with
@@ -105,3 +135,166 @@ template TestReleaseReceipt
     releasedAt : Time
   where
     signatory issuer, client, beneficiary
+
+
+-- Protected v2 workflow: one consuming registration per accepted milestone.
+-- The amount and beneficiary are fixed by jointly accepted terms, not the UI.
+template ProtectedFundingOffer
+  with
+    issuer : Party
+    client : Party
+    beneficiary : Party
+    origin : ContractId Proposal
+    registration : ContractId FundingRegistration
+    policy : FundingPolicy
+  where
+    signatory issuer, client
+    observer beneficiary
+    ensure issuer == policy.issuer && policy.units > 0 && client /= beneficiary
+
+    choice WithdrawProtectedOffer : ContractId TestHolding
+      controller client
+      do create TestHolding with issuer; owner = client; units = policy.units
+
+    choice AcceptProtectedFunding : ContractId Agreement
+      with activeId : ContractId Agreement
+      controller beneficiary
+      do
+        active <- fetch activeId
+        assertMsg "Funding must match the accepted job" (active.client == client && active.contractor == beneficiary && active.origin == Some origin)
+        let entries = fromOptional [] active.fundingEntries
+        assertMsg "This exact registered plan must still be unfunded" (length (filter (\e -> e.registration == registration && e.policy == policy && e.activation == None && not e.cancelled) entries) == 1)
+        p <- atIndex policy.milestoneIndex active.progress
+        milestone <- atIndex policy.milestoneIndex active.terms.milestones
+        assertMsg "Work must not have started" (p.stage == Ready && null p.evidence)
+        fundedAt <- getTime
+        create ProtectedTestMilestone with issuer; client; beneficiary; origin; registration; policy; milestone; fundedAt; audit = ["Both parties accepted actual test-unit funding"]
+        exercise registration ActivateRegistration
+        activationId <- create FundingActivation with client; contractor = beneficiary; origin; policy; registration; fundedAt
+        exercise activeId RecordFundingActivation with activationId; recordedBy = beneficiary
+
+template ProtectedTestMilestone
+  with
+    issuer : Party
+    client : Party
+    beneficiary : Party
+    origin : ContractId Proposal
+    registration : ContractId FundingRegistration
+    policy : FundingPolicy
+    milestone : MilestoneTerms
+    fundedAt : Time
+    audit : [Text]
+  where
+    signatory issuer, client, beneficiary
+    ensure issuer == policy.issuer && policy.units > 0 && client /= beneficiary
+
+    choice ReleaseProtectedFunding : ContractId Agreement
+      with activeId : ContractId Agreement; releasedBy : Party
+      controller releasedBy
+      do
+        assertMsg "Only original parties can release" (releasedBy == client || releasedBy == beneficiary)
+        active <- fetch activeId
+        p <- validateProtected this active
+        assertMsg "Release requires client-approved undisputed work" (p.stage == PaymentDue)
+        completeProtected this activeId releasedBy ReleasedTest
+
+    choice ProposeProtectedRefund : ContractId ProtectedRefundDecision
+      with activeId : ContractId Agreement; proposedBy : Party; reason : Text
+      controller proposedBy
+      do
+        assertMsg "Only original parties may propose a refund" (proposedBy == client || proposedBy == beneficiary)
+        assertMsg "Refund reason is required" (reason /= "")
+        active <- fetch activeId
+        p <- validateProtected this active
+        assertMsg "Resolve the work dispute before proposing cancellation" (p.stage /= Disputed)
+        proposedAt <- getTime
+        create ProtectedRefundDecision with prior = this; proposedBy; reason; proposedAt
+
+    choice RecoverAbandonedFunding : ContractId Agreement
+      with activeId : ContractId Agreement; recoveredBy : Party
+      controller recoveredBy
+      do
+        assertMsg "Only original parties may recover" (recoveredBy == client || recoveredBy == beneficiary)
+        active <- fetch activeId
+        p <- validateProtected this active
+        now <- getTime
+        assertMsg "Agreed abandonment deadline has not passed" (now >= policy.abandonAfter)
+        assertMsg "Only unstarted work may be recovered without fresh joint consent" (p.stage == Ready && null p.evidence)
+        completeProtected this activeId recoveredBy ExpiredTest
+
+validateProtected : ProtectedTestMilestone -> Agreement -> Update Progress
+validateProtected locked active = do
+  assertMsg "Funding belongs to a different job or beneficiary" (active.client == locked.client && active.contractor == locked.beneficiary && active.origin == Some locked.origin)
+  milestone <- atIndex locked.policy.milestoneIndex active.terms.milestones
+  assertMsg "Funded milestone terms must be unchanged" (milestone == locked.milestone)
+  assertMsg "Balance must match one active unique funding registration" (length (filter (\e -> e.registration == locked.registration && e.policy == locked.policy && isSome e.activation && e.completion == None && not e.cancelled) (fromOptional [] active.fundingEntries)) == 1)
+  atIndex locked.policy.milestoneIndex active.progress
+
+completeProtected : ProtectedTestMilestone -> ContractId Agreement -> Party -> FundingOutcome -> Update (ContractId Agreement)
+completeProtected locked activeId actor outcome = do
+  let recipient = if outcome == ReleasedTest then locked.beneficiary else locked.client
+  holding <- create TestHolding with issuer = locked.issuer; owner = recipient; units = locked.policy.units
+  completedAt <- getTime
+  completionId <- create FundingCompletion with client = locked.client; contractor = locked.beneficiary; origin = locked.origin; registration = locked.registration; policy = locked.policy; outcome; completedAt
+  create ProtectedTestReceipt with issuer = locked.issuer; client = locked.client; beneficiary = locked.beneficiary; recipient; origin = locked.origin; registration = locked.registration; policy = locked.policy; outcome; holding; completionId; completedAt; audit = locked.audit
+  exercise activeId RecordFundingCompletion with completionId; recordedBy = actor
+
+template ProtectedRefundDecision
+  with
+    prior : ProtectedTestMilestone
+    proposedBy : Party
+    reason : Text
+    proposedAt : Time
+  where
+    signatory prior.issuer, prior.client, prior.beneficiary
+    ensure proposedBy == prior.client || proposedBy == prior.beneficiary
+
+    choice AcceptProtectedRefund : ContractId Agreement
+      with activeId : ContractId Agreement
+      controller if proposedBy == prior.client then prior.beneficiary else prior.client
+      do
+        now <- getTime
+        assertMsg "Refund request expired; restore the locked balance" (now < addRelTime proposedAt (seconds prior.policy.refundWindowSeconds))
+        active <- fetch activeId
+        p <- validateProtected prior active
+        assertMsg "An unresolved dispute prevents cancellation" (p.stage /= Disputed)
+        let actor = if proposedBy == prior.client then prior.beneficiary else prior.client
+        completeProtected (prior with audit = prior.audit ++ [reason, "Refund accepted by the other original party"]) activeId actor RefundedTest
+
+    choice RejectProtectedRefund : ContractId ProtectedTestMilestone
+      with reason : Text
+      controller if proposedBy == prior.client then prior.beneficiary else prior.client
+      do
+        assertMsg "Reason is required" (reason /= "")
+        create prior with audit = prior.audit ++ ["Refund rejected: " <> reason]
+
+    choice WithdrawProtectedRefund : ContractId ProtectedTestMilestone
+      controller proposedBy
+      do create prior with audit = prior.audit ++ ["Refund request withdrawn; no transfer"]
+
+    choice RestoreExpiredRefund : ContractId ProtectedTestMilestone
+      with restoredBy : Party
+      controller restoredBy
+      do
+        assertMsg "Only original parties may restore expired decisions" (restoredBy == prior.client || restoredBy == prior.beneficiary)
+        now <- getTime
+        assertMsg "Refund decision is not expired" (now >= addRelTime proposedAt (seconds prior.policy.refundWindowSeconds))
+        create prior with audit = prior.audit ++ ["Refund request expired; locked balance restored without transfer"]
+
+template ProtectedTestReceipt
+  with
+    issuer : Party
+    client : Party
+    beneficiary : Party
+    recipient : Party
+    origin : ContractId Proposal
+    registration : ContractId FundingRegistration
+    policy : FundingPolicy
+    outcome : FundingOutcome
+    holding : ContractId TestHolding
+    completionId : ContractId FundingCompletion
+    completedAt : Time
+    audit : [Text]
+  where
+    signatory issuer, client, beneficiary
+    ensure recipient == (if outcome == ReleasedTest then beneficiary else client)

@@ -79,6 +79,7 @@ sampleTerms = Terms with
   materialsResponsibility = "Client supplies paint, primer and filler"
   laborResponsibility = "Hired painter supplies labor, tools and cleanup"
   disputePath = "Both parties discuss and jointly approve correction or payment; no mandatory mediator"
+  testFundingPolicy = None
   totalKobo = 12000000
   milestones =
     [ MilestoneTerms "Preparation" 3000000 "Fill cracks, sand and protect fittings" (date 2030 Jan 15)
@@ -133,7 +134,7 @@ clientCannotManufactureAgreement = do
   submitMustFail client $ createCmd Agreement with
     client; contractor = worker; origin = Some proposal; terms = sampleTerms
     progress = map (const initialProgress) sampleTerms.milestones
-    history = []; revision = 1
+    history = []; revision = 1; fundingEntries = None
   debug "PASS: unilateral bilateral-contract creation rejected"
 
 workerCannotApproveOwnWork : Script ()

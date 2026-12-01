@@ -1,0 +1,205 @@
+
+2026-12-01 02:20:44.90 [ERROR]  [test ScriptService]
+SCRIPT SERVICE STDERR: Picked up JAVA_TOOL_OPTIONS: -Xmx512m
+File:     daml/RetainFlow/Tests.daml
+Hidden:   no
+Range:    1:1-2:1
+Source:   compiler
+Severity: DsError
+Message:
+[0;91mScriptBackendException {scriptNote = "Failed to create script context", scriptBackendError = BErrorClient (ClientIOError (GRPCIOBadStatusCode StatusDeadlineExceeded (StatusDetails {unStatusDetails = "Deadline Exceeded"}) fromList []))}[0m
+File:     daml/RetainFlow/Tests.daml
+Hidden:   no
+Range:    33:15-33:26
+Source:   typecheck
+Severity: DsWarning
+Message:
+[0;93mdaml/RetainFlow/Tests.daml:33:15: warning:
+    In the use of ‘submitMulti’
+    (imported from Daml.Script, but defined in Daml.Script.Internal.Questions.Submit):
+    Deprecated: "Legacy API, use `submit`, `actAs` and `readAs` separately"[0m
+File:     daml/RetainFlow/Tests.daml
+Hidden:   no
+Range:    54:13-54:24
+Source:   typecheck
+Severity: DsWarning
+Message:
+[0;93mdaml/RetainFlow/Tests.daml:54:13: warning:
+    In the use of ‘submitMulti’
+    (imported from Daml.Script, but defined in Daml.Script.Internal.Questions.Submit):
+    Deprecated: "Legacy API, use `submit`, `actAs` and `readAs` separately"[0m
+File:     daml/RetainFlow/Tests.daml
+Hidden:   no
+Range:    120:13-120:24
+Source:   typecheck
+Severity: DsWarning
+Message:
+[0;93mdaml/RetainFlow/Tests.daml:120:13: warning:
+    In the use of ‘submitMulti’
+    (imported from Daml.Script, but defined in Daml.Script.Internal.Questions.Submit):
+    Deprecated: "Legacy API, use `submit`, `actAs` and `readAs` separately"[0m
+File:     daml/RetainFlow/Tests.daml
+Hidden:   no
+Range:    169:14-169:25
+Source:   typecheck
+Severity: DsWarning
+Message:
+[0;93mdaml/RetainFlow/Tests.daml:169:14: warning:
+    In the use of ‘submitMulti’
+    (imported from Daml.Script, but defined in Daml.Script.Internal.Questions.Submit):
+    Deprecated: "Legacy API, use `submit`, `actAs` and `readAs` separately"[0m
+File:     daml/RetainFlow/Tests.daml
+Hidden:   no
+Range:    198:17-198:28
+Source:   typecheck
+Severity: DsWarning
+Message:
+[0;93mdaml/RetainFlow/Tests.daml:198:17: warning:
+    In the use of ‘submitMulti’
+    (imported from Daml.Script, but defined in Daml.Script.Internal.Questions.Submit):
+    Deprecated: "Legacy API, use `submit`, `actAs` and `readAs` separately"[0m
+File:     daml/RetainFlow/Tests.daml
+Hidden:   no
+Range:    201:15-201:26
+Source:   typecheck
+Severity: DsWarning
+Message:
+[0;93mdaml/RetainFlow/Tests.daml:201:15: warning:
+    In the use of ‘submitMulti’
+    (imported from Daml.Script, but defined in Daml.Script.Internal.Questions.Submit):
+    Deprecated: "Legacy API, use `submit`, `actAs` and `readAs` separately"[0m
+File:     daml/RetainFlow/Tests.daml
+Hidden:   no
+Range:    235:3-235:22
+Source:   typecheck
+Severity: DsWarning
+Message:
+[0;93mdaml/RetainFlow/Tests.daml:235:3: warning:
+    In the use of ‘submitMultiMustFail’
+    (imported from Daml.Script, but defined in Daml.Script.Internal.Questions.Submit):
+    Deprecated: "Legacy API, use `submitMustFail`, `actAs` and `readAs` separately"[0m
+File:     daml/RetainFlow/ProtectedFundingTests.daml
+Hidden:   no
+Range:    1:1-2:1
+Source:   compiler
+Severity: DsError
+Message:
+[0;91mScriptBackendException {scriptNote = "Failed to create script context", scriptBackendError = BErrorClient (ClientIOError (GRPCIOBadStatusCode StatusDeadlineExceeded (StatusDetails {unStatusDetails = "Deadline Exceeded"}) fromList []))}[0m
+File:     daml/RetainFlow/ProtectedFundingTests.daml
+Hidden:   no
+Range:    12:1-12:15
+Source:   Core to Daml-LF
+Severity: DsWarning
+Message:
+[0;93mUsed tuple of size 7. Daml only has Show, Eq, Ord instances for tuples of size <= 5.[0m
+[4;1m
+Test Summary[m
+
+Modules internal to this package:
+- Internal templates
+  16 defined
+  0 (  0.0%) created
+  internal templates never created: 16
+    RetainFlow.Agreement:Agreement
+    RetainFlow.Agreement:ClosedJob
+    RetainFlow.Agreement:FundingActivation
+    RetainFlow.Agreement:FundingCompletion
+    RetainFlow.Agreement:FundingRegistration
+    RetainFlow.Agreement:JointActionProposal
+    RetainFlow.Agreement:Proposal
+    RetainFlow.Agreement:ProposalOutcome
+    RetainFlow.TestFunding:FundedTestMilestone
+    RetainFlow.TestFunding:ProtectedFundingOffer
+    RetainFlow.TestFunding:ProtectedRefundDecision
+    RetainFlow.TestFunding:ProtectedTestMilestone
+    RetainFlow.TestFunding:ProtectedTestReceipt
+    RetainFlow.TestFunding:TestFundingOffer
+    RetainFlow.TestFunding:TestHolding
+    RetainFlow.TestFunding:TestReleaseReceipt
+- Internal template choices
+  54 defined
+  0 (  0.0%) exercised
+  internal template choices never exercised: 54
+    RetainFlow.Agreement:Proposal:Accept
+    RetainFlow.Agreement:JointActionProposal:AcceptJointAction
+    RetainFlow.TestFunding:ProtectedFundingOffer:AcceptProtectedFunding
+    RetainFlow.TestFunding:ProtectedRefundDecision:AcceptProtectedRefund
+    RetainFlow.TestFunding:TestFundingOffer:AcceptTestFunding
+    RetainFlow.Agreement:Agreement:AcknowledgePayment
+    RetainFlow.Agreement:FundingRegistration:ActivateRegistration
+    RetainFlow.Agreement:Agreement:AmendTerms
+    RetainFlow.Agreement:Agreement:ApproveWork
+    RetainFlow.Agreement:Agreement:Archive
+    RetainFlow.Agreement:ClosedJob:Archive
+    RetainFlow.Agreement:FundingActivation:Archive
+    RetainFlow.Agreement:FundingCompletion:Archive
+    RetainFlow.Agreement:FundingRegistration:Archive
+    RetainFlow.Agreement:JointActionProposal:Archive
+    RetainFlow.Agreement:Proposal:Archive
+    RetainFlow.Agreement:ProposalOutcome:Archive
+    RetainFlow.TestFunding:FundedTestMilestone:Archive
+    RetainFlow.TestFunding:ProtectedFundingOffer:Archive
+    RetainFlow.TestFunding:ProtectedRefundDecision:Archive
+    RetainFlow.TestFunding:ProtectedTestMilestone:Archive
+    RetainFlow.TestFunding:ProtectedTestReceipt:Archive
+    RetainFlow.TestFunding:TestFundingOffer:Archive
+    RetainFlow.TestFunding:TestHolding:Archive
+    RetainFlow.TestFunding:TestReleaseReceipt:Archive
+    RetainFlow.Agreement:Agreement:CancelUnfundedPlan
+    RetainFlow.Agreement:Agreement:CloseJob
+    RetainFlow.Agreement:Proposal:Decline
+    RetainFlow.Agreement:FundingRegistration:ExpireUnusedRegistration
+    RetainFlow.TestFunding:TestHolding:OfferProtectedFunding
+    RetainFlow.TestFunding:TestHolding:OfferTestFunding
+    RetainFlow.Agreement:Agreement:OpenDispute
+    RetainFlow.Agreement:Agreement:ProposeJointAction
+    RetainFlow.TestFunding:ProtectedTestMilestone:ProposeProtectedRefund
+    RetainFlow.Agreement:Agreement:RecordFundingActivation
+    RetainFlow.Agreement:Agreement:RecordFundingCompletion
+    RetainFlow.TestFunding:ProtectedTestMilestone:RecoverAbandonedFunding
+    RetainFlow.TestFunding:FundedTestMilestone:RefundTestFunding
+    RetainFlow.Agreement:JointActionProposal:RejectJointAction
+    RetainFlow.Agreement:Agreement:RejectPaymentReport
+    RetainFlow.TestFunding:ProtectedRefundDecision:RejectProtectedRefund
+    RetainFlow.TestFunding:ProtectedTestMilestone:ReleaseProtectedFunding
+    RetainFlow.TestFunding:FundedTestMilestone:ReleaseTestFunding
+    RetainFlow.Agreement:Agreement:ReportPayment
+    RetainFlow.Agreement:Agreement:RequestCorrection
+    RetainFlow.Agreement:Agreement:ResolveDispute
+    RetainFlow.Agreement:Agreement:RespondToDispute
+    RetainFlow.TestFunding:ProtectedRefundDecision:RestoreExpiredRefund
+    RetainFlow.Agreement:Agreement:SubmitWork
+    RetainFlow.Agreement:Proposal:Withdraw
+    RetainFlow.Agreement:JointActionProposal:WithdrawJointAction
+    RetainFlow.TestFunding:ProtectedFundingOffer:WithdrawProtectedOffer
+    RetainFlow.TestFunding:ProtectedRefundDecision:WithdrawProtectedRefund
+    RetainFlow.TestFunding:TestFundingOffer:WithdrawTestFundingOffer
+- Internal interface implementations
+  0 defined
+    0 internal interfaces
+    0 external interfaces
+- Internal interface choices
+  0 defined
+  0 (100.0%) exercised
+  internal interface choices never exercised: 0
+Modules external to this package:
+- External templates
+  0 defined
+  0 (100.0%) created in any tests
+  0 (100.0%) created in internal tests
+  0 (100.0%) created in external tests
+  external templates never created: 0
+- External template choices
+  0 defined
+  0 (100.0%) exercised in any tests
+  0 (100.0%) exercised in internal tests
+  0 (100.0%) exercised in external tests
+  external template choices never exercised: 0
+- External interface implementations
+  0 defined
+- External interface choices
+  0 defined
+  0 (100.0%) exercised in any tests
+  0 (100.0%) exercised in internal tests
+  0 (100.0%) exercised in external tests
+  external interface choices never exercised: 0

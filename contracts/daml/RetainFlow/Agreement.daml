@@ -1,6 +1,7 @@
 module RetainFlow.Agreement where
 
 import DA.List (dedup, (!!))
+import DA.Optional (fromOptional, isSome)
 import DA.Date (toDateUTC)
 import qualified DA.Text as Text
 
@@ -22,10 +23,33 @@ data Terms = Terms
     disputePath : Text
     totalKobo : Int
     milestones : [MilestoneTerms]
+    testFundingPolicy : Optional [FundingPolicy]
+  deriving (Eq, Show)
+
+-- Custom test units have no NGN exchange/redemption value. These policies are
+-- part of the terms accepted by BOTH original parties, never an admin override.
+data FundingPolicy = FundingPolicy with
+    milestoneIndex : Int
+    issuer : Party
+    units : Int
+    fundBy : Time
+    abandonAfter : Time
+    refundWindowSeconds : Int
+  deriving (Eq, Show)
+
+data FundingEntry = FundingEntry with
+    policy : FundingPolicy
+    registration : ContractId FundingRegistration
+    activation : Optional (ContractId FundingActivation)
+    completion : Optional (ContractId FundingCompletion)
+    cancelled : Bool
+  deriving (Eq, Show)
+
+data FundingOutcome = ReleasedTest | RefundedTest | ExpiredTest
   deriving (Eq, Show)
 
 data Stage = Ready | Submitted | CorrectionRequested | Disputed
-  | PaymentDue | PaymentSelfReported | PaymentAcknowledged
+  | PaymentDue | PaymentSelfReported | PaymentAcknowledged | Cancelled
   deriving (Eq, Show)
 
 data Evidence = Evidence
@@ -79,7 +103,10 @@ validTerms t =
   length t.milestones >= 1 && length t.milestones <= 12 &&
   length (dedup (map (.title) t.milestones)) == length t.milestones &&
   all (\m -> m.title /= "" && m.acceptanceCriteria /= "" && m.amountKobo > 0) t.milestones &&
-  sum (map (.amountKobo) t.milestones) == t.totalKobo
+  sum (map (.amountKobo) t.milestones) == t.totalKobo &&
+  let policies = fromOptional [] t.testFundingPolicy
+  in length (dedup (map (.milestoneIndex) policies)) == length policies &&
+     all (\p -> p.milestoneIndex >= 0 && p.milestoneIndex < length t.milestones && p.units > 0 && p.units <= 100000000000 && p.fundBy < p.abandonAfter && p.refundWindowSeconds > 0 && p.refundWindowSeconds <= 604800) policies
 
 initialProgress : Progress
 initialProgress = Progress Ready [] "" "" ""
@@ -118,12 +145,19 @@ template Proposal
         now <- getTime
         assertMsg "Proposal has expired" (now < expiresAt)
         assertMsg "Milestone due dates must not precede acceptance" (all (\m -> m.dueDate >= toDateUTC now) terms.milestones)
+        let policies = fromOptional [] terms.testFundingPolicy
+        assertMsg "Funding deadlines must still allow funding" (all (\p -> now < p.fundBy) policies)
+        funding <- mapA (\policy -> do
+          registration <- create FundingRegistration with client; contractor; origin = self; policy
+          pure FundingEntry with policy; registration; activation = None; completion = None; cancelled = False
+          ) policies
         accepted <- entry contractor "Agreement accepted" None "Both parties committed to the proposed terms"
         create Agreement with
           client; contractor; terms; origin = Some self
           progress = map (const initialProgress) terms.milestones
           history = [accepted]
           revision = 1
+          fundingEntries = if null funding then None else Some funding
 
     choice Decline : ContractId ProposalOutcome
       with reason : Text
@@ -163,6 +197,7 @@ template Agreement
     history : [AuditEntry]
     revision : Int
     origin : Optional (ContractId Proposal)
+    fundingEntries : Optional [FundingEntry]
   where
     signatory client, contractor
     ensure client /= contractor && validTerms terms &&
@@ -177,6 +212,7 @@ template Agreement
       controller contractor
       do
         p <- atIndex milestoneIndex progress
+        assertMsg "The agreed test funding must be locked before work submission" (all (\e -> e.policy.milestoneIndex /= milestoneIndex || isSome e.activation) (fromOptional [] fundingEntries))
         assertMsg "Only ready or correction-requested work may be submitted" (p.stage == Ready || p.stage == CorrectionRequested)
         assertMsg "Evidence needs a lowercase SHA-256, private reference and notes" (validHash sha256 && storageReference /= "" && notes /= "")
         submittedAt <- getTime
@@ -265,6 +301,7 @@ template Agreement
       controller client, contractor
       do
         assertMsg "Amendments require a reason and valid terms for this project" (reason /= "" && validTerms replacement && replacement.projectId == terms.projectId)
+        assertMsg "Registered funding terms cannot be changed" (null (fromOptional [] fundingEntries) && replacement.testFundingPolicy == terms.testFundingPolicy)
         assertMsg "This baseline only amends unstarted agreements" (all (\p -> p.stage == Ready && null p.evidence) progress)
         event <- entry client "Terms amended by both parties" None reason
         create this with
@@ -280,6 +317,7 @@ template Agreement
       controller client
       do
         p <- atIndex milestoneIndex progress
+        assertMsg "Complete the agreed test funding before recording an external payment report" (all (\e -> e.policy.milestoneIndex /= milestoneIndex || e.cancelled || isSome e.completion) (fromOptional [] fundingEntries))
         assertMsg "A payment report needs an undisputed payment obligation and reference" (p.stage == PaymentDue && reference /= "")
         event <- entry client "Payment self-reported" (Some milestoneIndex) "Unverified external payment report"
         create this with
@@ -313,9 +351,66 @@ template Agreement
     choice CloseJob : ContractId ClosedJob
       controller client, contractor
       do
-        assertMsg "Every milestone must be mutually acknowledged before closure" (all (\p -> p.stage == PaymentAcknowledged) progress)
+        assertMsg "Every milestone must be mutually acknowledged or cancelled before closure" (all (\p -> p.stage == PaymentAcknowledged || p.stage == Cancelled) progress && fundingFinished this)
         event <- entry client "Job closed by both parties" None "All milestone payment reports mutually acknowledged"
-        create ClosedJob with client; contractor; origin; terms; progress; history = history ++ [event]; revision
+        create ClosedJob with client; contractor; origin; terms; progress; history = history ++ [event]; revision; fundingEntries
+
+    choice RecordFundingActivation : ContractId Agreement
+      with
+        activationId : ContractId FundingActivation
+        recordedBy : Party
+      controller recordedBy
+      do
+        assertMsg "Only an agreement party can record funding" (recordedBy == client || recordedBy == contractor)
+        active <- fetch activationId
+        assertMsg "Funding activation belongs to this job" (active.client == client && active.contractor == contractor && Some active.origin == origin)
+        let entries = fromOptional [] fundingEntries
+        let matches = filter (\e -> e.registration == active.registration && e.policy == active.policy && not e.cancelled && e.activation == None) entries
+        assertMsg "Activation must consume the unique registered funding plan" (length matches == 1)
+        p <- atIndex active.policy.milestoneIndex progress
+        assertMsg "Funding must precede work" (p.stage == Ready && null p.evidence)
+        event <- entry recordedBy "Test funding verified and locked" (Some active.policy.milestoneIndex) "Non-redeemable test units; not NGN or a bank deposit"
+        create this with
+          fundingEntries = Some (map (\e -> if e.registration == active.registration then e with activation = Some activationId else e) entries)
+          history = history ++ [event]
+
+    choice RecordFundingCompletion : ContractId Agreement
+      with
+        completionId : ContractId FundingCompletion
+        recordedBy : Party
+      controller recordedBy
+      do
+        assertMsg "Only an original party can complete funding" (recordedBy == client || recordedBy == contractor)
+        completed <- fetch completionId
+        assertMsg "Completion must belong to this job" (completed.client == client && completed.contractor == contractor && Some completed.origin == origin)
+        let entries = fromOptional [] fundingEntries
+        assertMsg "Completion must match one active funded balance" (length (filter (\e -> e.registration == completed.registration && e.policy == completed.policy && isSome e.activation && e.completion == None && not e.cancelled) entries) == 1)
+        p <- atIndex completed.policy.milestoneIndex progress
+        assertMsg "An unresolved dispute blocks settlement and cancellation" (p.stage /= Disputed)
+        assertMsg "Release requires an approved obligation" (completed.outcome /= ReleasedTest || p.stage == PaymentDue)
+        event <- entry recordedBy (if completed.outcome == ReleasedTest then "Test-token settlement completed" else "Test funding refunded; milestone cancelled") (Some completed.policy.milestoneIndex) "Actual custom test units only. NGN payment is not verified by this transfer."
+        create this with
+          fundingEntries = Some (map (\e -> if e.registration == completed.registration then e with completion = Some completionId else e) entries)
+          progress = if completed.outcome == ReleasedTest then progress else replaceAt completed.policy.milestoneIndex (p with stage = Cancelled) progress
+          history = history ++ [event]
+
+    choice CancelUnfundedPlan : ContractId Agreement
+      with milestoneIndex : Int; cancelledBy : Party
+      controller cancelledBy
+      do
+        assertMsg "Only an original party may recover expired unfunded work" (cancelledBy == client || cancelledBy == contractor)
+        let entries = fromOptional [] fundingEntries
+        let matches = filter (\e -> e.policy.milestoneIndex == milestoneIndex && e.activation == None && not e.cancelled) entries
+        assertMsg "Exactly one unfunded plan is required" (length matches == 1)
+        let selectedEntry = matches !! 0
+        p <- atIndex milestoneIndex progress
+        assertMsg "Work must not have begun" (p.stage == Ready && null p.evidence)
+        exercise selectedEntry.registration ExpireUnusedRegistration with cancelledBy
+        event <- entry cancelledBy "Unfunded deadline expired; milestone cancelled" (Some milestoneIndex) "No protected test balance was activated"
+        create this with
+          fundingEntries = Some (map (\e -> if e.registration == selectedEntry.registration then e with cancelled = True else e) entries)
+          progress = replaceAt milestoneIndex (p with stage = Cancelled) progress
+          history = history ++ [event]
 
     -- UI actions use separate submissions. The proposer cannot impersonate
     -- the other party or accept their own proposal. State is frozen until
@@ -342,10 +437,11 @@ validateJointAction prior action = case action of
     let replacement = amendment.replacement
     let reason = amendment.explanation
     assertMsg "Amendment must preserve project identity and valid terms" (validTerms replacement && replacement.projectId == prior.terms.projectId && reason /= "")
+    assertMsg "Registered funding terms cannot be changed" (null (fromOptional [] prior.fundingEntries) && replacement.testFundingPolicy == prior.terms.testFundingPolicy)
     assertMsg "Only unstarted terms can be amended" (all (\p -> p.stage == Ready && null p.evidence) prior.progress)
     now <- getTime
     assertMsg "Amended due dates cannot be in the past" (all (\m -> m.dueDate >= toDateUTC now) replacement.milestones)
-  FinishJob -> assertMsg "All milestone payments must be mutually acknowledged" (all (\p -> p.stage == PaymentAcknowledged) prior.progress)
+  FinishJob -> assertMsg "All milestones and funding must be completed" (all (\p -> p.stage == PaymentAcknowledged || p.stage == Cancelled) prior.progress && fundingFinished prior)
 
 template JointActionProposal
   with
@@ -382,6 +478,7 @@ template JointActionProposal
             cid <- create ClosedJob with
               client = prior.client; contractor = prior.contractor
               origin = prior.origin
+              fundingEntries = prior.fundingEntries
               terms = prior.terms; progress = prior.progress
               history = prior.history ++ [event]; revision = prior.revision
             pure (Finished cid)
@@ -412,5 +509,58 @@ template ClosedJob
     history : [AuditEntry]
     revision : Int
     origin : Optional (ContractId Proposal)
+    fundingEntries : Optional [FundingEntry]
   where
     signatory client, contractor
+
+
+fundingFinished : Agreement -> Bool
+fundingFinished active = all (\e -> e.cancelled || isSome e.completion) (fromOptional [] active.fundingEntries)
+
+template FundingRegistration
+  with
+    client : Party
+    contractor : Party
+    origin : ContractId Proposal
+    policy : FundingPolicy
+  where
+    signatory client, contractor
+    observer policy.issuer
+
+    choice ActivateRegistration : ()
+      controller client, contractor
+      do
+        now <- getTime
+        assertMsg "Funding deadline has passed" (now < policy.fundBy)
+
+
+    nonconsuming choice ExpireUnusedRegistration : ()
+      with cancelledBy : Party
+      controller cancelledBy
+      do
+        assertMsg "Only the original parties can expire this plan" (cancelledBy == client || cancelledBy == contractor)
+        now <- getTime
+        assertMsg "Agreed funding deadline has not passed" (now >= policy.fundBy)
+
+template FundingActivation
+  with
+    client : Party
+    contractor : Party
+    origin : ContractId Proposal
+    policy : FundingPolicy
+    registration : ContractId FundingRegistration
+    fundedAt : Time
+  where
+    signatory policy.issuer, client, contractor
+
+template FundingCompletion
+  with
+    client : Party
+    contractor : Party
+    origin : ContractId Proposal
+    policy : FundingPolicy
+    registration : ContractId FundingRegistration
+    outcome : FundingOutcome
+    completedAt : Time
+  where
+    signatory policy.issuer, client, contractor

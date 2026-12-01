@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
-proof = ROOT / "docs/PROOF"
+proof = ROOT / (sys.argv[1] if len(sys.argv) > 1 else "docs/PROOF")
 proof.mkdir(parents=True, exist_ok=True)
 results = []
 for label, arguments in [("build", ["build"]), ("ide-tests", ["test", "--show-coverage"] )]:

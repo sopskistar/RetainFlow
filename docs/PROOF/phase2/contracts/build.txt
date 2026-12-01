@@ -1,0 +1,97 @@
+Running single package build of retainflow as no multi-package.yaml was found.
+
+2026-11-29 01:47:20.42 [INFO]  [build]
+Compiling retainflow to a DAR.
+File:     daml/RetainFlow/Tests.daml
+Hidden:   no
+Range:    33:15-33:26
+Source:   typecheck
+Severity: DsWarning
+Message:
+[0;93mdaml/RetainFlow/Tests.daml:33:15: warning:
+    In the use of ‘submitMulti’
+    (imported from Daml.Script, but defined in Daml.Script.Internal.Questions.Submit):
+    Deprecated: "Legacy API, use `submit`, `actAs` and `readAs` separately"[0m
+File:     daml/RetainFlow/Tests.daml
+Hidden:   no
+Range:    54:13-54:24
+Source:   typecheck
+Severity: DsWarning
+Message:
+[0;93mdaml/RetainFlow/Tests.daml:54:13: warning:
+    In the use of ‘submitMulti’
+    (imported from Daml.Script, but defined in Daml.Script.Internal.Questions.Submit):
+    Deprecated: "Legacy API, use `submit`, `actAs` and `readAs` separately"[0m
+File:     daml/RetainFlow/Tests.daml
+Hidden:   no
+Range:    120:13-120:24
+Source:   typecheck
+Severity: DsWarning
+Message:
+[0;93mdaml/RetainFlow/Tests.daml:120:13: warning:
+    In the use of ‘submitMulti’
+    (imported from Daml.Script, but defined in Daml.Script.Internal.Questions.Submit):
+    Deprecated: "Legacy API, use `submit`, `actAs` and `readAs` separately"[0m
+File:     daml/RetainFlow/Tests.daml
+Hidden:   no
+Range:    169:14-169:25
+Source:   typecheck
+Severity: DsWarning
+Message:
+[0;93mdaml/RetainFlow/Tests.daml:169:14: warning:
+    In the use of ‘submitMulti’
+    (imported from Daml.Script, but defined in Daml.Script.Internal.Questions.Submit):
+    Deprecated: "Legacy API, use `submit`, `actAs` and `readAs` separately"[0m
+File:     daml/RetainFlow/Tests.daml
+Hidden:   no
+Range:    198:17-198:28
+Source:   typecheck
+Severity: DsWarning
+Message:
+[0;93mdaml/RetainFlow/Tests.daml:198:17: warning:
+    In the use of ‘submitMulti’
+    (imported from Daml.Script, but defined in Daml.Script.Internal.Questions.Submit):
+    Deprecated: "Legacy API, use `submit`, `actAs` and `readAs` separately"[0m
+File:     daml/RetainFlow/Tests.daml
+Hidden:   no
+Range:    201:15-201:26
+Source:   typecheck
+Severity: DsWarning
+Message:
+[0;93mdaml/RetainFlow/Tests.daml:201:15: warning:
+    In the use of ‘submitMulti’
+    (imported from Daml.Script, but defined in Daml.Script.Internal.Questions.Submit):
+    Deprecated: "Legacy API, use `submit`, `actAs` and `readAs` separately"[0m
+File:     daml/RetainFlow/Tests.daml
+Hidden:   no
+Range:    235:3-235:22
+Source:   typecheck
+Severity: DsWarning
+Message:
+[0;93mdaml/RetainFlow/Tests.daml:235:3: warning:
+    In the use of ‘submitMultiMustFail’
+    (imported from Daml.Script, but defined in Daml.Script.Internal.Questions.Submit):
+    Deprecated: "Legacy API, use `submitMustFail`, `actAs` and `readAs` separately"[0m
+File:     daml/RetainFlow/ProtectedFundingTests.daml
+Hidden:   no
+Range:    12:1-12:15
+Source:   Core to Daml-LF
+Severity: DsWarning
+Message:
+[0;93mUsed tuple of size 7. Daml only has Show, Eq, Ord instances for tuples of size <= 5.[0m
+File:     daml
+Hidden:   no
+Range:    1:1-2:1
+Source:   Daml-LF typechecker
+Severity: DsWarning
+Message:
+[0;93mwarning while type checking package:
+  This package defines templates or interfaces, and depends on daml-script.
+  Uploading this package to a ledger will also upload daml-script, which will bloat the package store on your participant.
+  It is recommended that scripts/tests are defined in a separate package to your templates, and that
+  you remove `0dfcc1e995a4dda044693918ba325925419bad3803b84e46518b0084c0dd4f1f (daml-script, 3.6.2)` from the dependencies in your daml.yaml
+  Upgrade this warning to an error -Werror=template-interface-depends-on-daml-script
+  Disable this warning entirely with -Wno-template-interface-depends-on-daml-script[0m
+
+2026-11-29 01:47:39.10 [INFO]  [build]
+Created .daml/dist/retainflow-0.5.0.dar
