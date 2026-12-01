@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-12-01T12:41:31.065Z",
+  "environment": "official Docker LocalNet",
+  "participants": [
+    {
+      "role": "app-provider",
+      "port": 23975,
+      "readinessStatus": 200,
+      "identityStatus": 200,
+      "participantId": "participant::1220089beb619aac7c5c8d13a62b705c0693dbe450e17be5c711a90accd50bac77cb",
+      "ledgerEndStatus": 200,
+      "offset": 61
+    },
+    {
+      "role": "app-user",
+      "port": 22975,
+      "readinessStatus": 200,
+      "identityStatus": 200,
+      "participantId": "participant::1220ad9beef8090d8d675d8ce644e425150287c5993191c384c967588ca2c21b7d61",
+      "ledgerEndStatus": 200,
+      "offset": 59
+    }
+  ]
+}

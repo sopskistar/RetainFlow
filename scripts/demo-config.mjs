@@ -103,10 +103,26 @@ const result = spawnSync(
 if (result.status !== 0)
   throw new Error("Build contracts 0.5.0 before provisioning.");
 const packageId = result.stdout.trim();
+const archive = await readFile(dar);
 for (const endpointBase of useLocalnet
   ? [base, "http://127.0.0.1:22975"]
-  : [base])
-  await api("/v2/packages", await readFile(dar), undefined, true, endpointBase);
+  : [base]) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await api("/v2/packages", archive, undefined, true, endpointBase);
+      console.log(`RetainFlow DAR uploaded at ${endpointBase}.`);
+      break;
+    } catch (error) {
+      const transient =
+        /HTTP (429|502|503|504)\b/.test(error.message) ||
+        error.name === "TimeoutError" ||
+        error instanceof TypeError;
+      if (!transient || attempt === 4) throw error;
+      // Re-uploading the same DAR is safe. Do not retry party allocation or mint here.
+      await delay(attempt * 3000);
+    }
+  }
+}
 if (action === "deploy" || action === "deploy-localnet") {
   const file = path.join(local, "demo.json"),
     c = JSON.parse(await readFile(file, "utf8"));

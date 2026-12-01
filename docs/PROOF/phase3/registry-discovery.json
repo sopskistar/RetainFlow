@@ -1,0 +1,71 @@
+{
+  "environment": "RetainFlow Docker LocalNet",
+  "checkedAt": "2026-12-01T13:14:10.104Z",
+  "transactionCount": 0,
+  "results": [
+    {
+      "participant": "app-provider",
+      "registry": "http://127.0.0.1:23903/api/validator/v0/scan-proxy/registry/metadata/v1",
+      "validatorReadinessStatus": 200,
+      "metadataStatus": 200,
+      "instrumentsStatus": 200,
+      "adminId": "DSO::1220afa0bfb0c02a3c6fd9a7670c6ff186bcbc1dfd205025d25b8261f8ff7ee4620b",
+      "registryApis": {
+        "splice-api-token-metadata-v1": 1
+      },
+      "inventoryComplete": true,
+      "instruments": [
+        {
+          "id": "Amulet",
+          "symbol": "AMT",
+          "supportedApis": {
+            "splice-api-token-transfer-instruction-v2": 1,
+            "splice-api-token-allocation-v1": 1,
+            "splice-api-token-holding-v2": 1,
+            "splice-api-token-allocation-instruction-v2": 1,
+            "splice-api-token-metadata-v1": 1,
+            "splice-api-token-allocation-v2": 1,
+            "splice-api-token-transfer-events-v2": 1,
+            "splice-api-token-transfer-instruction-v1": 1,
+            "splice-api-token-holding-v1": 1,
+            "splice-api-token-allocation-instruction-v1": 1
+          },
+          "paused": false,
+          "advertisesV2Allocation": true
+        }
+      ]
+    },
+    {
+      "participant": "app-user",
+      "registry": "http://127.0.0.1:22903/api/validator/v0/scan-proxy/registry/metadata/v1",
+      "validatorReadinessStatus": 200,
+      "metadataStatus": 200,
+      "instrumentsStatus": 200,
+      "adminId": "DSO::1220afa0bfb0c02a3c6fd9a7670c6ff186bcbc1dfd205025d25b8261f8ff7ee4620b",
+      "registryApis": {
+        "splice-api-token-metadata-v1": 1
+      },
+      "inventoryComplete": true,
+      "instruments": [
+        {
+          "id": "Amulet",
+          "symbol": "AMT",
+          "supportedApis": {
+            "splice-api-token-transfer-instruction-v2": 1,
+            "splice-api-token-allocation-v1": 1,
+            "splice-api-token-holding-v2": 1,
+            "splice-api-token-allocation-instruction-v2": 1,
+            "splice-api-token-metadata-v1": 1,
+            "splice-api-token-allocation-v2": 1,
+            "splice-api-token-transfer-events-v2": 1,
+            "splice-api-token-transfer-instruction-v1": 1,
+            "splice-api-token-holding-v1": 1,
+            "splice-api-token-allocation-instruction-v1": 1
+          },
+          "paused": false,
+          "advertisesV2Allocation": true
+        }
+      ]
+    }
+  ]
+}

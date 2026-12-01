@@ -4,6 +4,8 @@ Read the complete root master brief before expanding scope. The first client/pro
 
 Funded milestone protection is a core objective. Preserve the progression from agreements and work review to accountability, demonstrable test-asset funding/release, and consented human validation. Never label an obligation as funded, an acknowledgement as bank verification, or simulated values as deposits.
 
+RetainFlow protects construction and skilled-trades payments through private bilateral agreements, milestone funding and retention, evidence, disputes, authorized release and refund, and verifiable audit records. Evaluate Canton networks and payment rails against that workflow. Record integration blockers and continue with the closest verifiable implementation that preserves the product and pilot roles.
+
 Keep all proof truthful and synthetic/public-safe. Preserve passing contract tests and real ledger identifiers at checkpoints. LocalNet, sandbox, IDE tests, DevNet and MainNet are distinct environments. Do not print local credentials or commit .local files.
 
 Use the installed Creative Studio skills and DESIGN.md for UI work; inspect real screenshots. No paid services or unrelated starter UI. Production requires a separate identity provider, secure participant connectivity and reviewed funding integration; this local rehearsal is not production readiness.

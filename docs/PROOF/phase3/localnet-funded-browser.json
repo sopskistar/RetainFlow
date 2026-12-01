@@ -1,0 +1,131 @@
+{
+  "environment": "Official Docker LocalNet / Canton 3.6.3 / Splice 0.9.4 / separate app-provider and app-user participants",
+  "asset": {
+    "name": "RetainFlow test units",
+    "issuer": "rf-test-issuer-e4794489::1220089beb619aac7c5c8d13a62b705c0693dbe450e17be5c711a90accd50bac77cb",
+    "standard": "Custom Daml test asset; no CIP conformance demonstrated",
+    "redeemable": false
+  },
+  "verifiedAt": "2026-12-01T13:15:30.698Z",
+  "updateIds": [
+    {
+      "action": "Create proposal and invite worker",
+      "updateId": "1220968e5af748a31c26aa4d990edd828238de5fb27009652d1485434a489bbba385",
+      "offset": 181
+    },
+    {
+      "action": "Accept this agreement",
+      "updateId": "122000b6be2e1857d4661fab354271d6434a684f52a6371579179a1629e70b4f31ec",
+      "offset": 177
+    },
+    {
+      "action": "Reserve 100 test units",
+      "updateId": "122080df19372d76606078de5407e46a29447378ab2b5b2b5a3af7e4603636e0c78c",
+      "offset": 187
+    },
+    {
+      "action": "Accept test funding",
+      "updateId": "122050f11020d95a7080cd15c8f1719d4c0cb73f818934aeb3a367a65d731259a00b",
+      "offset": 183
+    },
+    {
+      "action": "Submit work for review",
+      "updateId": "12200b91b237adc47dfa90811caaf652a3b6d92905cfe4c591d769c934b3f2360752",
+      "offset": 187
+    },
+    {
+      "action": "Approve work",
+      "updateId": "12200033293137882929a34381c4ddad7ebe1fd09a919e07a7e78c114dd82343c99f",
+      "offset": 197
+    },
+    {
+      "action": "Release 100 test units to contractor",
+      "updateId": "1220c7dbc6a3c5debbc21b0eb0d81bd26636a873f1d430eff79e4e621db792b08bd3",
+      "offset": 193
+    },
+    {
+      "action": "Reserve 100 test units",
+      "updateId": "12207310ad142fb809728085609f9599c1092e6c2de683f398079701e949e5ca8bb6",
+      "offset": 203
+    },
+    {
+      "action": "Accept test funding",
+      "updateId": "1220a4ec10679aa38e0ba661d49a5a2559211f72dfec41ef93cf372ee3f25feb80e4",
+      "offset": 199
+    },
+    {
+      "action": "Request joint refund",
+      "updateId": "1220d4c4bced40f043cf3e99325942a667173fdd00ac64e8448ac464d2dda8e8eebd",
+      "offset": 209
+    },
+    {
+      "action": "Accept joint refund",
+      "updateId": "122006e55b2e5cddb048deeeea8dacd0a9cac8e5617ccf7d6ad67756af2063adc11b",
+      "offset": 205
+    }
+  ],
+  "participants": [
+    {
+      "role": "client",
+      "party": "rf-app-client-6b794a4d::1220089beb619aac7c5c8d13a62b705c0693dbe450e17be5c711a90accd50bac77cb",
+      "participantId": "participant::1220089beb619aac7c5c8d13a62b705c0693dbe450e17be5c711a90accd50bac77cb",
+      "beginOffset": 178,
+      "endOffset": 214,
+      "updateIds": [
+        "1220968e5af748a31c26aa4d990edd828238de5fb27009652d1485434a489bbba385",
+        "122000b6be2e1857d4661fab354271d6434a684f52a6371579179a1629e70b4f31ec",
+        "122080df19372d76606078de5407e46a29447378ab2b5b2b5a3af7e4603636e0c78c",
+        "122050f11020d95a7080cd15c8f1719d4c0cb73f818934aeb3a367a65d731259a00b",
+        "12200b91b237adc47dfa90811caaf652a3b6d92905cfe4c591d769c934b3f2360752",
+        "12200033293137882929a34381c4ddad7ebe1fd09a919e07a7e78c114dd82343c99f",
+        "1220c7dbc6a3c5debbc21b0eb0d81bd26636a873f1d430eff79e4e621db792b08bd3",
+        "12207310ad142fb809728085609f9599c1092e6c2de683f398079701e949e5ca8bb6",
+        "1220a4ec10679aa38e0ba661d49a5a2559211f72dfec41ef93cf372ee3f25feb80e4",
+        "1220d4c4bced40f043cf3e99325942a667173fdd00ac64e8448ac464d2dda8e8eebd",
+        "122006e55b2e5cddb048deeeea8dacd0a9cac8e5617ccf7d6ad67756af2063adc11b"
+      ]
+    },
+    {
+      "role": "contractor",
+      "party": "rf-app-contractor-91e07c32::1220ad9beef8090d8d675d8ce644e425150287c5993191c384c967588ca2c21b7d61",
+      "participantId": "participant::1220ad9beef8090d8d675d8ce644e425150287c5993191c384c967588ca2c21b7d61",
+      "beginOffset": 174,
+      "endOffset": 207,
+      "updateIds": [
+        "1220968e5af748a31c26aa4d990edd828238de5fb27009652d1485434a489bbba385",
+        "122000b6be2e1857d4661fab354271d6434a684f52a6371579179a1629e70b4f31ec",
+        "122080df19372d76606078de5407e46a29447378ab2b5b2b5a3af7e4603636e0c78c",
+        "122050f11020d95a7080cd15c8f1719d4c0cb73f818934aeb3a367a65d731259a00b",
+        "12200b91b237adc47dfa90811caaf652a3b6d92905cfe4c591d769c934b3f2360752",
+        "12200033293137882929a34381c4ddad7ebe1fd09a919e07a7e78c114dd82343c99f",
+        "1220c7dbc6a3c5debbc21b0eb0d81bd26636a873f1d430eff79e4e621db792b08bd3",
+        "12207310ad142fb809728085609f9599c1092e6c2de683f398079701e949e5ca8bb6",
+        "1220a4ec10679aa38e0ba661d49a5a2559211f72dfec41ef93cf372ee3f25feb80e4",
+        "1220d4c4bced40f043cf3e99325942a667173fdd00ac64e8448ac464d2dda8e8eebd",
+        "122006e55b2e5cddb048deeeea8dacd0a9cac8e5617ccf7d6ad67756af2063adc11b"
+      ]
+    }
+  ],
+  "finalClientUnits": "9900",
+  "finalWorkerUnits": "100",
+  "milestones": [
+    {
+      "milestoneIndex": "0",
+      "state": "TestTokensReleased",
+      "receiptContractId": "00e162e57de88fcf12c0155415e9ca44be6f4d987cdb444a710768bd3f45489cc6ca1212204ed04403ab414c9471ef45f3ecc1903f1bd5e9293a18324dada2132f4ffe9959",
+      "recipientHoldingId": "0052855ee245b453fb77a1c6e48f00e83bd48f530f7156001b4ba8bea163a4e22bca121220dbf6232e3906db421235e9b78a8c7e001c23b5b094e18c7aa69b5a131e58ff15"
+    },
+    {
+      "milestoneIndex": "1",
+      "state": "TestFundsRefunded",
+      "receiptContractId": "0026e85096cd1387cd808b957429f792badd825116310c2e5fd6217dc8a4472b38ca1212205f2741c8f5a755a5f604de96d75059fd40d6a0caf7f22586df5a628247020a2c",
+      "recipientHoldingId": "0008b3ac0c82ffeeb58454bea50dd1def45953c8ccd19145c41dece769535a6516ca121220bb3455da7e3a79606b3057e34c220a4a58866ccdc04f1b91ca688015b5f393d7"
+    },
+    {
+      "milestoneIndex": "2",
+      "state": "Unfunded",
+      "receiptContractId": null,
+      "recipientHoldingId": null
+    }
+  ]
+}

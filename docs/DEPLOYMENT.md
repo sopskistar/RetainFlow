@@ -24,7 +24,18 @@ Pinned official QuickStart source: `2cf01ceff42ce32d26c692170e3253a2bfd48f12` (A
 
 The recovered LocalNet stack previously started containers and later lost participant readiness. See [Phase 2 recovery](PHASE_2_RECOVERY.md) for the retry. RetainFlow isolates PostgreSQL on loopback port 55440.
 
-Before starting, render Compose config with project `retainflow`, unique container/network names and loopback-only bindings for every published port. A project-specific wrapper remains unverified. Follow the [official LocalNet-only guide](https://docs.canton.network/sdks-tools/development-tools/localnet#start-localnet-without-the-quickstart-application). Preserve volumes; do not use destructive teardown for ordinary stops.
+Render the isolated Compose configuration and start the core network with the project wrapper. The wrapper retains the existing Compose project name and named volumes. The PostgreSQL health check waits for the final TCP listener, and the participant checks probe App Provider and App User separately.
+
+```sh
+python3 scripts/localnet.py prepare
+python3 scripts/localnet.py up-core
+python3 scripts/localnet.py ready
+python3 scripts/localnet.py status
+```
+
+`up` also starts the optional upstream web interfaces. `stop` preserves volumes. When both participant checks return 200, use `node scripts/demo-config.mjs provision-localnet` with a separate private `RETAINFLOW_LOCAL_DIR`. Start the app and token issuer with the same directory. Run the funded Playwright test with `RETAINFLOW_REQUIRE_LOCALNET=1` and a fresh `RETAINFLOW_BROWSER_PROOF` destination. This verifies two participant IDs and the shared updates through both role-scoped APIs. [Official LocalNet-only guide](https://docs.canton.network/sdks-tools/development-tools/localnet#start-localnet-without-the-quickstart-application)
+
+Run `node scripts/localnet-registry.mjs` after the Splice validators are ready. It queries both Scan Proxies for registry identity, listed instruments and declared V2 capabilities. Registry declarations need a separate allocation lifecycle replay on the ledger.
 
 ## DevNet / production
 

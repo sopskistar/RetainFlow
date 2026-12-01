@@ -24,6 +24,7 @@ export type Config = {
   packageId: string;
   previousPackageIds?: string[];
   network: string;
+  networkKind?: "LocalNet" | "Sandbox";
   testIssuerParty?: string;
   profiles: Record<Role, Profile>;
 };
@@ -80,7 +81,11 @@ export async function body(request: Request) {
     throw new AppError(400, "The form could not be read.");
   }
 }
-export function workspaceIdentity(role: Role, profile: Profile, config: Config) {
+export function workspaceIdentity(
+  role: Role,
+  profile: Profile,
+  config: Config,
+) {
   return {
     role,
     alias: profile.alias,
@@ -551,13 +556,23 @@ export async function durableAction(
           leased.error.code,
         );
       let envelope = leased.command;
+      const deduplicationSeconds = c.networkKind === "LocalNet" ? 30 : 120;
       if (envelope) {
         const recovered = await reconcile(c, p, leased, commandId);
         if (recovered) {
           store.finishOperation(key, recovered);
           return recovered;
         }
-        if (Date.now() - (leased.submitted_at || leased.created) > 110000)
+        const submittedWith = Number(
+          envelope.commands.deduplicationPeriod?.DeduplicationDuration?.value
+            ?.seconds ?? deduplicationSeconds,
+        );
+        const retryWindow =
+          (Math.min(submittedWith, deduplicationSeconds) - 10) * 1000;
+        if (
+          !Number.isFinite(retryWindow) ||
+          Date.now() - (leased.submitted_at || leased.created) >= retryWindow
+        )
           throw new AppError(
             503,
             "The outcome is still unverified. Keep this request ID and check it again.",
@@ -573,7 +588,9 @@ export async function durableAction(
             userId: p.userId,
             actAs: [p.party],
             deduplicationPeriod: {
-              DeduplicationDuration: { value: { seconds: "120", nanos: 0 } },
+              DeduplicationDuration: {
+                value: { seconds: String(deduplicationSeconds), nanos: 0 },
+              },
             },
             commands: [command],
           },
