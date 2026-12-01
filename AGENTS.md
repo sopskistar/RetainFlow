@@ -8,6 +8,8 @@ RetainFlow protects construction and skilled-trades payments through private bil
 
 Keep all proof truthful and synthetic/public-safe. Preserve passing contract tests and real ledger identifiers at checkpoints. LocalNet, sandbox, IDE tests, DevNet and MainNet are distinct environments. Do not print local credentials or commit .local files.
 
+Commit and push every completed build to the configured Git remote. Run the relevant checks before committing, then verify the push.
+
 Use the installed Creative Studio skills and DESIGN.md for UI work; inspect real screenshots. No paid services or unrelated starter UI. Production requires a separate identity provider, secure participant connectivity and reviewed funding integration; this local rehearsal is not production readiness.
 
 <!-- BEGIN:nextjs-agent-rules -->
