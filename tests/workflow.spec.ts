@@ -1,11 +1,14 @@
+import path from "node:path";
 import { test, expect, type Page } from "@playwright/test";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+const local = process.env.RETAINFLOW_LOCAL_DIR || ".local";
+const proofDir = process.env.RETAINFLOW_BROWSER_PROOF || "docs/PROOF";
 const passwords = JSON.parse(
-  readFileSync(".local/demo-passwords.json", "utf8"),
+  readFileSync(path.join(local, "demo-passwords.json"), "utf8"),
 );
-const proof = "docs/PROOF/screenshots";
+const proof = path.join(proofDir, "screenshots");
 const events: unknown[] = [];
 const jsErrors: string[] = [];
 async function signIn(page: Page, role: "client" | "contractor") {
@@ -70,7 +73,7 @@ test("separate authenticated users complete a real Canton painting workflow", as
     page.on("pageerror", (error) => {
       jsErrors.push(error.message);
       void writeFile(
-        ".local/browser-js-error.txt",
+        path.join(local, "browser-js-error.txt"),
         error.stack || error.message,
       );
     });
@@ -80,7 +83,7 @@ test("separate authenticated users complete a real Canton painting workflow", as
         const result = await r.json();
         events.push(result);
         await writeFile(
-          "docs/PROOF/browser-ledger-updates.json",
+          path.join(proofDir, "browser-ledger-updates.json"),
           JSON.stringify(events, null, 2) + "\n",
         );
       }
@@ -249,7 +252,7 @@ test("separate authenticated users complete a real Canton painting workflow", as
   expect(events.length).toBeGreaterThanOrEqual(23);
   expect(jsErrors).toEqual([]);
   await writeFile(
-    "docs/PROOF/browser-ledger-updates.json",
+    path.join(proofDir, "browser-ledger-updates.json"),
     JSON.stringify(events, null, 2) + "\n",
   );
   await ownerContext.close();

@@ -1,5 +1,7 @@
 # Executed verification
 
+The [Phase 2 recovery record](PHASE_2_RECOVERY.md) covers the later 0.5.0 build and verification. The sections below describe the 0.4.0 checkpoint and preserve its environment and transaction history.
+
 2026-11-26/27. Synthetic data only. No real payment, bank transfer, Canton Coin transfer, live pilot or public deployment occurred. The custom test units below have no monetary value.
 
 ## Current Daml package 0.4.0
@@ -36,6 +38,6 @@ The earlier unauthenticated trusted single-participant sandbox ran all 13 origin
 
 That node was stopped; these are retained records of actual past execution, not currently queryable persistent state. Historical commands are not appropriate for the current authenticated node.
 
-## Unverified delivery work
+## Work open at the 0.4.0 checkpoint
 
 Full multi-validator Splice LocalNet, DevNet/MainNet, standard Token Standard allocations/wallets, production identity and durable recovery/storage, guaranteed payment/liveness, app-integrated test funding/refund and consented brother/worker validation remain open. No GitHub CI execution, hosting deployment, customer feedback or video render is claimed.

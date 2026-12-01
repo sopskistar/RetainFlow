@@ -1,0 +1,11 @@
+{
+  "environment": "authenticated local sandbox",
+  "packageId": "39cc74b198c05bc4d6741e1175dff2a1f1ac1d03a5a8bd068161a65f21d614a2",
+  "testIssuerParty": "rf-test-issuer-71f80dd7::12205c668d34f5af2daf3bb133629523b75f2be443acb1b9b9c181b39f576dc2a6ad",
+  "mintedUnits": 10000,
+  "offset": "21",
+  "recordTime": "2026-12-01T02:35:30.912425Z",
+  "updateId": "1220e667fd9efcc5e31b54adda701d92e942b8f543642f7bbf60185f5747a6014e72",
+  "commandId": "b374e26a-0e29-4bb2-9fea-2c0fb0dca485",
+  "httpSubmitStatus": 503
+}

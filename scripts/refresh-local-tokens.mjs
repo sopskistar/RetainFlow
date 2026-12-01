@@ -1,13 +1,20 @@
 // Local development issuer only. Never bundle this file or its key into the app.
 import { readFile, writeFile, rename } from "node:fs/promises";
 import { createHmac } from "node:crypto";
-const folder = new URL("../.local/", import.meta.url);
+import path from "node:path";
+const folder = path.resolve(
+  process.env.RETAINFLOW_LOCAL_DIR ||
+    path.join(import.meta.dirname, "../.local"),
+);
 async function refresh() {
-  const { ledgerSecret } = JSON.parse(
-    await readFile(new URL("sandbox-secrets.json", folder), "utf8"),
-  );
-  const target = new URL("demo.json", folder),
+  const target = path.join(folder, "demo.json"),
     c = JSON.parse(await readFile(target, "utf8"));
+  const secret =
+    c.networkKind === "LocalNet"
+      ? "unsafe"
+      : JSON.parse(
+          await readFile(path.join(folder, "sandbox-secrets.json"), "utf8"),
+        ).ledgerSecret;
   for (const profile of Object.values(c.profiles)) {
     const h = Buffer.from(
       JSON.stringify({ alg: "HS256", typ: "JWT" }),
@@ -15,13 +22,18 @@ async function refresh() {
     const p = Buffer.from(
       JSON.stringify({
         sub: profile.userId,
-        aud: "retainflow-local",
+        aud:
+          c.networkKind === "LocalNet"
+            ? "https://canton.network.global"
+            : "retainflow-local",
         exp: Math.floor(Date.now() / 1000) + 240,
       }),
     ).toString("base64url");
-    profile.token = `${h}.${p}.${createHmac("sha256", ledgerSecret).update(`${h}.${p}`).digest("base64url")}`;
+    profile.token = `${h}.${p}.${createHmac("sha256", secret)
+      .update(`${h}.${p}`)
+      .digest("base64url")}`;
   }
-  const temporary = new URL("demo-refresh.json", folder);
+  const temporary = path.join(folder, "demo-refresh.json");
   await writeFile(temporary, JSON.stringify(c, null, 2), { mode: 0o600 });
   await rename(temporary, target);
 }

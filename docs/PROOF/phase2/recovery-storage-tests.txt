@@ -1,0 +1,22 @@
+✔ checksummed migrations applied and private database permissions (7.208256ms)
+✔ opaque session survives another server process without storing bearer token (1252.397961ms)
+✔ session identity tampering is rejected (238.569466ms)
+✔ expired and explicitly logged-out sessions are rejected (223.053739ms)
+✔ private evidence bytes and role visibility persist together (63.520124ms)
+✔ command result persists across server process restart (1447.059973ms)
+✔ a repeated key cannot replace its original request digest (19.685678ms)
+✔ a concurrent process cannot acquire an active command lease (1288.53555ms)
+✔ altered cached transaction results are rejected (62.734169ms)
+✔ altered persisted command envelopes are rejected (166.656403ms)
+✔ operational audit chain detects and recovers from test-only tampering (48.624879ms)
+✔ chunked bodies without Content-Length cannot exceed the byte cap (297.546478ms)
+✔ an exact-limit request preserves original bytes (30.409478ms)
+✔ SQLite backup includes durable WAL data and passes integrity check (139.104901ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5663.486823

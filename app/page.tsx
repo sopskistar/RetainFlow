@@ -2,7 +2,14 @@
 import { useEffect, useState, type FormEvent } from "react";
 import type { Agreement, Contract, Role, Terms } from "@/lib/types";
 import { ngn, stageLabels } from "@/lib/types";
-type Me = { role: Role; alias: string; party: string; network: string };
+import FundingPanel, { FundingTerms } from "./components/FundingPanel";
+type Me = {
+  role: Role;
+  alias: string;
+  party: string;
+  network: string;
+  testIssuerParty?: string | null;
+};
 type Health = {
   connected: boolean;
   version: string;
@@ -25,6 +32,14 @@ async function api(route: string, body?: unknown) {
   return result;
 }
 const kind = (c: Contract) => c.templateId.split(":").at(-1) || "";
+const isJob = (c: Contract) =>
+  [
+    "Proposal",
+    "ProposalOutcome",
+    "Agreement",
+    "JointActionProposal",
+    "ClosedJob",
+  ].includes(kind(c));
 const payload = (c: Contract) =>
   c.createArgument.prior || (c.createArgument as Agreement);
 const titleOf = (c: Contract) =>
@@ -135,6 +150,7 @@ export default function App() {
     [password, setPassword] = useState("");
   const [items, setItems] = useState<Contract[]>([]),
     [health, setHealth] = useState<Health | null>(null),
+    [refreshCount, setRefreshCount] = useState(0),
     [loading, setLoading] = useState(false),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
@@ -153,7 +169,8 @@ export default function App() {
     setView(next);
     const u = new URL(location.href);
     u.searchParams.set("view", next);
-    if (job) u.searchParams.set("job", job);
+    const linked = items.find((x) => x.contractId === job && isJob(x));
+    if (job) u.searchParams.set("job", linked ? originOf(linked) : job);
     else u.searchParams.delete("job");
     history.replaceState({}, "", u);
   }
@@ -178,16 +195,22 @@ export default function App() {
       ]);
       setItems(data.contracts);
       setHealth(status);
+      setRefreshCount((count) => count + 1);
       setError("");
+      const requested =
+        selected || new URL(location.href).searchParams.get("job") || "";
       if (
-        selected &&
-        !data.contracts.some((x: Contract) => x.contractId === selected)
+        requested &&
+        !data.contracts.some(
+          (x: Contract) => isJob(x) && x.contractId === requested,
+        )
       ) {
-        const old = items.find((x) => x.contractId === selected),
-          project = old && originOf(old);
+        const old = items.find((x) => isJob(x) && x.contractId === requested),
+          project = old ? originOf(old) : requested;
         setSelected(
-          data.contracts.find((x: Contract) => originOf(x) === project)
-            ?.contractId || "",
+          data.contracts.find(
+            (x: Contract) => isJob(x) && originOf(x) === project,
+          )?.contractId || "",
         );
       }
     } catch (e) {
@@ -258,8 +281,9 @@ export default function App() {
       setItems(data.contracts);
       const project = originOf(contract);
       setSelected(
-        data.contracts.find((x: Contract) => originOf(x) === project)
-          ?.contractId || "",
+        data.contracts.find(
+          (x: Contract) => isJob(x) && originOf(x) === project,
+        )?.contractId || "",
       );
       requests.delete(key);
       setReason("");
@@ -324,7 +348,7 @@ export default function App() {
       contract: current,
       lastObservedUpdateId: updateId || null,
       notice:
-        "NGN example values are fictional when labeled rehearsal. Payment acknowledgement is not bank verification. No funding claimed.",
+        "Rehearsal NGN figures are fictional. Test-unit funding and NGN payment reports have separate evidence records.",
     };
     const url = URL.createObjectURL(
       new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
@@ -510,8 +534,8 @@ export default function App() {
         <div className="rehearsal-note">
           <strong>Local rehearsal</strong>
           <span>
-            Use fictional values and evidence only. No funding claimed. No money
-            moves.
+            Use fictional values and evidence only. Verified test units have no
+            monetary value. No real money moves.
           </span>
         </div>
         {error && (
@@ -526,6 +550,7 @@ export default function App() {
         )}
         {(view === "new" || view === "amend") && (
           <AgreementForm
+            testIssuer={me.testIssuerParty}
             initial={view === "amend" ? terms : undefined}
             busy={busy}
             onCancel={() => navigation("jobs")}
@@ -583,18 +608,17 @@ export default function App() {
                 <dt>Checked</dt>
                 <dd>{localTime(health.checkedAt)} WAT</dd>
                 <dt>Funding</dt>
-                <dd>No funding claimed</dd>
+                <dd>Test funding is verified per milestone</dd>
               </dl>
             ) : (
               <p>
-                Health could not be verified. Start the local sandbox, provision
-                the accounts, then refresh.
+                Health could not be verified. Check the configured local
+                participant and token issuer, then refresh.
               </p>
             )}
             <p>
-              This is a single-participant development sandbox. Full LocalNet,
-              DevNet, committed test-asset funding and bank verification are not
-              connected.
+              This workspace uses a development ledger. Bank verification and
+              real-money funding are unavailable.
             </p>
           </section>
         )}
@@ -993,7 +1017,9 @@ export default function App() {
                                 )}
                               </div>
                             )}
+                            <FundingTerms terms={terms} />
                             {currentKind === "Agreement" &&
+                              !a?.fundingEntries?.length &&
                               a?.progress?.every(
                                 (x) => x.stage === "Ready",
                               ) && (
@@ -1115,9 +1141,50 @@ export default function App() {
                                       </details>
                                     </div>
                                   ))}
+                                  <FundingPanel
+                                    refreshCount={refreshCount}
+                                    job={current}
+                                    role={me.role}
+                                    party={me.party}
+                                    index={milestone}
+                                    onBusy={setBusy}
+                                    onCommitted={async (
+                                      result,
+                                      target,
+                                      index,
+                                    ) => {
+                                      const data = await api("contracts");
+                                      setItems(data.contracts);
+                                      const next = data.contracts.find(
+                                        (x: Contract) =>
+                                          isJob(x) &&
+                                          originOf(x) ===
+                                            (target || originOf(current)),
+                                      );
+                                      if (next) {
+                                        setSelected(next.contractId);
+                                        setMilestone(index || 0);
+                                        navigation("jobs", originOf(next));
+                                      }
+                                      setUpdateId(result.updateId);
+                                    }}
+                                  />
                                   {!joint && currentKind === "Agreement" && (
                                     <div className="work-actions">
                                       {me.role === "contractor" &&
+                                        (!a?.fundingEntries?.some(
+                                          (e) =>
+                                            Number(e.policy.milestoneIndex) ===
+                                            milestone,
+                                        ) ||
+                                          a.fundingEntries.some(
+                                            (e) =>
+                                              Number(
+                                                e.policy.milestoneIndex,
+                                              ) === milestone &&
+                                              !!e.activation &&
+                                              !e.cancelled,
+                                          )) &&
                                         [
                                           "Ready",
                                           "CorrectionRequested",
@@ -1295,37 +1362,63 @@ export default function App() {
                                             {ngn(m.amountKobo)} payment due
                                           </h4>
                                           <p>
-                                            Approval records an obligation. No
-                                            funded payment protection is active.
+                                            Approval records an NGN obligation,
+                                            not a bank transfer. Test-unit
+                                            protection and settlement are
+                                            verified separately above.
                                           </p>
-                                          {me.role === "client" && (
-                                            <>
-                                              <label>
-                                                External payment reference
-                                                <input
-                                                  value={reference}
-                                                  onChange={(e) =>
-                                                    setReference(e.target.value)
-                                                  }
-                                                  maxLength={200}
-                                                />
-                                              </label>
-                                              <button
-                                                className="primary"
-                                                disabled={
-                                                  busy || !reference.trim()
-                                                }
-                                                onClick={() =>
-                                                  action("ReportPayment", {
-                                                    milestoneIndex: milestone,
-                                                    reference,
-                                                  })
-                                                }
-                                              >
-                                                Record payment report
-                                              </button>
-                                            </>
+                                          {a?.fundingEntries?.some(
+                                            (e) =>
+                                              Number(
+                                                e.policy.milestoneIndex,
+                                              ) === milestone &&
+                                              !e.cancelled &&
+                                              !e.completion,
+                                          ) && (
+                                            <p>
+                                              Complete the agreed test-unit
+                                              release or refund before recording
+                                              an external payment report.
+                                            </p>
                                           )}
+                                          {me.role === "client" &&
+                                            !a?.fundingEntries?.some(
+                                              (e) =>
+                                                Number(
+                                                  e.policy.milestoneIndex,
+                                                ) === milestone &&
+                                                !e.cancelled &&
+                                                !e.completion,
+                                            ) && (
+                                              <>
+                                                <label>
+                                                  External payment reference
+                                                  <input
+                                                    value={reference}
+                                                    onChange={(e) =>
+                                                      setReference(
+                                                        e.target.value,
+                                                      )
+                                                    }
+                                                    maxLength={200}
+                                                  />
+                                                </label>
+                                                <button
+                                                  className="primary"
+                                                  disabled={
+                                                    busy || !reference.trim()
+                                                  }
+                                                  onClick={() =>
+                                                    action("ReportPayment", {
+                                                      milestoneIndex: milestone,
+                                                      reference,
+                                                    })
+                                                  }
+                                                >
+                                                  Record payment report
+                                                </button>
+                                              </>
+                                            )}
                                         </>
                                       )}
                                       {progress?.stage ===
@@ -1426,8 +1519,10 @@ export default function App() {
                             </div>
                           </section>
                           {currentKind === "Agreement" &&
-                            a?.progress?.every(
-                              (x) => x.stage === "PaymentAcknowledged",
+                            a?.progress?.every((x) =>
+                              ["PaymentAcknowledged", "Cancelled"].includes(
+                                x.stage,
+                              ),
                             ) && (
                               <section className="close-job">
                                 <h3>Ready for a shared close</h3>
@@ -1457,8 +1552,12 @@ export default function App() {
                                     terms?.milestones.reduce(
                                       (sum, x, i) =>
                                         sum +
-                                        (a?.progress?.[i]?.stage ===
-                                        "PaymentAcknowledged"
+                                        ([
+                                          "PaymentAcknowledged",
+                                          "Cancelled",
+                                        ].includes(
+                                          a?.progress?.[i]?.stage || "",
+                                        )
                                           ? 0n
                                           : BigInt(x.amountKobo)),
                                       0n,
@@ -1519,11 +1618,13 @@ function LedgerDetails({
   );
 }
 function AgreementForm({
+  testIssuer,
   initial,
   busy,
   onSave,
   onCancel,
 }: {
+  testIssuer?: string | null;
   initial?: Terms;
   busy: boolean;
   onSave: (terms: Terms, reason: string) => Promise<void>;
@@ -1553,6 +1654,12 @@ function AgreementForm({
     ),
     [why, setWhy] = useState(""),
     [error, setError] = useState("");
+  const [protect, setProtect] = useState(!!initial?.testFundingPolicy?.length),
+    [fundDays, setFundDays] = useState("3"),
+    [recoveryDays, setRecoveryDays] = useState("30"),
+    [testUnits, setTestUnits] = useState<string[]>(
+      initial?.testFundingPolicy?.map((p) => p.units) || [],
+    );
   const field = (key: keyof Terms, value: string) =>
     setT((x) => ({ ...x, [key]: value }));
   async function submit(e: FormEvent) {
@@ -1568,7 +1675,25 @@ function AgreementForm({
         .reduce((sum, m) => sum + BigInt(m.amountKobo), 0n)
         .toString();
       setError("");
-      await onSave({ ...t, totalKobo, milestones }, why);
+      const testFundingPolicy = protect
+        ? milestones.map((_, i) => ({
+            milestoneIndex: String(i),
+            issuer: testIssuer || "",
+            units: testUnits[i] || "100",
+            fundBy: new Date(
+              Date.now() + Number(fundDays) * 86400000,
+            ).toISOString(),
+            abandonAfter: new Date(
+              Date.now() + Number(recoveryDays) * 86400000,
+            ).toISOString(),
+            refundWindowSeconds: "86400",
+          }))
+        : null;
+      if (protect && (!testIssuer || Number(recoveryDays) <= Number(fundDays)))
+        throw new Error(
+          "Choose an available test asset and a recovery deadline after funding is due.",
+        );
+      await onSave({ ...t, totalKobo, milestones, testFundingPolicy }, why);
     } catch (e) {
       setError((e as Error).message);
     }
@@ -1654,6 +1779,67 @@ function AgreementForm({
           />
         </label>
       </div>
+      {!initial && (
+        <fieldset className="funding-policy">
+          <legend>Optional funded test rehearsal</legend>
+          <label className="checkbox-label">
+            <input
+              type="checkbox"
+              checked={protect}
+              disabled={!testIssuer}
+              onChange={(e) => setProtect(e.target.checked)}
+            />
+            Use test milestone protection
+          </label>
+          <p>
+            Actual non-redeemable test units will be locked on Canton. They do
+            not pay the NGN price. No real deposit is needed.
+          </p>
+          {!testIssuer && (
+            <p className="subtle">
+              A supported test issuer must be provisioned before this option is
+              available.
+            </p>
+          )}
+          {protect && (
+            <>
+              <div className="form-grid">
+                <label>
+                  Fund within (days)
+                  <input
+                    aria-label="Fund within days"
+                    type="number"
+                    min="1"
+                    max="30"
+                    required
+                    value={fundDays}
+                    onChange={(e) => setFundDays(e.target.value)}
+                  />
+                </label>
+                <label>
+                  Recover unused funding after (days)
+                  <input
+                    aria-label="Recover unused funding after days"
+                    type="number"
+                    min="2"
+                    max="365"
+                    required
+                    value={recoveryDays}
+                    onChange={(e) => setRecoveryDays(e.target.value)}
+                  />
+                </label>
+              </div>
+              <p>
+                Both parties agree: unstarted work may be cancelled after the
+                recovery deadline. Submitted or disputed work cannot be
+                reclaimed by the client alone. Refund requests require the other
+                party’s acceptance and expire after 24 hours without moving
+                funds.
+              </p>
+            </>
+          )}
+        </fieldset>
+      )}
       <h3>Milestones and inspection standards</h3>
       {t.milestones.map((m, i) => (
         <fieldset key={i}>
@@ -1689,6 +1875,28 @@ function AgreementForm({
                 }
               />
             </label>
+            {protect && (
+              <label>
+                Test units for milestone {i + 1}
+                <input
+                  aria-label={`Test units for milestone ${i + 1}`}
+                  type="number"
+                  min="1"
+                  max="100000000000"
+                  step="1"
+                  required
+                  value={testUnits[i] || "100"}
+                  onChange={(e) =>
+                    setTestUnits((x) => {
+                      const next = [...x];
+                      next[i] = e.target.value;
+                      return next;
+                    })
+                  }
+                />
+                <small>No monetary value; separate from NGN.</small>
+              </label>
+            )}
             <label>
               Due date
               <input

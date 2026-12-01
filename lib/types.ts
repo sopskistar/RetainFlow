@@ -5,6 +5,21 @@ export type MilestoneTerms = {
   acceptanceCriteria: string;
   dueDate: string;
 };
+export type FundingPolicy = {
+  milestoneIndex: string;
+  issuer: string;
+  units: string;
+  fundBy: string;
+  abandonAfter: string;
+  refundWindowSeconds: string;
+};
+export type FundingEntry = {
+  policy: FundingPolicy;
+  registration: string;
+  activation: string | null;
+  completion: string | null;
+  cancelled: boolean;
+};
 export type Terms = {
   projectId: string;
   scope: string;
@@ -13,6 +28,7 @@ export type Terms = {
   disputePath: string;
   totalKobo: string;
   milestones: MilestoneTerms[];
+  testFundingPolicy?: FundingPolicy[] | null;
 };
 export type Evidence = {
   sha256: string;
@@ -42,6 +58,7 @@ export type Agreement = {
   progress: Progress[];
   history: AuditEntry[];
   revision: string;
+  fundingEntries?: FundingEntry[] | null;
 };
 export type JointAction = {
   tag: "SettleDispute" | "ChangeTerms" | "FinishJob";
@@ -79,6 +96,7 @@ export const stageLabels: Record<string, string> = {
   PaymentDue: "Payment due",
   PaymentSelfReported: "Payment self-reported",
   PaymentAcknowledged: "Payment mutually acknowledged",
+  Cancelled: "Cancelled under agreed policy",
 };
 export function ngn(kobo: string | number) {
   return new Intl.NumberFormat("en-NG", {

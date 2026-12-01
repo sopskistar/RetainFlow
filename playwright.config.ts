@@ -1,4 +1,5 @@
 import { defineConfig } from "@playwright/test";
+import path from "node:path";
 import { existsSync } from "node:fs";
 const installed =
   "/home/sopski/.cache/ms-playwright/chromium_headless_shell-1254/chrome-headless-shell-linux64/chrome-headless-shell";
@@ -24,6 +25,14 @@ export default defineConfig({
   },
   reporter: [
     ["list"],
-    ["json", { outputFile: "docs/PROOF/browser-results.json" }],
+    [
+      "json",
+      {
+        outputFile: path.join(
+          process.env.RETAINFLOW_BROWSER_PROOF || "docs/PROOF",
+          "browser-results.json",
+        ),
+      },
+    ],
   ],
 });

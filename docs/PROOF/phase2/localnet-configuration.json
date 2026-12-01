@@ -1,0 +1,120 @@
+{
+  "source": "https://github.com/digital-asset/cn-quickstart",
+  "revision": "2cf01ceff42ce32d26c692170e3253a2bfd48f12",
+  "spliceVersion": "0.9.4",
+  "cantonVersion": "3.6.3",
+  "runtime": "official Docker LocalNet with reduced JVM heaps, three participants/validators",
+  "services": [
+    "ans-web-ui-app-provider",
+    "ans-web-ui-app-user",
+    "canton",
+    "nginx",
+    "postgres",
+    "scan-web-ui",
+    "splice",
+    "sv-web-ui",
+    "wallet-web-ui-app-provider",
+    "wallet-web-ui-app-user",
+    "wallet-web-ui-sv"
+  ],
+  "ports": [
+    {
+      "service": "canton",
+      "host": "127.0.0.1",
+      "published": "24901",
+      "target": 4901
+    },
+    {
+      "service": "canton",
+      "host": "127.0.0.1",
+      "published": "24902",
+      "target": 4902
+    },
+    {
+      "service": "canton",
+      "host": "127.0.0.1",
+      "published": "24975",
+      "target": 4975
+    },
+    {
+      "service": "canton",
+      "host": "127.0.0.1",
+      "published": "23901",
+      "target": 3901
+    },
+    {
+      "service": "canton",
+      "host": "127.0.0.1",
+      "published": "23902",
+      "target": 3902
+    },
+    {
+      "service": "canton",
+      "host": "127.0.0.1",
+      "published": "23975",
+      "target": 3975
+    },
+    {
+      "service": "canton",
+      "host": "127.0.0.1",
+      "published": "22901",
+      "target": 2901
+    },
+    {
+      "service": "canton",
+      "host": "127.0.0.1",
+      "published": "22902",
+      "target": 2902
+    },
+    {
+      "service": "canton",
+      "host": "127.0.0.1",
+      "published": "22975",
+      "target": 2975
+    },
+    {
+      "service": "nginx",
+      "host": "127.0.0.1",
+      "published": "24000",
+      "target": 4000
+    },
+    {
+      "service": "nginx",
+      "host": "127.0.0.1",
+      "published": "23000",
+      "target": 3000
+    },
+    {
+      "service": "nginx",
+      "host": "127.0.0.1",
+      "published": "22000",
+      "target": 2000
+    },
+    {
+      "service": "postgres",
+      "host": "127.0.0.1",
+      "published": "55440",
+      "target": 5432
+    },
+    {
+      "service": "splice",
+      "host": "127.0.0.1",
+      "published": "24903",
+      "target": 4903
+    },
+    {
+      "service": "splice",
+      "host": "127.0.0.1",
+      "published": "23903",
+      "target": 3903
+    },
+    {
+      "service": "splice",
+      "host": "127.0.0.1",
+      "published": "22903",
+      "target": 2903
+    }
+  ],
+  "funds": "test only",
+  "started": false
+}

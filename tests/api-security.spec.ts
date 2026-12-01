@@ -1,10 +1,13 @@
+import path from "node:path";
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
+const local = process.env.RETAINFLOW_LOCAL_DIR || ".local";
+const proofDir = process.env.RETAINFLOW_BROWSER_PROOF || "docs/PROOF";
 const passwords = JSON.parse(
-  readFileSync(".local/demo-passwords.json", "utf8"),
+  readFileSync(path.join(local, "demo-passwords.json"), "utf8"),
 );
-const config = JSON.parse(readFileSync(".local/demo.json", "utf8"));
+const config = JSON.parse(readFileSync(path.join(local, "demo.json"), "utf8"));
 test("BFF rejects forgery and CSRF, preserves command replay and protects evidence", async ({
   playwright,
 }) => {
@@ -193,7 +196,7 @@ test("BFF rejects forgery and CSRF, preserves command replay and protects eviden
       401,
     );
     await writeFile(
-      "docs/PROOF/api-security-results.json",
+      path.join(proofDir, "api-security-results.json"),
       JSON.stringify(
         {
           status: "passed",
@@ -206,7 +209,7 @@ test("BFF rejects forgery and CSRF, preserves command replay and protects eviden
     );
   } catch (error) {
     await writeFile(
-      "docs/PROOF/api-security-results.json",
+      path.join(proofDir, "api-security-results.json"),
       JSON.stringify({ status: "failed", checks }, null, 2) + "\n",
     );
     throw error;

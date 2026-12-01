@@ -11,7 +11,10 @@ import {
   logout,
   submitAction,
   upload,
+  operationStatus,
 } from "@/lib/server";
+import { verifyAudit } from "@/lib/storage.mjs";
+import { fundingSnapshot, submitFunding } from "@/lib/funding";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 async function handle(
@@ -37,24 +40,39 @@ async function handle(
         alias: profile.alias,
         party: profile.party,
         network: c.network,
+        testIssuerParty: c.testIssuerParty || null,
       });
     }
     if (route === "health") {
       const { profile, c } = await identity();
-      const ready = await fetch(c.baseUrl + "/readyz", {
+      const ready = await fetch((profile.ledgerUrl || c.baseUrl) + "/readyz", {
         headers: { Authorization: `Bearer ${profile.token}` },
         cache: "no-store",
         signal: AbortSignal.timeout(5000),
       });
       const version = await ledger(c, profile, "/v2/version");
+      if (!verifyAudit())
+        throw new AppError(503, "Operational audit integrity check failed.");
       return NextResponse.json({
         connected: ready.ok,
         version: version.version,
         network: c.network,
         checkedAt: new Date().toISOString(),
-        funding: "No funding claimed",
+        funding:
+          "Test funding is verified per milestone; no real-money adapter",
+        storage: "Durable SQLite; audit integrity checked",
       });
     }
+    if (route === "funding" && request.method === "GET")
+      return NextResponse.json(await fundingSnapshot());
+    if (route === "funding" && request.method === "POST")
+      return NextResponse.json(await submitFunding(await body(request)));
+    if (
+      parts[0] === "operations" &&
+      parts.length === 2 &&
+      request.method === "GET"
+    )
+      return NextResponse.json(await operationStatus(parts[1]));
     if (route === "contracts" && request.method === "GET") {
       const { profile, c } = await identity();
       return NextResponse.json({ contracts: await contracts(c, profile) });

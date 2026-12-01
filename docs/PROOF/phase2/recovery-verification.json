@@ -1,0 +1,20 @@
+{
+  "contractBuild": {
+    "exitCode": 0,
+    "dar": "contracts/.daml/dist/retainflow-0.5.0.dar",
+    "sha256": "1f7b5e71e2551783dae831397af952d9fc20a082a416e2debc3008f067c45672"
+  },
+  "ideReferenceLedger": {
+    "command": "env JAVA_TOOL_OPTIONS=\"-Xmx768m -XX:ActiveProcessorCount=2\" GHCRTS=-N2 bash scripts/dpm.sh test --show-coverage",
+    "exitCode": 0,
+    "scenarios": 28,
+    "setupFixtures": 2,
+    "businessChoicesExercised": 38
+  },
+  "storage": {
+    "command": "node tests/storage.test.mjs",
+    "exitCode": 0,
+    "passed": 14
+  },
+  "devNetPublicScanHttpStatus": 403
+}
