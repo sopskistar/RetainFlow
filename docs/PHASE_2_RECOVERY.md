@@ -12,6 +12,14 @@ At takeover, none of the eleven RetainFlow LocalNet containers was running. Post
 
 The retry exhausted host swap and logged sequencer backpressure and backward clock steps. Both participant readiness checks remained unsuccessful, and the three restarted services were stopped with their data volumes intact. The 0.5.0 DAR built, 28 Daml IDE scenarios and two setup fixtures passed, and the local storage suite passed 14 tests. The first IDE rerun timed out before executing scenarios. A retry with two runtime threads passed. The Next.js production build and TypeScript check passed. [Verification summary](PROOF/phase2/recovery-verification.json) · [Daml test output](PROOF/phase2/recovery-ide-tests.txt) · [Storage test output](PROOF/phase2/recovery-storage-tests.txt)
 
+A second LocalNet retry after host memory recovered also failed to bring either participant to readiness. PostgreSQL became healthy, while Canton stayed unhealthy and logged backward clock steps. No LocalNet command was submitted.
+
+The authenticated single-participant sandbox sequenced a mint of 10,000 custom test units at offset 21. The submitting HTTP request timed out before the ledger committed it. The recovery read the committed update and reused that synthetic fixture. The provisioning script now looks for the original mint command after an uncertain response. [Sandbox mint proof](PROOF/phase2/recovery-sandbox-mint.json)
+
+The first browser attempts timed out during navigation and sign-in initialization. A production browser run then signed in with both roles and reached the agreement form, where the funding option was disabled because sign-in omitted the test issuer. Sign-in and session restoration now return the same workspace identity.
+
+After that fix, the browser committed seven ledger updates through the worker's release of 100 custom test units. The next Playwright action timed out on the numbered milestone selector. The ledger index records the successful release independently of that test failure. [Browser release checkpoint](PROOF/phase2/recovery-browser-release.json)
+
 ## Standard token proof gate
 
 CIP-0056 V1 allocations can allow unilateral sender withdrawal. CIP-0112 V2 adds a committed allocation mode and defines when funds can be released, cancelled, withdrawn after the settlement deadline, or expired by the registry admin. RetainFlow's custom test asset and the Wallet SDK dependency provide no V2 conformance evidence. [Official Token Standard guide](https://docs.canton.network/appdev/deep-dives/token-standard) · [CIP-0112 committed allocation semantics](https://github.com/canton-foundation/cips/blob/main/cip-0112/cip-0112.md#436-committed-allocations-and-iterated-settlement)

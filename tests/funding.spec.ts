@@ -66,7 +66,7 @@ test("separate browser users lock, release and refund Canton test units", async 
     return response.json();
   };
   const milestone = (page: Page, title: string) =>
-    page.getByRole("button", { name: new RegExp("^" + title + " ") }).click();
+    page.getByRole("button", { name: new RegExp("\\b" + title + " ") }).click();
 
   await signIn(client, "client");
   await signIn(worker, "contractor");

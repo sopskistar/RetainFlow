@@ -12,6 +12,7 @@ import {
   submitAction,
   upload,
   operationStatus,
+  workspaceIdentity,
 } from "@/lib/server";
 import { verifyAudit } from "@/lib/storage.mjs";
 import { fundingSnapshot, submitFunding } from "@/lib/funding";
@@ -35,13 +36,7 @@ async function handle(
     }
     if (route === "me") {
       const { role, profile, c } = await identity();
-      return NextResponse.json({
-        role,
-        alias: profile.alias,
-        party: profile.party,
-        network: c.network,
-        testIssuerParty: c.testIssuerParty || null,
-      });
+      return NextResponse.json(workspaceIdentity(role, profile, c));
     }
     if (route === "health") {
       const { profile, c } = await identity();

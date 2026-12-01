@@ -80,6 +80,15 @@ export async function body(request: Request) {
     throw new AppError(400, "The form could not be read.");
   }
 }
+export function workspaceIdentity(role: Role, profile: Profile, config: Config) {
+  return {
+    role,
+    alias: profile.alias,
+    party: profile.party,
+    network: config.network,
+    testIssuerParty: config.testIssuerParty || null,
+  };
+}
 export async function login(role: unknown, password: unknown) {
   if (!store.loginAllowed())
     throw new AppError(429, "Too many sign-in attempts. Wait a minute.");
@@ -104,7 +113,7 @@ export async function login(role: unknown, password: unknown) {
     maxAge: 7200,
     secure: process.env.RETAINFLOW_SECURE_COOKIES === "true",
   });
-  return { role, alias: p.alias, party: p.party };
+  return workspaceIdentity(role, p, c);
 }
 export async function logout() {
   const jar = await cookies();

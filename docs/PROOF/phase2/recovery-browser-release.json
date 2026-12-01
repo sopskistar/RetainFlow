@@ -1,0 +1,56 @@
+{
+  "environment": "authenticated single-participant Canton sandbox",
+  "asset": "RetainFlow custom non-redeemable test units",
+  "testStatus": "partial pass through release; suite stopped at second milestone locator",
+  "updates": [
+    {
+      "action": "Create agreement proposal",
+      "offset": "24",
+      "recordTime": "2026-12-01T02:57:09.766680Z",
+      "updateId": "1220f3bda4035d4a391b0bb165b9a293f8e022b469a9fda3edd977fa91cfca41293c",
+      "commandId": "rf-client-f5184210-5a98-4fa0-9637-a6e6853bb8b1"
+    },
+    {
+      "action": "Accept agreement",
+      "offset": "28",
+      "recordTime": "2026-12-01T02:57:18.958823Z",
+      "updateId": "1220893df5f19e3a166f666459d62d87a86f58469b7415748b55c888046150298370",
+      "commandId": "rf-contractor-6c268af5-6f23-4509-84f3-bbdf126c06b5"
+    },
+    {
+      "action": "Reserve 100 test units",
+      "offset": "31",
+      "recordTime": "2026-12-01T02:57:33.392073Z",
+      "updateId": "1220bdfb22b8848909ddac4b6e07971132e2aeb9f417790892d23be557a3afc7581a",
+      "commandId": "rf-client-4d2f4142-c85c-4d77-9165-95ea532bf951"
+    },
+    {
+      "action": "Accept test funding",
+      "offset": "34",
+      "recordTime": "2026-12-01T02:57:43.745780Z",
+      "updateId": "122052f212dbd08d9677e360ebb2d870f7c7b7f3e81d7b90070fb547a7324c074964",
+      "commandId": "rf-contractor-6f642e89-e85c-4c18-b03d-0f7f2dc8c7be"
+    },
+    {
+      "action": "Submit work evidence",
+      "offset": "37",
+      "recordTime": "2026-12-01T02:57:49.642174Z",
+      "updateId": "1220e037a3b0aa9eae93c9a95264e624df442df0c43349c37ffcdd42f3e6eebc8209",
+      "commandId": "rf-contractor-c9b307f8-7058-4b93-8f2a-5cc35b852fdf"
+    },
+    {
+      "action": "Approve work",
+      "offset": "40",
+      "recordTime": "2026-12-01T02:57:56.785520Z",
+      "updateId": "12209255eec97688868a62f7af8598c3262b149e850826c3484ffd21315562548426",
+      "commandId": "rf-client-bc8a97a5-aafe-47ce-bd1e-147be86e6949"
+    },
+    {
+      "action": "Release 100 test units",
+      "offset": "43",
+      "recordTime": "2026-12-01T02:58:03.043282Z",
+      "updateId": "1220bca96d9021df080f126ffe759413ea10ddf3234895e1906fa36a1b70e9ac51b9",
+      "commandId": "rf-contractor-339a0cb6-d3ed-492e-acc5-5123f8046688"
+    }
+  ]
+}
