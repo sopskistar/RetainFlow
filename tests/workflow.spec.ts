@@ -44,6 +44,7 @@ async function committed(page: Page, name: string) {
     page.waitForResponse(
       (r) =>
         r.url().endsWith("/api/actions") && r.request().method() === "POST",
+      { timeout: 65000 },
     ),
     page.getByRole("button", { name, exact: true }).click(),
   ]);
@@ -103,6 +104,12 @@ test("separate authenticated users complete a real Canton painting workflow", as
     owner.getByRole("heading", { name: project, exact: true }),
   ).toBeVisible();
   await signIn(worker, "contractor");
+  await expect(async () => {
+    await refreshed(worker);
+    await expect(
+      worker.getByRole("button", { name: new RegExp(project) }),
+    ).toBeVisible({ timeout: 1500 });
+  }).toPass({ timeout: 60000 });
   await worker.getByRole("button", { name: new RegExp(project) }).click();
   await committed(worker, "Accept this agreement");
   await expect(

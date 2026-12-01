@@ -200,7 +200,7 @@ test("BFF rejects forgery and CSRF, preserves command replay and protects eviden
       JSON.stringify(
         {
           status: "passed",
-          environment: "Local Next BFF / authenticated Canton sandbox",
+          environment: config.network,
           checks,
         },
         null,

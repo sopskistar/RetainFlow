@@ -1,0 +1,33 @@
+{
+  "environment": "Docker LocalNet test Amulet",
+  "run": "retainflow-v2-ed0c7d75-9a52-4cee-aa7b-a2095a8ae756",
+  "updates": [
+    {
+      "action": "Commit SenderSide",
+      "party": "rf-app-client-6b794a4d::1220089beb619aac7c5c8d13a62b705c0693dbe450e17be5c711a90accd50bac77cb",
+      "updateId": "1220a1edec69e474220cb19ed549171458c99b66e6122a67fd98fb403ac3f322ccc7",
+      "offset": 321
+    },
+    {
+      "action": "Commit ReceiverSide",
+      "party": "rf-app-contractor-91e07c32::1220ad9beef8090d8d675d8ce644e425150287c5993191c384c967588ca2c21b7d61",
+      "updateId": "1220b43f0a8bd84088d47eb26d33a3bf60772d36dbce3c14ee2a2d9adbe8ff7199d2",
+      "offset": 297
+    }
+  ],
+  "rejections": [
+    {
+      "action": "Sender cannot withdraw a committed allocation early",
+      "code": "DAML_FAILURE",
+      "cause": "Interpretation error: Error: User failure: splice.lfdecentralizedtrust.org/cannot-withdraw-committed-allocation (error category 9): Cannot withdraw a committed allocation before its settlement deadline."
+    }
+  ],
+  "instrument": {
+    "id": "Amulet",
+    "admin": "DSO::1220afa0bfb0c02a3c6fd9a7670c6ff186bcbc1dfd205025d25b8261f8ff7ee4620b"
+  },
+  "status": "blocked",
+  "failure": {
+    "message": "The input did not match the regular expression /executors?|authoriz|controller/i. Input:\n\n\"DAML_FAILURE(9,d5f607cc): Interpretation error: Error: User failure: UNHANDLED_EXCEPTION/DA.Exception.GeneralError:GeneralError (error category 9): 'actors' does not have the same elements as one of 'allowed actors'.\\n\" +\n  \"actors: ['rf-app-contractor-91e07c32::1220ad9beef8090d8d675d8ce644e425150287c5993191c384c967588ca2c21b7d61']\\n\" +\n  \"allowed actors: [['rf-app-client-6b794a4d::1220089beb619aac7c5c8d13a62b705c0693dbe450e17be5c711a90accd50bac77cb'],['DSO::1220afa0bfb0c02a3c6fd9a7670c6ff186bcbc1dfd205025d25b8261f8ff7ee4620b']]\\n\"\n"
+  }
+}

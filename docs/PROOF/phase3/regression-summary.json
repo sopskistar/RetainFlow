@@ -1,0 +1,116 @@
+{
+  "contractBuild": {
+    "environment": "local compiler",
+    "command": [
+      "bash",
+      "scripts/dpm.sh",
+      "build"
+    ],
+    "startedAt": "2026-12-01T12:38:43.667349+00:00",
+    "exitCode": 0
+  },
+  "damlIdeScenariosPassed": 28,
+  "damlSetupFixturesPassed": 2,
+  "sqliteTestsPassed": 14,
+  "fundedBrowserTestPassed": 1,
+  "fundedBrowserLedgerUpdates": 11,
+  "localnetBrowserTestsPassed": 3,
+  "securityChecksPassed": 20,
+  "agreementWorkflowUpdates": [
+    {
+      "updateId": "12208f90df06cba43f20164b6a6a87e3de51158e669131b0e6b20a13da1c390c0578",
+      "offset": 406
+    },
+    {
+      "updateId": "12203f45f6ec33eed7539c3e5a594c00d2ee4153b916115d435c49cd2327001ffd83",
+      "offset": 382
+    },
+    {
+      "updateId": "1220cb11e26b7a40c8e2ddff60a0d5263c03b40fc398e865afe17b39fe6c85499440",
+      "offset": 418
+    },
+    {
+      "updateId": "1220a9bdf7933676d76207ef18959351a0885d8b818531aa547774a3d514ef0fe395",
+      "offset": 388
+    },
+    {
+      "updateId": "122050fd8fee17aaa9ecaa1c0435de754874a78ab553a5915f50b22ffe2fc3448a5f",
+      "offset": 391
+    },
+    {
+      "updateId": "12205e7b0aa7ed7a7e77c5d59705297c229b2d2d22c4e0c3075d66fb088f0b7171c2",
+      "offset": 427
+    },
+    {
+      "updateId": "1220d42a0017c1c966e7b76c6f2e73e76b84c879efffdab0af8942da1fb0ed73ce9f",
+      "offset": 397
+    },
+    {
+      "updateId": "1220380584e324b0c1ab0d534a392b865c4e88241301b828c86fdc03891a7a833d48",
+      "offset": 433
+    },
+    {
+      "updateId": "1220eda5c904e66e1119159fb18ea033beeca265ce06bdf430b58d0af0f2de7602f8",
+      "offset": 403
+    },
+    {
+      "updateId": "12202e3a5955eb07d65dfa3634bba5618fb6ce0cbc28e28a08c450321aa8287a7e4f",
+      "offset": 406
+    },
+    {
+      "updateId": "1220383dcf74304756f94b0005936697fc414769c414ed24c9f43319c67cf896712e",
+      "offset": 442
+    },
+    {
+      "updateId": "1220f56b9d93c1dc81612dc8b3601321d6e9aa642aab98fa9285b5a51c9a29bb5e8c",
+      "offset": 445
+    },
+    {
+      "updateId": "1220c14321fde4c60ee3b274fcf03ec1989b12a02297f75b03645a6f810babff98c9",
+      "offset": 415
+    },
+    {
+      "updateId": "1220eb99787162cae8c09ca9f6b7f308de36366535345d68b7824b399c854c5da39c",
+      "offset": 418
+    },
+    {
+      "updateId": "12201a9648fb5bff6e9c644a8744820032df8177037523537bda86742664adeaf33f",
+      "offset": 454
+    },
+    {
+      "updateId": "1220b3b261416a2c21734a62120ebeec8e110c7c91cdf80b62d5859a4d4ea8d65580",
+      "offset": 457
+    },
+    {
+      "updateId": "1220f54bd9dd6d19cb2d9c8297f5677cf1ddad86251e5029987db4e10e050e54a9a2",
+      "offset": 430
+    },
+    {
+      "updateId": "1220cbcbab3971f83576377b6e595b0b187ed2f3d1e915aabbd5b495b0961a2b1c45",
+      "offset": 433
+    },
+    {
+      "updateId": "1220dc59cb9e53c8afb7c809cfa19478af24c5a72d407f7e1101d67a8557b15cbb01",
+      "offset": 469
+    },
+    {
+      "updateId": "1220ff7e4f1b5da967f6cfe5f96ac63accf9defcecf04901ea901a30520a34fea758",
+      "offset": 472
+    },
+    {
+      "updateId": "1220202ceb4d9c3d5eb5a38ad47ae56abd0532dd9f79d4f16bc6571285018dfd7f4f",
+      "offset": 442
+    },
+    {
+      "updateId": "122066298952ae58919edd682dd977d8dd41af16f024868c5090b5da583c39382d63",
+      "offset": 478
+    },
+    {
+      "updateId": "1220d51deefeaa83549942b3ca77fecdd0923e11a77a7f338f8e1123cc0c77a2b49d",
+      "offset": 448
+    }
+  ],
+  "standardTokenBusinessUpdates": 5,
+  "standardTokenExpectedLedgerRejections": 2,
+  "customTestFaucetUpdateId": "122078b3cb55dd3fd629731091cae3f9671fdf1fe550bf361fd6c477f67f0bc1a845"
+}

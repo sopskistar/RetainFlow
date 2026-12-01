@@ -1,0 +1,63 @@
+{
+  "environment": "Docker LocalNet test Amulet",
+  "run": "retainflow-v2-41117d5f-fbf9-4467-ae80-bb6eba747d21",
+  "updates": [
+    {
+      "action": "LocalNet faucet tap",
+      "party": "rf-app-client-6b794a4d::1220089beb619aac7c5c8d13a62b705c0693dbe450e17be5c711a90accd50bac77cb",
+      "updateId": "1220700531b7d3e02cb6a0f7d9aa6961d04172b014af000bffe2ebf5595d401f3ffe",
+      "offset": 228
+    },
+    {
+      "action": "Commit SenderSide",
+      "party": "rf-app-client-6b794a4d::1220089beb619aac7c5c8d13a62b705c0693dbe450e17be5c711a90accd50bac77cb",
+      "updateId": "1220eb58c9d46c245b786360c99b64ef2b731efa1b89da0e1daf26fe2c7dc41d83a3",
+      "offset": 231
+    },
+    {
+      "action": "Commit ReceiverSide",
+      "party": "rf-app-contractor-91e07c32::1220ad9beef8090d8d675d8ce644e425150287c5993191c384c967588ca2c21b7d61",
+      "updateId": "1220b1dec3f648addf9b3db996229a9242b70bea5d1447eb322b78dbe75f3482bd56",
+      "offset": 221
+    },
+    {
+      "action": "Settle both independently authorized allocations",
+      "party": "rf-app-client-6b794a4d::1220089beb619aac7c5c8d13a62b705c0693dbe450e17be5c711a90accd50bac77cb",
+      "updateId": "1220f1531949ef4622487c5d4ea2e6c4fd68d387611a5ab4b4d2d635ac1e0fa18852",
+      "offset": 236
+    },
+    {
+      "action": "Commit SenderSide",
+      "party": "rf-app-client-6b794a4d::1220089beb619aac7c5c8d13a62b705c0693dbe450e17be5c711a90accd50bac77cb",
+      "updateId": "12205ef709cd9d538179f4994b45d74d60c6c8d2b2baf0ca9c8f86d97a24c3b58106",
+      "offset": 239
+    },
+    {
+      "action": "Allocation_Cancel",
+      "party": "rf-app-client-6b794a4d::1220089beb619aac7c5c8d13a62b705c0693dbe450e17be5c711a90accd50bac77cb",
+      "updateId": "12201f72cc9c8389f7716cc9ce7bcf9d0217c79244a0aff3d7eff10674a743dc0b34",
+      "offset": 242
+    }
+  ],
+  "rejections": [
+    {
+      "action": "Sender cannot withdraw a committed allocation early",
+      "code": "DAML_FAILURE",
+      "cause": "Interpretation error: Error: User failure: splice.lfdecentralizedtrust.org/cannot-withdraw-committed-allocation (error category 9): Cannot withdraw a committed allocation before its settlement deadline."
+    }
+  ],
+  "instrument": {
+    "id": "Amulet",
+    "admin": "DSO::1220afa0bfb0c02a3c6fd9a7670c6ff186bcbc1dfd205025d25b8261f8ff7ee4620b"
+  },
+  "settlement": {
+    "senderAllocation": "00af3f515ae32b26d56517b9eb4f7f1e95f2763e4e90530153972ef8099b320db5ca1212205f59ae90bd411b80fcde3c477ca73c9da8eed223a2c556e756604708fe616a88",
+    "receiverAllocation": "00885c35b63a5335df52eb92ecd826bebf7991085b54677bdc0d60df5d9df849c4ca12122035fe5da4ea836a1f39576b61602c92f6e653eb3c3395b4cd03d38706901c0694",
+    "recipientHolding": "009fba7da49193543d5ad22465fa2501c7605b93e09277d64c32978e30d5f93057ca1212201a946a7d061c27cc3ff63e0bd6a2142cc2253056c95ddde11521ca0bcd980915",
+    "recipientAmount": "1.0000000000"
+  },
+  "status": "blocked",
+  "failure": {
+    "message": "Expected active interface view is still missing for retainflow-client"
+  }
+}

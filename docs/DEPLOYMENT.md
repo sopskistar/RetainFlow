@@ -37,6 +37,8 @@ python3 scripts/localnet.py status
 
 Run `node scripts/localnet-registry.mjs` after the Splice validators are ready. It queries both Scan Proxies for registry identity, listed instruments and declared V2 capabilities. Registry declarations need a separate allocation lifecycle replay on the ledger.
 
+`node scripts/localnet-v2-proof.mjs` exercises the standalone CIP-0112 lifecycle using the same synthetic LocalNet parties. It is pinned to the two loopback Ledger APIs and their LocalNet validators. It uses test Amulet and taps the LocalNet faucet only when needed. The [Phase 3 verification record](PHASE_3_VERIFICATION.md) links the browser and registry ledger evidence.
+
 ## DevNet / production
 
 No participant tenant, authenticated DevNet endpoint or wallet was provided. Public Scan version returned 403 here. No MainNet funds, paid host or cloud deployment was used. A hosted BFF requires authenticated participant connectivity, durable recovery, reviewed storage and funding integration. Vercel cannot host Canton. See the [official DevNet guide](https://docs.canton.network/appdev/quickstart/deploy-to-devnet).

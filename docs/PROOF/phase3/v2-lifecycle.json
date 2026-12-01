@@ -1,0 +1,67 @@
+{
+  "environment": "Docker LocalNet test Amulet",
+  "run": "retainflow-v2-c08f2591-a15f-4c82-b1c0-c91863c8118a",
+  "updates": [
+    {
+      "action": "Commit SenderSide",
+      "party": "rf-app-client-6b794a4d::1220089beb619aac7c5c8d13a62b705c0693dbe450e17be5c711a90accd50bac77cb",
+      "updateId": "1220ada20f69ee1b0d2ece806d07bcfecebbcabd0df86d20bd7332efb81981d17e64",
+      "offset": 398
+    },
+    {
+      "action": "Commit ReceiverSide",
+      "party": "rf-app-contractor-91e07c32::1220ad9beef8090d8d675d8ce644e425150287c5993191c384c967588ca2c21b7d61",
+      "updateId": "1220ff24a51fc698cf1577dc91dd71721c73f6d33c5eb7bef4a1569e044e6fd23f3d",
+      "offset": 371
+    },
+    {
+      "action": "Settle both independently authorized allocations",
+      "party": "rf-app-client-6b794a4d::1220089beb619aac7c5c8d13a62b705c0693dbe450e17be5c711a90accd50bac77cb",
+      "updateId": "1220a9cf60dacad1428576d79873c90370b2d2451b263936d5b5b25ca3a8fbcd48f6",
+      "offset": 403
+    },
+    {
+      "action": "Commit SenderSide",
+      "party": "rf-app-client-6b794a4d::1220089beb619aac7c5c8d13a62b705c0693dbe450e17be5c711a90accd50bac77cb",
+      "updateId": "1220c22af5c2c2a3569308c3beb1bcabaea672da7bca0f21a6723380227ad6a401a4",
+      "offset": 408
+    },
+    {
+      "action": "Allocation_Cancel",
+      "party": "rf-app-client-6b794a4d::1220089beb619aac7c5c8d13a62b705c0693dbe450e17be5c711a90accd50bac77cb",
+      "updateId": "122022436ba8c47a9b6708f02c8bc77e40b5edaf0858b68ca90c1493eb5ba2d1c960",
+      "offset": 412
+    }
+  ],
+  "rejections": [
+    {
+      "action": "Sender cannot withdraw a committed allocation early",
+      "code": "DAML_FAILURE",
+      "cause": "Interpretation error: Error: User failure: splice.lfdecentralizedtrust.org/cannot-withdraw-committed-allocation (error category 9): Cannot withdraw a committed allocation before its settlement deadline."
+    },
+    {
+      "action": "A receiver outside the executor set cannot cancel",
+      "code": "DAML_FAILURE",
+      "cause": "DAML_FAILURE(9,9b58cb38): Interpretation error: Error: User failure: UNHANDLED_EXCEPTION/DA.Exception.GeneralError:GeneralError (error category 9): 'actors' does not have the same elements as one of 'allowed actors'.\nactors: ['rf-app-contractor-91e07c32::1220ad9beef8090d8d675d8ce644e425150287c5993191c384c967588ca2c21b7d61']\nallowed actors: [['rf-app-client-6b794a4d::1220089beb619aac7c5c8d13a62b705c0693dbe450e17be5c711a90accd50bac77cb'],['DSO::1220afa0bfb0c02a3c6fd9a7670c6ff186bcbc1dfd205025d25b8261f8ff7ee4620b']]\n"
+    }
+  ],
+  "instrument": {
+    "id": "Amulet",
+    "admin": "DSO::1220afa0bfb0c02a3c6fd9a7670c6ff186bcbc1dfd205025d25b8261f8ff7ee4620b"
+  },
+  "settlement": {
+    "senderAllocation": "00c20468a682db93c9533f7bbcbddef054a7d73f38f45334513b650029d0351440ca1212205fe15362578dbc879176535d7b0a09e98c9c1701748d8dc6d38edba9b8cc0802",
+    "receiverAllocation": "00e32c0d59f41eac5b0207a6cdc5d3d7fe01d0136af81952aecf5ec754fa10deadca121220048a711e17d09ad5a98440d6806681836f656e28e594f2419eb3a656ac034c64",
+    "recipientHolding": "009f88bd2b8757139f9054773e0d285926a75753d1298ba696de24f3e58cdfc3d1ca121220dc2f94d9f9af6ad817ac82c1f0c38536a5f64fd614f2224fd5da095efa09744c",
+    "recipientAmount": "1.0000000000",
+    "senderInputConsumed": true
+  },
+  "cancellation": {
+    "allocation": "00fbaa0ed6c998a65d2fc2af4642aa6be0f10d14ac9fb03fb85b0c6b5eaf6a29abca1212206cb35418b22c7163adefb1f72f918e0252f423d5172a78551e691f7486c73160",
+    "restoredHolding": "00c531345921d60336339ea0a4ee0b5a2f6ef5e02dcc82989c37ceebfd0cb87541ca121220f7c98a4618299209debd1bd1cd8ca99744f69468ee48592a10aace0a0ab56609",
+    "restoredAmount": "1.0000000000",
+    "lockedHolding": "00e67343c341684595e58cb0c7e107777619050217bd488836df93a311fc9cb1c4ca121220891f11c3727054e9380807efff27e782de39fe4f200bc6346114ceb1953941d7",
+    "lockedAmount": "1.0000000000"
+  },
+  "status": "passed"
+}
