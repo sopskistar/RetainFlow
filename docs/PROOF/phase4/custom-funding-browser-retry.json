@@ -1,0 +1,15 @@
+{
+  "environment": "Retained two-participant Splice LocalNet, existing custom test-unit browser rail",
+  "test": "separate browser users lock, release and refund Canton test units",
+  "status": "failed",
+  "failedAction": "Request joint refund",
+  "httpStatus": 409,
+  "cantonCode": "NOT_SEQUENCED_TIMEOUT",
+  "completedEarlier": [
+    "Accept agreement and both separate funding offers",
+    "Submit and approve evidence",
+    "Release custom test units and see the confirmed settlement"
+  ],
+  "fullRunTransactionCount": null,
+  "note": "The proof file for a complete run was not written because the refund timed out."
+}
