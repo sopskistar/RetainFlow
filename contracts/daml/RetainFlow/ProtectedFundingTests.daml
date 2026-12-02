@@ -15,7 +15,7 @@ protectedSetup = do
   issuer <- allocateParty "ProtectedNonRedeemableIssuer"
   outsider <- allocateParty "ProtectedOutsider"
   now <- getTime
-  let policy = FundingPolicy 0 issuer 100 (addRelTime now (days 3)) (addRelTime now (days 30)) 60
+  let policy = FundingPolicy 0 issuer 100 (addRelTime now (days 3)) (addRelTime now (days 30)) 60 None
   let terms = sampleTerms with testFundingPolicy = Some [policy]
   proposal <- submit client $ createCmd Proposal with client; contractor = worker; terms; expiresAt = addRelTime now (days 2)
   active <- submit worker $ exerciseCmd proposal Accept

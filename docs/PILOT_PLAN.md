@@ -14,3 +14,5 @@ Optional reviewer only after both original parties select and authorize one. Bas
 | --- | --- | --- | --- | --- | --- | --- | --- |
 
 No pilot, interview, actual agreement or real payment has been recorded.
+
+Use the verified custom test-unit flow for the first consented rehearsal. Ask both participants to complete their own steps on separate phones or browser profiles. Have each locate the release or refund receipt and explain what it shows about the test units and the separate NGN obligation. Record findings only with consent.

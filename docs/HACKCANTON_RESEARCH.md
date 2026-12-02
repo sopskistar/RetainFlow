@@ -1,10 +1,10 @@
 # HackCanton research
 
-Checked 2026-11-26. Authority: the complete root master brief, fetched by fast-forward from origin/main at `e5227ba`.
+Organizer status rechecked 2026-12-02. Authority: the complete root master brief, fetched by fast-forward from origin/main at `e5227ba`.
 
 ## Current organizer status
 
-[AppsFactory's Hackathons page](https://appsfactory.cc/hackathons) currently states Season 4 is postponed and new dates will be announced. The public page is a client-rendered application; its readable search index also returns this notice. December 6 is an old advertised date, **not a verified current deadline**. No entry, eligibility or prize claim is made.
+[AppsFactory's Hackathons page](https://appsfactory.cc/hackathons) is client-rendered. The November 26 check found a postponement notice. The December 2 public check did not establish a replacement schedule or current eligibility terms. December 6 is an old advertised date, **not a verified current deadline**. No entry, eligibility or prize claim is made.
 
 The brief supplies older guidance: Problem → ICP → Validation → GTM → MVP → Pitch, five tracks, up to two tracks, and up to $50,000 cash **and credits**. These remain provisional until the current season's detailed terms are available. Target: RWA & Business Workflows only. See SUBMISSION_REQUIREMENTS.md for unresolved details.
 
@@ -17,6 +17,8 @@ The organizer's October 22 announcement names Canborsa Lending, Exodus and Tavry
 The organizer's October 27 PledgeGuard post links [pledgeguard.fyra.fun](https://pledgeguard.fyra.fun/) and describes preventing double-pledged collateral without revealing lenders' books. Direct inspection failed with a TLS error; its deployed code and exact implementation remain unverified. Search results for a Rust secret scanner and an unrelated child-marriage app are name collisions, not this competitor.
 
 [Tavryn's own site](https://tavryn.site/) describes private supplier/buyer invoice approval, separate lender offers, first-paid exclusivity, and Canton Coin payment checks. Its published proof claims are **the team's claims**, not RetainFlow's independently reproduced measurements. Inspected its public workflow and proof description; no Tavryn ledger execution was performed. This is adjacent invoice financing, not permission to claim RetainFlow has unique milestone payments.
+
+For RetainFlow's demo, PledgeGuard illustrates the value of showing a failed bypass without opening private records. Tavryn illustrates the value of showing a recipient holding in addition to a workflow receipt. Canborsa Lending's overall award is confirmed by the organizer, while its implementation and judging feedback were not independently verified. Keep the demo focused on one complete painting workflow. [Organizer results](https://x.com/appsfactory_cc) · [Tavryn](https://tavryn.site/)
 
 ## Canton technical sources inspected
 

@@ -19,6 +19,7 @@ test("separate browser users lock, release and refund Canton test units", async 
   const proofDir =
     process.env.RETAINFLOW_BROWSER_PROOF ||
     (localnet ? "docs/PROOF/phase3" : "docs/PROOF/phase2");
+  await mkdir(proofDir, { recursive: true });
   if (process.env.RETAINFLOW_REQUIRE_LOCALNET === "1")
     expect(
       localnet,
@@ -163,8 +164,19 @@ test("separate browser users lock, release and refund Canton test units", async 
     expect(response.ok()).toBe(true);
     return response.json();
   };
-  const milestone = (page: Page, title: string) =>
-    page.getByRole("button", { name: new RegExp("\\b" + title + " ") }).click();
+  const milestone = async (page: Page, title: string) => {
+    const job = page
+      .getByRole("complementary", { name: "Your private jobs" })
+      .getByRole("button", { name: new RegExp("^" + project + " ") });
+    await job.click();
+    await page
+      .locator(".milestone-list")
+      .getByRole("button", { name: new RegExp("\\b" + title + " ") })
+      .click();
+    await check(
+      page.getByRole("heading", { name: title, exact: true }),
+    ).toBeVisible();
+  };
 
   await signIn(client, "client");
   await signIn(worker, "contractor");

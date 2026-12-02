@@ -1,0 +1,31 @@
+{
+  "environment": "RetainFlow Docker LocalNet",
+  "checkedAt": "2026-12-02T11:53:34.614Z",
+  "transactionCount": 0,
+  "results": [
+    {
+      "participant": "app-provider",
+      "registry": "http://127.0.0.1:23903/api/validator/v0/scan-proxy/registry/metadata/v1",
+      "validatorReadinessStatus": null,
+      "metadataStatus": null,
+      "instrumentsStatus": null,
+      "error": "ECONNREFUSED",
+      "adminId": null,
+      "registryApis": null,
+      "inventoryComplete": false,
+      "instruments": []
+    },
+    {
+      "participant": "app-user",
+      "registry": "http://127.0.0.1:22903/api/validator/v0/scan-proxy/registry/metadata/v1",
+      "validatorReadinessStatus": null,
+      "metadataStatus": null,
+      "instrumentsStatus": null,
+      "error": "ECONNREFUSED",
+      "adminId": null,
+      "registryApis": null,
+      "inventoryComplete": false,
+      "instruments": []
+    }
+  ]
+}

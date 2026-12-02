@@ -1,0 +1,33 @@
+{
+  "networkMetadata": {
+    "url": "https://docs.dev.global.canton.network.sync.global/info",
+    "httpStatus": 200,
+    "response": {
+      "network": "devnet",
+      "sv": {
+        "migration_id": 1,
+        "serial_id": 8,
+        "version": "0.10.4"
+      },
+      "synchronizer": {
+        "current": {
+          "serial_id": 8,
+          "version": "0.10.4"
+        },
+        "legacy": {
+          "serial_id": 7,
+          "version": "0.10.2"
+        },
+        "successor": null
+      }
+    }
+  },
+  "scanVersion": {
+    "url": "https://scan.sv-1.dev.global.canton.network.sync.global/api/scan/version",
+    "httpStatus": 403,
+    "respondingServer": "awselb/2.0",
+    "contentType": "text/html",
+    "wwwAuthenticateHeaderPresent": false
+  },
+  "transactionCount": 0
+}

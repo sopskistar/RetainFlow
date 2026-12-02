@@ -1,0 +1,104 @@
+{
+  "status": "passed",
+  "environment": "Official Docker LocalNet / Canton 3.6.3 / Splice 0.9.4 / separate app-provider and app-user participants",
+  "checks": [
+    {
+      "label": "Anonymous contracts denied",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "label": "Anonymous evidence denied",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "label": "Missing Origin denied",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "label": "Foreign Origin denied",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "label": "Client login",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "Worker login",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "Private response has no-store and correct party",
+      "passed": true
+    },
+    {
+      "label": "Create with forged actAs is bound to actual client",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "Identical command replay",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "Replay returns same actual update ID",
+      "updateId": "12204b059b892b9100407087f18ce4352baf7d1a075de790a1d7f60f97d71c2a1a15"
+    },
+    {
+      "label": "Changed command payload rejected",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "label": "Worker cannot create client proposal",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "label": "Client cannot accept for worker",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "label": "Archive is not exposed",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "label": "Authenticated foreign Origin denied",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "label": "Oversized JSON denied",
+      "status": 413,
+      "expected": 413
+    },
+    {
+      "label": "Fake JPEG rejected",
+      "status": 400,
+      "expected": 400
+    },
+    {
+      "label": "Withdraw synthetic security proposal",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "Logout",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "Logged-out session rejected",
+      "status": 401,
+      "expected": 401
+    }
+  ]
+}

@@ -12,4 +12,4 @@
 
 **Pilot:** (1) brother commissions small task; (2) one hired worker accepts and rehearses evidence; (3) both review obligations and report friction. No unrelated client or deposit required.
 
-**Risks / next integrations:** onboarding burden, evidence authenticity, poor connectivity, unpaid obligations without custody, and operating a participant. Private file storage and identity binding precede optional bank verification or supported test-token settlement. No Nigerian legal-enforceability or regulatory claim is made. See COMPETITOR_MATRIX.md for substantial existing alternatives.
+**Risks / next integrations:** onboarding burden, evidence authenticity, poor connectivity, unpaid obligations without custody, and operating a participant. The browser rehearsal already exercises custom test-unit settlement across two Canton participants. Pilot readiness still depends on independent identity, private evidence storage and a reviewed funding or payment rail. No Nigerian legal-enforceability or regulatory claim is made. See COMPETITOR_MATRIX.md for substantial existing alternatives.

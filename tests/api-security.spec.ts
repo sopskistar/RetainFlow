@@ -1,7 +1,7 @@
 import path from "node:path";
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 const local = process.env.RETAINFLOW_LOCAL_DIR || ".local";
 const proofDir = process.env.RETAINFLOW_BROWSER_PROOF || "docs/PROOF";
 const passwords = JSON.parse(
@@ -11,6 +11,7 @@ const config = JSON.parse(readFileSync(path.join(local, "demo.json"), "utf8"));
 test("BFF rejects forgery and CSRF, preserves command replay and protects evidence", async ({
   playwright,
 }) => {
+  await mkdir(proofDir, { recursive: true });
   const origin = "http://127.0.0.1:3150";
   const client = await playwright.request.newContext({ baseURL: origin });
   const worker = await playwright.request.newContext({ baseURL: origin });

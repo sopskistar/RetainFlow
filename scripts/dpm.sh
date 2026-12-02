@@ -16,5 +16,9 @@ else
   echo "DPM not installed. See docs/DEPLOYMENT.md." >&2
   exit 1
 fi
-cd "$RETAINFLOW_ROOT/contracts"
+case "${RETAINFLOW_DAML_PACKAGE:-base}" in
+  base) cd "$RETAINFLOW_ROOT/contracts" ;;
+  standard) cd "$RETAINFLOW_ROOT/contracts/standard" ;;
+  *) printf '%s\n' 'Unknown RetainFlow Daml package.' >&2; exit 2 ;;
+esac
 exec "$RETAINFLOW_DPM" "$@"

@@ -37,6 +37,7 @@ template TestHolding
       controller owner
       do
         plan <- fetch registrationId
+        assertMsg "Standard allocations must use their own funding rail" (plan.policy.standardToken == None)
         assertMsg "Only the registered client and issuer may fund" (plan.client == owner && plan.policy.issuer == issuer)
         now <- getTime
         assertMsg "The funding deadline has passed" (now < plan.policy.fundBy)

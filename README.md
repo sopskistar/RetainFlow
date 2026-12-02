@@ -1,6 +1,6 @@
 # RetainFlow
 
-Private work agreements, evidence review and payment accountability for skilled trades on Canton. **Funded milestone protection is a core objective.** The test-asset prototype uses non-redeemable custom units; it does not hold NGN, Canton Coin, stablecoins or bank deposits.
+Private work agreements, evidence review and payment accountability for skilled trades on Canton. **Funded milestone protection is a core objective.** The browser rehearsal uses non-redeemable custom units. A separate LocalNet registry replay used test Amulet. Neither rehearsal handles real deposits.
 
 First pilot: the founder's brother commissions painting on **his own property as client/project owner**. A painter he genuinely hires is the **contractor**, with a separate identity. No outside client or mandatory reviewer is required. No customer interviews or outcomes have been invented.
 
@@ -62,7 +62,7 @@ Set `RETAINFLOW_LOCAL_DIR` to the same absolute path for the sandbox, provisione
 
 ## Remaining milestones
 
-Verify the custom funding workflow on full Splice LocalNet, then prove a standard V2 committed allocation on the target LocalNet registry and on DevNet. Review identity, deployment storage and recovery before a consented brother-and-worker pilot. See [Phase 2 recovery](docs/PHASE_2_RECOVERY.md) for the environment results and next gate.
+[Phase 3](docs/PHASE_3_VERIFICATION.md) verified the custom funding browser flow on two Splice LocalNet participants and a separate CIP-0112 registry lifecycle. [Phase 4](docs/PHASE_4_VERIFICATION.md) adds an application-bound standard-token contract candidate. A successful two-participant replay and recovery checks are required before enabling that rail in the browser. Review identity and evidence storage before the consented brother-and-worker pilot.
 
 ## Project records
 

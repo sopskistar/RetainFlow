@@ -5,8 +5,8 @@
 3. **Mechanism:** the Mutual Commitment Gate. Owner proposal cannot become a bilateral agreement without worker authority. Consuming Daml transitions govern evidence, review, dispute, obligation and acknowledgement; unchanged code remains authoritative even if the UI is compromised.
 4. **Retention/payment hypothesis:** repeated jobs, reusable acceptance standards and auditable handovers. Test per-job pricing versus contractor subscription; no revenue or willingness-to-pay claim yet.
 5. **Reproducible execution:** separate parties accept, submit, review and acknowledge; wrong-party and stale commands must fail. Evidence must name the actual environment, package, contracts and updates.
-6. **Feasible scope:** Daml 3.6.3, NGN integer kobo, 1–12 milestones, no escrow, no token transfer, bilateral dispute settlement. Optional mediator and time-triggered escalation deferred until authorization/time semantics are demonstrated.
-7. **Track fit:** RWA & Business Workflows: proposal (create), evidence/review (status), legitimate obligation and acknowledgement (fulfill), private ledger-backed history (audit). No claim that acknowledgement verifies bank settlement.
+6. **Feasible scope:** Daml 3.6.3, NGN integer kobo, 1–12 milestones, custom rehearsal-unit locks and verified release, separate NGN obligations, and bilateral dispute decisions. Optional mediator and time-triggered escalation deferred until authorization/time semantics are demonstrated.
+7. **Track fit:** RWA & Business Workflows: proposal (create), evidence/review (status), authorized test-unit release or recorded payment acknowledgement (fulfill), private ledger-backed history (audit). No claim that acknowledgement verifies bank settlement.
 
 First pilot: brother commissions painting at his property; one consenting hired worker is contractor. Separate accounts/parties; no outside client required. Sample ₦120,000 is fictional and no money is moved by fixtures. The product must be useful without crypto; Canton is the shared authorization and audit layer, not a demand argument.
 

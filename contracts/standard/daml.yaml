@@ -1,0 +1,14 @@
+sdk-version: 3.6.3
+name: retainflow-standard
+source: daml
+version: 0.1.0
+dependencies:
+  - daml-prim
+  - daml-stdlib
+data-dependencies:
+  - ../.daml/dist/retainflow-0.6.0.dar
+  - .daml/splice/splice-api-token-allocation-v2.dar
+  - .daml/splice/splice-api-token-holding-v2.dar
+  - .daml/splice/splice-api-token-metadata-v1.dar
+build-options:
+  - --target=2.1

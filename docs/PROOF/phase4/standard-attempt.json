@@ -1,0 +1,10 @@
+{
+  "environment": "Docker LocalNet test Amulet",
+  "run": "retainflow-v2-f46e3ebd-230a-49fc-bc24-96aeff413ca2",
+  "updates": [],
+  "rejections": [],
+  "status": "blocked",
+  "failure": {
+    "message": "/registry/metadata/v1/info HTTP 500 "
+  }
+}

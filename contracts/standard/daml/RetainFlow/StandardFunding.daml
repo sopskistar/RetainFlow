@@ -1,0 +1,315 @@
+module RetainFlow.StandardFunding where
+
+import DA.Date (toDateUTC)
+import DA.Optional (fromOptional, isSome)
+import DA.Time (addRelTime, seconds)
+import qualified DA.TextMap as TextMap
+import RetainFlow.Agreement
+import qualified Splice.Api.Token.AllocationV2 as V2
+import qualified Splice.Api.Token.HoldingV2 as H
+import qualified Splice.Api.Token.MetadataV1 as M
+
+data Registry = Registry with
+    admin : Party
+    instrument : Text
+  deriving (Eq, Show)
+
+-- Bootstrap this capability with an executor outside the application submitters.
+-- Its only delegation is the choice below. The executor has no UI session.
+template StandardExecutor
+  with
+    executor : Party
+    registry : Registry
+    client : Party
+    contractor : Party
+  where
+    signatory executor
+    observer client, contractor
+    ensure executor /= client && executor /= contractor &&
+      executor /= registry.admin && client /= contractor && registry.instrument /= ""
+
+    nonconsuming choice ProposeStandardFunding : ContractId StandardFundingOffer
+      with
+        agreementId : ContractId Agreement
+        registration : ContractId FundingRegistration
+        settlementId : Text
+        deadline : Time
+      controller client
+      do
+        activeJob <- fetch agreementId
+        registered <- fetch registration
+        checkPlan client contractor executor registration registered activeJob
+        assertMsg "Standard registry and deadline must match the accepted agreement"
+          (registered.policy.standardToken == Some (StandardTokenTerms registry.admin registry.instrument deadline))
+        now <- getTime
+        terms <- atIndex registered.policy.milestoneIndex activeJob.terms.milestones
+        assertMsg "Settlement must remain open after the agreed work date"
+          (toDateUTC deadline > terms.dueDate && deadline > registered.policy.fundBy && now < registered.policy.fundBy)
+        assertMsg "Settlement reference is required" (settlementId /= "")
+        create StandardFundingOffer with
+          executor; registry; client; contractor; registration
+          origin = registered.origin; policy = registered.policy
+          settlementId; deadline
+
+template StandardFundingOffer
+  with
+    executor : Party
+    registry : Registry
+    client : Party
+    contractor : Party
+    registration : ContractId FundingRegistration
+    origin : ContractId Proposal
+    policy : FundingPolicy
+    settlementId : Text
+    deadline : Time
+  where
+    signatory executor, client
+    observer contractor
+
+    choice AcceptStandardFundingTerms : ContractId StandardFundingIntent
+      with agreementId : ContractId Agreement
+      controller contractor
+      do
+        activeJob <- fetch agreementId
+        registered <- fetch registration
+        checkPlan client contractor executor registration registered activeJob
+        assertMsg "Standard terms changed" (registered.origin == origin && registered.policy == policy)
+        now <- getTime
+        assertMsg "Funding deadline has passed" (now < policy.fundBy)
+        create StandardFundingIntent with offer = this
+
+    choice WithdrawStandardFundingTerms : ()
+      controller client
+      do pure ()
+
+template StandardFundingIntent
+  with offer : StandardFundingOffer
+  where
+    signatory offer.executor, offer.client, offer.contractor
+
+    interface instance M.AnyContract for StandardFundingIntent where
+      view = M.AnyContractView
+
+    choice ActivateStandardFunding : (ContractId Agreement, ContractId StandardLockedMilestone)
+      with
+        agreementId : ContractId Agreement
+        senderAllocation : ContractId V2.Allocation
+        receiverAllocation : ContractId V2.Allocation
+      controller offer.contractor
+      do
+        activeJob <- fetch agreementId
+        registered <- fetch offer.registration
+        checkPlan offer.client offer.contractor offer.executor offer.registration registered activeJob
+        assertMsg "Standard terms changed" (registered.origin == offer.origin && registered.policy == offer.policy)
+        let settlement = V2.SettlementInfo with
+              executors = [offer.executor]; id = offer.settlementId
+              cid = Some (toInterfaceContractId @M.AnyContract self); meta = emptyMeta
+        let leg = V2.TransferLeg with
+              transferLegId = "milestone"; sender = basicAccount offer.client
+              receiver = basicAccount offer.contractor; amount = intToDecimal offer.policy.units
+              instrumentId = offer.registry.instrument; meta = emptyMeta
+        checkAllocation offer settlement leg V2.SenderSide senderAllocation
+        checkAllocation offer settlement leg V2.ReceiverSide receiverAllocation
+        exercise offer.registration ActivateRegistration
+        now <- getTime
+        activation <- create FundingActivation with
+          client = offer.client; contractor = offer.contractor; origin = offer.origin
+          policy = offer.policy; registration = offer.registration; fundedAt = now
+        next <- exercise agreementId RecordFundingActivation with
+          activationId = activation; recordedBy = offer.contractor
+        locked <- create StandardLockedMilestone with
+          offer; settlement; leg; senderAllocation; receiverAllocation; activation
+        pure (next, locked)
+
+template StandardLockedMilestone
+  with
+    offer : StandardFundingOffer
+    settlement : V2.SettlementInfo
+    leg : V2.TransferLeg
+    senderAllocation : ContractId V2.Allocation
+    receiverAllocation : ContractId V2.Allocation
+    activation : ContractId FundingActivation
+  where
+    signatory offer.executor, offer.client, offer.contractor
+
+    nonconsuming choice SubmitStandardWork : ContractId Agreement
+      with
+        agreementId : ContractId Agreement
+        sha256 : Text
+        storageReference : Text
+        notes : Text
+      controller offer.contractor
+      do
+        _ <- checkActive this offer.contractor agreementId
+        checkAllocation offer settlement leg V2.SenderSide senderAllocation
+        checkAllocation offer settlement leg V2.ReceiverSide receiverAllocation
+        exercise agreementId SubmitWork with
+          milestoneIndex = offer.policy.milestoneIndex; sha256; storageReference; notes
+
+    choice ReleaseStandardFunding : ContractId Agreement
+      with
+        actor : Party
+        agreementId : ContractId Agreement
+        factory : ContractId V2.SettlementFactory
+        context : M.ExtraArgs
+      controller actor
+      do
+        progress <- checkActive this actor agreementId
+        now <- getTime
+        assertMsg "Standard allocation expired" (now < offer.deadline)
+        assertMsg "Release requires approved work evidence" (progress.stage == PaymentDue && not (null progress.evidence))
+        checkAllocation offer settlement leg V2.SenderSide senderAllocation
+        checkAllocation offer settlement leg V2.ReceiverSide receiverAllocation
+        factoryContract <- fetch factory
+        assertMsg "Settlement factory must be signed by the agreed registry"
+          ((view factoryContract).admin == offer.registry.admin && offer.registry.admin `elem` signatory factoryContract)
+        let finalize allocationCid = V2.FinalizedAllocation with
+              allocationCid; extraTransferLegSides = []; nextIterationFunding = None
+        result <- exercise factory V2.SettlementFactory_SettleBatch with
+          settlement; transferLegs = [leg]; allocations = map finalize [senderAllocation, receiverAllocation]
+          actors = [offer.executor]; extraArgs = context
+        assertMsg "Registry must settle both allocations in full"
+          (length result.allocationSettleResults == 2 && all settled result.allocationSettleResults)
+        complete this actor agreementId ReleasedTest
+
+    choice ProposeStandardRefund : ContractId StandardRefundOffer
+      with actor : Party; agreementId : ContractId Agreement; reason : Text
+      controller actor
+      do
+        progress <- checkActive this actor agreementId
+        assertMsg "Refund requires a reason and no unresolved dispute" (reason /= "" && progress.stage /= Disputed)
+        now <- getTime
+        create StandardRefundOffer with locked = this; proposer = actor; reason; offeredAt = now
+
+template StandardRefundOffer
+  with
+    locked : StandardLockedMilestone
+    proposer : Party
+    reason : Text
+    offeredAt : Time
+  where
+    signatory locked.offer.executor, locked.offer.client, locked.offer.contractor
+
+    choice AcceptStandardRefund : ContractId Agreement
+      with
+        agreementId : ContractId Agreement
+        senderContext : M.ExtraArgs
+        receiverContext : M.ExtraArgs
+      controller otherParty locked.offer proposer
+      do
+        let actor = otherParty locked.offer proposer
+        now <- getTime
+        assertMsg "Refund decision expired"
+          (now < addRelTime offeredAt (seconds locked.offer.policy.refundWindowSeconds))
+        progress <- checkActive locked actor agreementId
+        assertMsg "An unresolved dispute blocks refund" (progress.stage /= Disputed)
+        checkAllocation locked.offer locked.settlement locked.leg V2.SenderSide locked.senderAllocation
+        checkAllocation locked.offer locked.settlement locked.leg V2.ReceiverSide locked.receiverAllocation
+        senderResult <- exercise locked.senderAllocation V2.Allocation_Cancel with
+          actors = [locked.offer.executor]; extraArgs = senderContext
+        receiverResult <- exercise locked.receiverAllocation V2.Allocation_Cancel with
+          actors = [locked.offer.executor]; extraArgs = receiverContext
+        assertMsg "Registry must cancel both allocations" (isCancelled senderResult && isCancelled receiverResult)
+        complete locked actor agreementId RefundedTest
+
+    choice RejectStandardRefund : ContractId StandardLockedMilestone
+      controller otherParty locked.offer proposer
+      do create locked
+
+    choice WithdrawStandardRefund : ContractId StandardLockedMilestone
+      controller proposer
+      do create locked
+
+    choice RestoreExpiredStandardRefund : ContractId StandardLockedMilestone
+      with actor : Party
+      controller actor
+      do
+        assertMsg "Only original parties can restore an expired decision" (actor == locked.offer.client || actor == locked.offer.contractor)
+        now <- getTime
+        assertMsg "Refund decision has not expired" (now >= addRelTime offeredAt (seconds locked.offer.policy.refundWindowSeconds))
+        create locked
+
+template StandardFundingReceipt
+  with
+    offer : StandardFundingOffer
+    settlement : V2.SettlementInfo
+    senderAllocation : ContractId V2.Allocation
+    receiverAllocation : ContractId V2.Allocation
+    outcome : FundingOutcome
+    completedAt : Time
+  where
+    signatory offer.executor, offer.client, offer.contractor
+
+emptyMeta : M.Metadata
+emptyMeta = M.Metadata TextMap.empty
+
+basicAccount : Party -> H.Account
+basicAccount party = H.Account with owner = Some party; provider = None; id = ""
+
+otherParty : StandardFundingOffer -> Party -> Party
+otherParty offer actor = if actor == offer.client then offer.contractor else offer.client
+
+checkPlan : Party -> Party -> Party -> ContractId FundingRegistration -> FundingRegistration -> Agreement -> Update ()
+checkPlan client contractor executor registration registered activeJob = do
+  assertMsg "Funding registration must belong to this agreement and executor"
+    (activeJob.client == client && activeJob.contractor == contractor &&
+      registered.client == client && registered.contractor == contractor &&
+      activeJob.origin == Some registered.origin && registered.policy.issuer == executor)
+  assertMsg "Registration must be unique and awaiting funding"
+    (length (filter (\e -> e.registration == registration && e.policy == registered.policy &&
+      e.activation == None && e.completion == None && not e.cancelled) (fromOptional [] activeJob.fundingEntries)) == 1)
+  progress <- atIndex registered.policy.milestoneIndex activeJob.progress
+  assertMsg "Funding must precede work" (progress.stage == Ready && null progress.evidence)
+
+checkAllocation : StandardFundingOffer -> V2.SettlementInfo -> V2.TransferLeg -> V2.TransferSide -> ContractId V2.Allocation -> Update ()
+checkAllocation offer settlement leg side cid = do
+  contract <- fetch cid
+  let allocation = view contract
+  let spec = allocation.allocation
+  let authorizer = if side == V2.SenderSide then leg.sender else leg.receiver
+  let counterparty = if side == V2.SenderSide then leg.receiver else leg.sender
+  let expected = V2.TransferLegSide with
+        transferLegId = leg.transferLegId; side; otherside = counterparty
+        amount = leg.amount; instrumentId = leg.instrumentId; meta = emptyMeta
+  assertMsg "Allocation must be signed by the registry" (offer.registry.admin `elem` signatory contract)
+  assertMsg "Allocation must bind this exact settlement, registry, account, amount and deadline"
+    (allocation.settlement == settlement && spec.admin == offer.registry.admin && spec.authorizer == authorizer &&
+      spec.transferLegSides == [expected] && spec.settlementDeadline == Some offer.deadline &&
+      spec.nextIterationFunding == None && spec.committed)
+  assertMsg "Registry allocation expires before the agreed deadline"
+    (maybe True (>= offer.deadline) allocation.expiresAt)
+
+checkActive : StandardLockedMilestone -> Party -> ContractId Agreement -> Update Progress
+checkActive locked actor agreementId = do
+  let offer = locked.offer
+  assertMsg "Only the original parties can act" (actor == offer.client || actor == offer.contractor)
+  activeJob <- fetch agreementId
+  assertMsg "Agreement identity changed"
+    (activeJob.client == offer.client && activeJob.contractor == offer.contractor && activeJob.origin == Some offer.origin)
+  assertMsg "The exact registration must be open and funded"
+    (length (filter (\e -> e.registration == offer.registration && e.policy == offer.policy &&
+      e.activation == Some locked.activation && e.completion == None && not e.cancelled)
+      (fromOptional [] activeJob.fundingEntries)) == 1)
+  atIndex offer.policy.milestoneIndex activeJob.progress
+
+settled : V2.AllocationResult -> Bool
+settled result = case result.output of
+  V2.AllocationResult_Settled None -> True
+  _ -> False
+
+isCancelled : V2.AllocationResult -> Bool
+isCancelled result = case result.output of
+  V2.AllocationResult_Cancelled -> True
+  _ -> False
+
+complete : StandardLockedMilestone -> Party -> ContractId Agreement -> FundingOutcome -> Update (ContractId Agreement)
+complete locked actor agreementId outcome = do
+  let offer = locked.offer
+  completedAt <- getTime
+  completion <- create FundingCompletion with
+    client = offer.client; contractor = offer.contractor; origin = offer.origin; policy = offer.policy
+    registration = offer.registration; outcome; completedAt
+  _ <- create StandardFundingReceipt with
+    offer; settlement = locked.settlement; senderAllocation = locked.senderAllocation
+    receiverAllocation = locked.receiverAllocation; outcome; completedAt
+  exercise agreementId RecordFundingCompletion with completionId = completion; recordedBy = actor

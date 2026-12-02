@@ -32,7 +32,9 @@ Implemented `RetainFlow.TestFunding` with non-redeemable `TestHolding`, withdraw
 
 The first proof attempt released units successfully but then failed by expecting the recipient holding's event in the non-stakeholder client's response. Canton correctly filtered it. That failed run is retained as `PROOF/test-asset-initial-visibility-failure.json`; the corrected proof verifies the receipt-linked holding through its authorized issuer view. It is not counted as a passing end-to-end run.
 
-### Prototype limitations and next gate
+### Historical prototype limitations
+
+The bullets below describe the November 27 implementation. [Phase 3](PHASE_3_VERIFICATION.md) subsequently verified unique registration, bilateral browser refunds, and the funded workflow across two LocalNet participants. It also verified a separate committed test Amulet allocation lifecycle. [Phase 4](PHASE_4_VERIFICATION.md) tracks the guarded standard-token contract and the remaining live verification before browser activation.
 
 - Trusted test issuer can mint and burn unallocated holdings. It sees funding metadata and transaction disclosures. This is not a production asset or custody design.
 - Accepted lock has no unilateral client/issuer reclaim or expiry escape. Bilateral refund is tested in IDE scenarios; unresolved disputes can lock units indefinitely. A real rail needs reviewed recovery and legal terms.

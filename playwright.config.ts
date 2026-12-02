@@ -5,6 +5,7 @@ const installed =
   "/home/sopski/.cache/ms-playwright/chromium_headless_shell-1254/chrome-headless-shell-linux64/chrome-headless-shell";
 export default defineConfig({
   testDir: "./tests",
+  testMatch: "**/*.spec.ts",
   timeout: 240000,
   workers: 1,
   retries: 0,
